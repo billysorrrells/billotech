@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Billo Premiere · Lend your screen, not your wallet</title>
+<meta name="description" content="Billo Premiere: supporters pledge their page instead of their money. On premiere night the film plays live on every pledged page at the same time.">
+<link rel="icon" href="/billotech/apps/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/billotech/apps/app.css"><link rel="stylesheet" href="/billotech/site.css">
+<style>
+.film{font:400 clamp(22px,3vw,30px)/1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--pur);margin-top:14px}
+.clock{display:flex;gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:22px;width:max-content;max-width:100%}
+.clock div{background:var(--p1);padding:12px 16px;text-align:center;min-width:74px}
+.clock b{display:block;font:400 40px/1 Anton,Impact,sans-serif}.clock span{font:11px "JetBrains Mono",monospace;color:var(--dim);text-transform:uppercase}
+.form{display:grid;gap:14px;margin-top:24px;max-width:720px}
+.form label{display:grid;gap:6px;font:600 12px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.form input,.form select{background:var(--p1);border:1px solid var(--ln2);color:var(--tx);padding:12px;font:15px Outfit,sans-serif;border-radius:0}
+.form input:focus,.form select:focus{outline:none;border-color:var(--teal)}
+.plats{display:flex;flex-wrap:wrap;gap:8px}
+.plats label{display:flex;align-items:center;gap:8px;border:1px solid var(--ln2);padding:10px 12px;cursor:pointer;color:var(--tx);text-transform:none;letter-spacing:0;font:500 14px Outfit,sans-serif}
+.plats input{accent-color:var(--teal)}
+.plats label:has(input:checked){border-color:var(--teal);background:var(--p2)}
+.agree{display:flex!important;grid-template-columns:none;gap:10px!important;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;font:400 14px/1.5 Outfit,sans-serif!important;color:var(--tx)!important}
+.agree input{margin-top:4px;accent-color:var(--teal)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.msg{font:13px "JetBrains Mono",monospace;min-height:1.4em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--teal)}
+.done{display:none;border:1px solid var(--teal);background:var(--p1);padding:22px;margin-top:24px;max-width:720px}
+.done h3{font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 8px;color:var(--teal)}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.note{color:var(--dim);font-size:13.5px;line-height:1.5;margin-top:10px}
+.setup{display:grid;gap:14px;max-width:720px;margin-top:22px}
+.out{font:13px "JetBrains Mono",monospace;background:var(--p1);border:1px solid var(--ln2);padding:12px;word-break:break-all;display:none}
+</style>
+</head>
+<body>
+<header class="ab">
+  <a class="ab-mark" href="/billotech/pro/"><img src="/billotech/apps/mark.svg" alt=""><span class="ab-name">Billo<em>Tech</em> Premiere</span></a>
+  <div class="ab-doc"></div>
+  <div class="ab-acts"><a class="b" href="#host">Host a premiere</a><a class="b pri" href="#pledge">Pledge my page</a></div>
+</header>
+<main class="pg">
+  <section class="sec hero">
+    <div class="kick">Billo Premiere</div>
+    <h1>Lend your screen.<br><em>Not your wallet.</em></h1>
+    <div class="film" id="film" hidden></div>
+    <p class="lede">Times are hard. You don't have to send money to back a film. Pledge your page. On premiere night the film plays live on every pledged page at the same moment: one premiere, thousands of screens, one audience.</p>
+    <div class="clock" id="clock" hidden><div><b id="cd">0</b><span>days</span></div><div><b id="ch">0</b><span>hrs</span></div><div><b id="cm">0</b><span>min</span></div><div><b id="cs">0</b><span>sec</span></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="kick">How it works</div><h2 class="h2">Three taps, one night</h2>
+    <div class="steps">
+      <div class="card"><h3>1 · Pledge</h3><p>Pick the pages you're lending: Instagram, Facebook, YouTube, TikTok, Twitch or Kick. No card, no money.</p></div>
+      <div class="card"><h3>2 · Share</h3><p>Send the pledge link to your people the way the school fundraiser texts do, except nobody's asked to buy peanuts. Just to watch.</p></div>
+      <div class="card hot"><h3>3 · Premiere</h3><p>On the night, your page goes live with the premiere at the same time as everyone else's. The creator gets the audience. You get the credit.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="pledge">
+    <div class="kick">Pledge my page</div><h2 class="h2">I'm in</h2>
+    <form class="form" id="pf" novalidate>
+      <div class="row2">
+        <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label>Main handle<input name="handle" placeholder="@yourpage" required maxlength="80"></label>
+      </div>
+      <div class="row2">
+        <label>Phone or email (for the go-live text)<input name="contact" required maxlength="120" autocomplete="email"></label>
+        <label>About how many followers?<select name="reach"><option>Under 1K</option><option>1K–10K</option><option>10K–100K</option><option>100K–1M</option><option>1M+</option></select></label>
+      </div>
+      <div><label style="margin-bottom:6px">Pages I'm lending</label>
+        <div class="plats">
+          <label><input type="checkbox" name="p" value="Instagram">Instagram</label>
+          <label><input type="checkbox" name="p" value="Facebook">Facebook</label>
+          <label><input type="checkbox" name="p" value="YouTube">YouTube</label>
+          <label><input type="checkbox" name="p" value="TikTok">TikTok</label>
+          <label><input type="checkbox" name="p" value="Twitch">Twitch</label>
+          <label><input type="checkbox" name="p" value="Kick">Kick</label>
+        </div></div>
+      <label class="agree"><input type="checkbox" name="ok" required><span>When the premiere is scheduled, I agree that my pledged pages carry it live at the set time. I'll get a text before it starts, and I can pull out any time before then.</span></label>
+      <div><button class="b pri" type="submit">Pledge my page</button></div>
+      <div class="msg" id="pm" role="status"></div>
+    </form>
+    <div class="done" id="done">
+      <h3>You're pledged</h3>
+      <p>Your pages are on the board. Now bring your people.</p>
+      <div class="share">
+        <button class="b pri" id="shareBtn" type="button">Share</button>
+        <a class="b" id="smsBtn" href="#">Text it</a>
+        <button class="b" id="copyBtn" type="button">Copy link</button>
+      </div>
+      <p class="note">We'll text you a go-live check before the premiere. Nothing posts as you before then.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="host">
+    <div class="kick">For filmmakers</div><h2 class="h2">Host a premiere</h2>
+    <p class="lede">Name your film and set the date. You get a pledge link to send everywhere: crowdfunding page, texts, flyers, your DMs. Every page that pledges carries your premiere on the night.</p>
+    <div class="setup">
+      <div class="row2">
+        <label class="form" style="margin:0">Film title<input id="ht" maxlength="80" placeholder="Syrup City"></label>
+        <label class="form" style="margin:0">Premiere (your local time)<input id="hd" type="datetime-local"></label>
+      </div>
+      <div><button class="b pri" id="mk" type="button">Make my pledge link</button></div>
+      <div class="out" id="ho"></div>
+    </div>
+  </section>
+</main>
+<script>
+(()=>{
+const API="https://hnzekejoaamsnmtqtwie.supabase.co/functions/v1/billotech-api/requests";
+const q=new URLSearchParams(location.search), film=(q.get("film")||"").slice(0,80), at=q.get("at");
+const $=id=>document.getElementById(id);
+if(film){$("film").textContent="Now pledging: "+film;$("film").hidden=false;document.title="Billo Premiere · "+film;}
+if(at&&!isNaN(Date.parse(at))){const t=Date.parse(at);$("clock").hidden=false;
+  const tick=()=>{let s=Math.max(0,Math.floor((t-Date.now())/1000));$("cd").textContent=Math.floor(s/86400);s%=86400;$("ch").textContent=Math.floor(s/3600);s%=3600;$("cm").textContent=Math.floor(s/60);$("cs").textContent=s%60;};tick();setInterval(tick,1000);}
+const link=location.href.split("#")[0];
+const pitch=()=>`${film?film+": ":""}I pledged my page for this premiere. No money, just your screen. Pledge yours: ${link}`;
+$("pf").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,m=$("pm");m.className="msg";
+  const d=Object.fromEntries(new FormData(f)),plats=[...f.querySelectorAll('input[name=p]:checked')].map(x=>x.value);
+  if(!d.name?.trim()||!d.handle?.trim()||!d.contact?.trim()){m.textContent="Fill in your name, handle and contact.";m.classList.add("bad");return;}
+  if(!plats.length){m.textContent="Pick at least one page to lend.";m.classList.add("bad");return;}
+  if(!f.ok.checked){m.textContent="Check the box to agree to carry the premiere.";m.classList.add("bad");return;}
+  const btn=f.querySelector("button[type=submit]");btn.disabled=true;m.textContent="Saving your pledge…";
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({app:"hub",name:"premiere-pledge",priority:"next",
+      title:("Premiere pledge: "+(film||"open")+" · "+d.handle).slice(0,160),
+      body:`Film: ${film||"(none set)"}\nPremiere: ${at||"(not set)"}\nName: ${d.name}\nHandle: ${d.handle}\nContact: ${d.contact}\nReach: ${d.reach}\nPages: ${plats.join(", ")}\nAgreed to carry premiere live: yes\nPage: ${link}`})});
+    if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||j.message||("HTTP "+r.status));}
+    try{localStorage.setItem("billo-premiere:"+(film||"open"),JSON.stringify({handle:d.handle,plats,at:Date.now()}));}catch{}
+    f.style.display="none";$("done").style.display="block";m.textContent="";
+  }catch(err){m.textContent="Didn't save: "+err.message+". Try again.";m.classList.add("bad");btn.disabled=false;}
+});
+$("shareBtn").onclick=async()=>{if(navigator.share){try{await navigator.share({title:film||"Billo Premiere",text:pitch(),url:link});}catch{}}else $("copyBtn").click();};
+$("smsBtn").href="sms:?&body="+encodeURIComponent(pitch());
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(pitch());$("copyBtn").textContent="Copied";}catch{prompt("Copy this:",pitch());}};
+$("mk").onclick=()=>{const t=$("ht").value.trim(),dt=$("hd").value,u=new URL(location.origin+location.pathname);
+  if(t)u.searchParams.set("film",t);if(dt)u.searchParams.set("at",new Date(dt).toISOString());
+  const o=$("ho");o.style.display="block";o.textContent=u.href;try{navigator.clipboard.writeText(u.href);o.textContent+="  (copied)";}catch{}};
+})();
+</script>
+</body>
+</html>
