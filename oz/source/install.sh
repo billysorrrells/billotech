@@ -115,26 +115,41 @@ if [ "$GMOK" = 1 ]; then
 else
   echo "a library download failed after every mirror; check the connection and rerun ./install.sh" >"$LOG/grassmarlin.log"; bad grassmarlin
 fi
-# Ghidra: latest public release, needs JDK 21.
-if [ ! -x "$V/ghidra/ghidraRun" ]; then
-  if [ "$OS" = "Darwin" ]; then
-    brew install -q --cask ghidra >"$LOG/ghidra.log" 2>&1
-    G=$(ls -d "$(brew --prefix)"/Caskroom/ghidra/*/ghidra_*_PUBLIC 2>/dev/null | tail -1)
-  else
-    $SUDO apt-get install -y -qq openjdk-21-jdk unzip >/dev/null 2>&1
-    Z=$(curl -s https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest | grep -oE 'https://[^"]+_PUBLIC_[0-9]+\.zip' | head -1)
-    [ -n "$Z" ] && curl -sL "$Z" -o /tmp/oz_ghidra.zip && unzip -q -o /tmp/oz_ghidra.zip -d "$OZ/runtime" && rm /tmp/oz_ghidra.zip
-    G=$(ls -d "$OZ"/runtime/ghidra_*_PUBLIC 2>/dev/null | tail -1)
+# Ghidra: official NSA release from GitHub (Mac and Linux), with its own Java 21 inside Oz — no admin password.
+if [ ! -x "$OZ/runtime/jdk21/bin/java" ]; then
+  U=$(curl -s "https://api.azul.com/metadata/v1/zulu/packages/?java_version=21&os=$AZOS&arch=$AZ&java_package_type=jdk&javafx_bundled=false&archive_type=tar.gz&latest=true&release_status=ga" | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['download_url'])" 2>/dev/null)
+  if [ -n "$U" ]; then
+    curl -sfL --retry 4 "$U" -o /tmp/oz_jdk21.tgz && mkdir -p "$OZ/runtime/jdk21-dl" && tar xzf /tmp/oz_jdk21.tgz -C "$OZ/runtime/jdk21-dl" && rm -f /tmp/oz_jdk21.tgz
+    J=$(find "$OZ/runtime/jdk21-dl" -name java -path "*/bin/*" -type f | head -1)
+    [ -n "$J" ] && ln -sfn "$(dirname "$(dirname "$J")")" "$OZ/runtime/jdk21"
   fi
+fi
+if [ ! -x "$V/ghidra/ghidraRun" ]; then
+  Z=$(curl -s https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest | grep -oE 'https://[^"]+_PUBLIC_[0-9]+\.zip' | head -1)
+  { echo "release: ${Z:-none found}"; [ -n "$Z" ] && curl -sfL --retry 4 "$Z" -o /tmp/oz_ghidra.zip && unzip -q -o /tmp/oz_ghidra.zip -d "$OZ/runtime" && rm -f /tmp/oz_ghidra.zip; } >"$LOG/ghidra.log" 2>&1
+  G=$(ls -d "$OZ"/runtime/ghidra_*_PUBLIC 2>/dev/null | tail -1)
   [ -n "${G:-}" ] && ln -sfn "$G" "$V/ghidra"
 fi
 [ -x "$V/ghidra/ghidraRun" ] && ok ghidra || bad ghidra
 command -v tor >/dev/null && ok tor || bad tor
 
 echo "== Oz: Rust app (oz, oz-desk) and Craft launcher"
-command -v cargo >/dev/null || { curl -sSf https://sh.rustup.rs | sh -s -- -y -q; . "$HOME/.cargo/env"; }
-cargo build --release --manifest-path "$OZ/app/Cargo.toml" >"$LOG/app.log" 2>&1 && ok app || bad app
-cargo build --release --manifest-path "$OZ/vendor/craft-launcher/Cargo.toml" -p artcraft-launcher >"$LOG/craft.log" 2>&1 && ok craft || bad craft
+# Use a Rust toolchain that actually runs (a broken Homebrew cargo is skipped); install rustup if none works.
+CARGO=""
+for c in "$HOME/.cargo/bin/cargo" "$(command -v cargo 2>/dev/null)"; do
+  [ -n "$c" ] && [ -x "$c" ] && "$c" --version >/dev/null 2>&1 && { CARGO="$c"; break; }
+done
+if [ -z "$CARGO" ]; then
+  curl -sSf https://sh.rustup.rs | sh -s -- -y -q --no-modify-path >"$LOG/rustup.log" 2>&1
+  "$HOME/.cargo/bin/cargo" --version >/dev/null 2>&1 && CARGO="$HOME/.cargo/bin/cargo"
+fi
+case "$CARGO" in "$HOME/.cargo/bin/"*) export PATH="$HOME/.cargo/bin:$PATH"; "$HOME/.cargo/bin/rustup" default stable >/dev/null 2>&1 || true;; esac
+if [ -n "$CARGO" ]; then
+  "$CARGO" build --release --manifest-path "$OZ/app/Cargo.toml" >"$LOG/app.log" 2>&1 && ok app || bad app
+  "$CARGO" build --release --manifest-path "$OZ/vendor/craft-launcher/Cargo.toml" -p artcraft-launcher >"$LOG/craft.log" 2>&1 && ok craft || bad craft
+else
+  echo "no working Rust toolchain; see logs/rustup.log" >"$LOG/app.log"; bad app; bad craft
+fi
 
 [ -f "$OZ/oz.keys" ] || cp "$OZ/oz.keys.example" "$OZ/oz.keys"
 ln -sf "$OZ/app/target/release/oz" "$B/oz"

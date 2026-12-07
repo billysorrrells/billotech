@@ -30,6 +30,13 @@ pub fn command(h: &Home, c: &Comp, args: &[String]) -> Command {
     if let Some(d) = c.cwd { cmd.current_dir(h.p(d)); }
     cmd.envs(h.keys());
     cmd.env("OZ_HOME", &h.root);
+    // Oz's private Java 21 (for Ghidra): put it first so tools find it without a system install
+    let jdk = h.root.join("runtime/jdk21");
+    if jdk.join("bin/java").exists() {
+        cmd.env("JAVA_HOME", &jdk);
+        let path = std::env::var("PATH").unwrap_or_default();
+        cmd.env("PATH", format!("{}:{}", jdk.join("bin").display(), path));
+    }
     if h.tor_on() && c.name != "tor" {
         let p = "socks5h://127.0.0.1:9050";
         for k in ["ALL_PROXY", "all_proxy", "HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"] { cmd.env(k, p); }
