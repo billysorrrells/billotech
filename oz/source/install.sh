@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# Oz installer — builds every Oz component in place. Linux and macOS.
+set -uo pipefail
+OZ="$(cd "$(dirname "$0")" && pwd)"
+V="$OZ/vendor"; E="$OZ/envs"; B="$OZ/bin"; LOG="$OZ/logs"
+mkdir -p "$E" "$B" "$LOG"
+ok(){ printf '  \033[32m✔\033[0m %s\n' "$1"; echo "$1=ok" >>"$LOG/status"; }
+bad(){ printf '  \033[31m✘\033[0m %s (see logs/%s.log)\n' "$1" "$1"; echo "$1=fail" >>"$LOG/status"; }
+: >"$LOG/status"
+
+echo "== Oz: checking toolchain"
+OS="$(uname -s)"
+if [ "$OS" = "Darwin" ]; then
+  command -v brew >/dev/null || { echo "Install Homebrew first: https://brew.sh"; exit 1; }
+  brew install -q libpcap perl node git >/dev/null 2>&1 || true
+elif command -v apt-get >/dev/null; then
+  SUDO=""; [ "$(id -u)" = 0 ] || SUDO=sudo
+  $SUDO apt-get update -qq && $SUDO apt-get install -y -qq build-essential libpcap-dev libssl-dev libffi-dev libxml2-dev libxslt1-dev perl nodejs npm git curl >/dev/null
+fi
+command -v uv >/dev/null || { curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"; }
+uv python install 3.11 3.13 3.14 >/dev/null 2>&1
+export SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0
+
+pyenv(){ # name python-version pip-args...
+  local n="$1" py="$2"; shift 2
+  uv venv -q --allow-existing -p "$py" "$E/$n" >"$LOG/$n.log" 2>&1 &&
+  VIRTUAL_ENV="$E/$n" uv pip install "$@" >>"$LOG/$n.log" 2>&1 && ok "$n" || bad "$n"
+}
+
+echo "== Oz: fetching engines at their pinned versions (engines.lock)"
+mkdir -p "$V"
+while read -r n r sha; do
+  case "$n" in ""|\#*) continue;; esac
+  d="$V/$n"
+  [ -f "$d/.oz-pinned" ] && [ "$(cat "$d/.oz-pinned")" = "$sha" ] && continue
+  rm -rf "$d" && mkdir -p "$d"
+  ( cd "$d" && git init -q && git remote add origin "https://github.com/$r.git" \
+      && git fetch -q --depth 1 origin "$sha" && git checkout -q FETCH_HEAD && rm -rf .git ) >"$LOG/fetch-$n.log" 2>&1 \
+    && echo "$sha" >"$d/.oz-pinned" && ok "$n@${sha:0:7}" || bad "fetch-$n"
+done <"$OZ/engines.lock"
+
+echo "== Oz: native builds"
+( cd "$V/masscan" && make -j4 ) >"$LOG/masscan.log" 2>&1 && ok masscan || bad masscan
+if [ -x "$V/nmap/nmap" ]; then ok nmap; else
+( cd "$V/nmap" && ./configure --without-zenmap --without-ndiff --with-libpcap=included \
+    --with-libpcre=included --with-liblua=included --without-nmap-update && make -j4 ) \
+    >"$LOG/nmap.log" 2>&1 && ok nmap || bad nmap; fi
+perl "$V/exiftool/exiftool" -ver >"$LOG/exiftool.log" 2>&1 && ok exiftool || bad exiftool
+
+echo "== Oz: python components (isolated environments)"
+pyenv harvester 3.14 "$V/theHarvester"
+pyenv spiderfoot 3.11 -r "$V/spiderfoot/requirements.txt"
+pyenv recon      3.13 -r "$V/recon-ng/REQUIREMENTS"
+pyenv metagoofil 3.13 -r "$V/metagoofil/requirements.txt"
+pyenv onion      3.13 "$V/OnionSearch"
+pyenv zoomeye    3.13 "$V/ZoomEye-python"
+pyenv core       3.13 "$V/shodan-python" "$V/censys-python" \
+  "$V/sentinelhub-py" "$V/planet-client-python" "$V/w3w-python-wrapper" \
+  "$V/FlightRadarAPI/python" "$V/SDK/Python" requests "setuptools<81"
+
+echo "== Oz: web components"
+( cd "$V/OSINT-Framework" && npm ci --silent ) >"$LOG/framework.log" 2>&1 && ok framework || bad framework
+echo "  • worldview builds on first 'oz worldview' (pulls live NASA layer data)"
+
+echo "== Oz: reverse engineering + industrial network map"
+ARCH="$(uname -m)"; case "$ARCH" in arm64|aarch64) AZ=aarch64;; *) AZ=x64;; esac
+[ "$OS" = "Darwin" ] && AZOS=macos || AZOS=linux
+mkdir -p "$OZ/runtime"
+# GRASSMARLIN needs Java 8 with JavaFX (Azul Zulu FX build), Ant, and three libraries (already in vendor/).
+if [ ! -x "$OZ/runtime/jdk8fx/bin/java" ]; then
+  U=$(curl -s "https://api.azul.com/metadata/v1/zulu/packages/?java_version=8&os=$AZOS&arch=$AZ&java_package_type=jdk&javafx_bundled=true&archive_type=tar.gz&latest=true&release_status=ga" | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['download_url'])" 2>/dev/null)
+  if [ -n "$U" ]; then
+    curl -sL "$U" -o /tmp/oz_jdk8fx.tgz && tar xzf /tmp/oz_jdk8fx.tgz -C "$OZ/runtime" && rm /tmp/oz_jdk8fx.tgz
+    J=$(find "$OZ/runtime" -path "*zulu*" -name java -path "*/bin/*" -type f | grep -v jre | head -1)
+    [ -n "$J" ] && ln -sfn "$(dirname "$(dirname "$J")")" "$OZ/runtime/jdk8fx"
+  fi
+fi
+if [ "$OS" = "Darwin" ]; then brew install -q ant >/dev/null 2>&1; else command -v ant >/dev/null || $SUDO apt-get install -y -qq ant >/dev/null; fi
+GM="$V/GRASSMARLIN/GM3/lib"; MVN=https://repo1.maven.org/maven2
+[ -s "$GM/antlr-4.5-complete.jar" ] || curl -sfL --retry 4 --retry-delay 2 --max-time 120 -o "$GM/antlr-4.5-complete.jar" https://www.antlr.org/download/antlr-4.5-complete.jar || curl -sfL --retry 4 --retry-delay 2 -o "$GM/antlr-4.5-complete.jar" $MVN/org/antlr/antlr4/4.5/antlr4-4.5.jar
+[ -s "$GM/commons-io-2.4.jar" ] || curl -sfL --retry 4 --retry-delay 2 -o "$GM/commons-io-2.4.jar" $MVN/commons-io/commons-io/2.4/commons-io-2.4.jar
+[ -s "$GM/commons-lang3-3.3.2.jar" ] || curl -sfL --retry 4 --retry-delay 2 -o "$GM/commons-lang3-3.3.2.jar" $MVN/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar
+for j in antlr-4.5-complete commons-io-2.4 commons-lang3-3.3.2; do [ -s "$GM/$j.jar" ] || echo "missing $j.jar (network?) — rerun ./install.sh" >>"$LOG/grassmarlin.log"; done
+( cd "$V/GRASSMARLIN/GM3" && env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS JAVA_HOME="$OZ/runtime/jdk8fx" PATH="$OZ/runtime/jdk8fx/bin:$PATH" ant -q -f build-ant.xml distribution ) \
+  >"$LOG/grassmarlin.log" 2>&1 && ok grassmarlin || bad grassmarlin
+# Ghidra: latest public release, needs JDK 21.
+if [ ! -x "$V/ghidra/ghidraRun" ]; then
+  if [ "$OS" = "Darwin" ]; then
+    brew install -q --cask ghidra >"$LOG/ghidra.log" 2>&1
+    G=$(ls -d "$(brew --prefix)"/Caskroom/ghidra/*/ghidra_*_PUBLIC 2>/dev/null | tail -1)
+  else
+    $SUDO apt-get install -y -qq openjdk-21-jdk unzip >/dev/null 2>&1
+    Z=$(curl -s https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest | grep -oE 'https://[^"]+_PUBLIC_[0-9]+\.zip' | head -1)
+    [ -n "$Z" ] && curl -sL "$Z" -o /tmp/oz_ghidra.zip && unzip -q -o /tmp/oz_ghidra.zip -d "$OZ/runtime" && rm /tmp/oz_ghidra.zip
+    G=$(ls -d "$OZ"/runtime/ghidra_*_PUBLIC 2>/dev/null | tail -1)
+  fi
+  [ -n "${G:-}" ] && ln -sfn "$G" "$V/ghidra"
+fi
+[ -x "$V/ghidra/ghidraRun" ] && ok ghidra || bad ghidra
+
+echo "== Oz: Rust app (oz, oz-desk) and Craft launcher"
+command -v cargo >/dev/null || { curl -sSf https://sh.rustup.rs | sh -s -- -y -q; . "$HOME/.cargo/env"; }
+cargo build --release --manifest-path "$OZ/app/Cargo.toml" >"$LOG/app.log" 2>&1 && ok app || bad app
+cargo build --release --manifest-path "$OZ/vendor/craft-launcher/Cargo.toml" -p artcraft-launcher >"$LOG/craft.log" 2>&1 && ok craft || bad craft
+
+[ -f "$OZ/oz.keys" ] || cp "$OZ/oz.keys.example" "$OZ/oz.keys"
+ln -sf "$OZ/app/target/release/oz" "$B/oz"
+ln -sf "$OZ/app/target/release/oz-desk" "$B/oz-desk"
+chmod +x "$OZ/oz.sh"
+if [ "$OS" = "Darwin" ]; then   # double-clickable Oz.app in the Oz folder
+  A="$OZ/Oz.app/Contents"; mkdir -p "$A/MacOS"
+  printf '#!/bin/bash\nexport OZ_HOME="%s"\nexec "%s/app/target/release/oz-desk"\n' "$OZ" "$OZ" >"$A/MacOS/Oz"; chmod +x "$A/MacOS/Oz"
+  printf '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleName</key><string>Oz</string><key>CFBundleExecutable</key><string>Oz</string><key>CFBundleIdentifier</key><string>com.billysorrells.oz</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>' >"$A/Info.plist"
+  echo "  • Oz.app is ready in your Oz folder — drag it to Applications or the Dock"
+fi
+echo
+echo "Oz installed. Add to PATH:  export PATH=\"$B:\$PATH\""
+echo "Then:  oz  (terminal app)  ·  oz-desk  (desktop app)  ·  oz <component> ARGS  (one command)"

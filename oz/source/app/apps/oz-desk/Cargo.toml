@@ -1,0 +1,11 @@
+[package]
+name = "oz-desk"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+oz-core.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+eframe = "0.36"
+shlex = "1"

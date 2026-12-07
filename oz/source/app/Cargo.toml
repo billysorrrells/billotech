@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["crates/oz-core", "apps/oz", "apps/oz-desk"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+
+[workspace.dependencies]
+oz-core = { path = "crates/oz-core" }
+anyhow = "1"
+tokio = { version = "1", features = ["full"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oz · BilloTech</title>
+<meta name="description" content="Oz by BilloTech: thirty-two investigation and security tools in one app. Cases, playbooks, scope guard, client-ready reports and an agent API. Runs on your machine. Free to download.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://billysorrells.com/billotech/oz/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oz · BilloTech">
+<meta property="og:description" content="One app behind the curtain. Run it, chain it, file it, report it.">
+<meta property="og:url" content="https://billysorrells.com/billotech/oz/">
+<meta property="og:image" content="https://billysorrells.com/billotech/oz/og-oz.jpg">
+<meta property="og:image:secure_url" content="https://billysorrells.com/billotech/oz/og-oz.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BilloTech by Billy Sorrells Entertainment: free creative and production tools">
+<meta property="og:site_name" content="Billy Sorrells">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Oz · BilloTech">
+<meta name="twitter:description" content="Free creative + production tools. One brain: Billo OS. Agents welcome.">
+<meta name="twitter:image" content="https://billysorrells.com/billotech/oz/og-oz.jpg">
+<link rel="image_src" href="https://billysorrells.com/billotech/oz/og-oz.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='45' font-family='Arial Narrow,Arial' font-size='38' font-weight='bold' fill='%232DD6AE' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>:root{--lime:#2DD6AE;--lime-ink:#041714}body{background:#000;color:#F3F3F3}</style>
+<link rel="stylesheet" href="/assets/bet.css">
+<style>
+/* BilloTech page — built on the site's locked BET tokens (black canvas, teal accent, purple secondary, Anton display, zero radius). Page-scoped classes only (bt-). */
+.bt{--bt-line:rgba(255,255,255,.10);--bt-line2:rgba(255,255,255,.18);--bt-dim:#A1A1A1;--bt-panel:#0D0D10;--bt-panel2:#141418;--bt-teal:#2DD6AE;--bt-purple:#9B81B6;--bt-warn:#F2B13C;--bt-bad:#FF5F5F;
+  font-family:"Outfit",-apple-system,"Segoe UI",Roboto,sans-serif;color:#F3F3F3;background:#000}
+.bt *{box-sizing:border-box}
+.bt a{color:inherit}
+.bt-wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.bt-sec{padding-block:clamp(56px,9vw,104px);border-top:1px solid var(--bt-line)}
+.bt-kicker{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bt-teal);display:flex;gap:10px;align-items:center;margin:0 0 14px}
+.bt-kicker::before{content:"";width:22px;height:2px;background:var(--bt-teal)}
+.bt-h1{font-family:"Anton",Impact,"Arial Narrow Bold",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,8.4vw,112px);line-height:.92;letter-spacing:.005em;margin:0 0 22px;text-wrap:balance}
+.bt-h1 em{font-style:normal;color:var(--bt-teal)}
+.bt-h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(32px,5vw,58px);line-height:.98;margin:0 0 14px;text-wrap:balance}
+.bt-lede{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#D9D9DE;max-width:62ch;margin:0}
+.bt-p{color:#C8C8CF;line-height:1.6;max-width:66ch;margin:0}
+.bt-mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.bt-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.bt-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border:1px solid var(--bt-line2);text-decoration:none;font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-size:13px;transition:background .15s,border-color .15s,color .15s}
+.bt-btn:hover{border-color:#fff}
+.bt-btn--pri{background:var(--bt-teal);color:#041714!important;border-color:var(--bt-teal)}
+.bt-btn--pri:hover{background:#fff;border-color:#fff}
+.bt-btn:focus-visible,.bt-hex:focus-visible,.bt-tab:focus-visible{outline:2px solid var(--bt-teal);outline-offset:3px}
+
+/* hero */
+.bt-hero{position:relative;overflow:hidden;padding-block:clamp(64px,10vw,128px) clamp(48px,7vw,88px)}
+.bt-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 85% 10%,rgba(73,54,94,.55),transparent 70%),radial-gradient(40% 50% at 100% 90%,rgba(45,214,174,.16),transparent 70%)}
+.bt-hero>*{position:relative;z-index:1}
+.bt-heroGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+.bt-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--bt-line2)}
+.bt-stat{padding:18px 18px 16px;border-right:1px solid var(--bt-line);border-bottom:1px solid var(--bt-line)}
+.bt-stat:nth-child(2n){border-right:0}.bt-stat:nth-last-child(-n+2){border-bottom:0}
+.bt-stat b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:44px;line-height:1;color:#fff}
+.bt-stat span{font-size:13px;color:var(--bt-dim)}
+
+/* live strip */
+.bt-live{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--bt-line2);margin-top:clamp(36px,5vw,56px)}
+.bt-liveCard{display:grid;gap:8px;padding:20px;border-right:1px solid var(--bt-line);text-decoration:none;min-width:0;transition:background .15s}
+.bt-liveCard:last-child{border-right:0}
+.bt-liveCard:hover{background:var(--bt-panel2)}
+.bt-liveCard .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bt-liveCard b{font-size:17px;font-weight:600}
+.bt-liveCard p{margin:0;color:var(--bt-dim);font-size:13.5px;line-height:1.45}
+.bt-pill{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;white-space:nowrap}
+.bt-pill--live{color:var(--bt-teal)}.bt-pill--beta{color:var(--bt-warn)}.bt-pill--build{color:var(--bt-purple)}.bt-pill--private{color:var(--bt-dim)}
+.bt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bt-teal);box-shadow:0 0 0 4px rgba(45,214,174,.18);margin-right:6px;vertical-align:1px}
+.bt-go{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--bt-teal)}
+
+/* honeycomb */
+.bt-hiveGrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:34px}
+.bt-hive{position:relative}
+.bt-hive svg{width:100%;height:auto;display:block;overflow:visible}
+.bt-hex{cursor:pointer}
+.bt-hex polygon{fill:var(--bt-panel2);stroke:rgba(255,255,255,.16);stroke-width:1.2;transition:fill .15s,stroke .15s}
+.bt-hex:hover polygon{stroke:#fff}
+.bt-hex.on polygon{fill:rgba(45,214,174,.14);stroke:var(--bt-teal);stroke-width:2}
+.bt-hex.core polygon{fill:#0A1F1A;stroke:var(--bt-teal)}
+.bt-hex text{fill:#F3F3F3;font-family:"Outfit",sans-serif;font-weight:600;font-size:12.5px;pointer-events:none}
+.bt-hex text.c{fill:var(--bt-dim);font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.12em;font-weight:500}
+.bt-hex .st{pointer-events:none}
+.bt-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:12.5px;color:var(--bt-dim)}
+.bt-legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.bt-detail{border:1px solid var(--bt-line2);background:var(--bt-panel);padding:24px;position:sticky;top:84px}
+.bt-detail .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bt-purple)}
+.bt-detail h3{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;margin:8px 0 12px}
+.bt-detail p{margin:0 0 14px;color:#D2D2D8;line-height:1.55}
+.bt-detail dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:0 0 18px;font-size:13.5px}
+.bt-detail dt{color:var(--bt-dim);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.bt-detail dd{margin:0;color:#EDEDF0}
+
+/* schematic */
+.bt-tabs{display:flex;gap:0;border:1px solid var(--bt-line2);width:max-content;max-width:100%;overflow-x:auto;margin:26px 0 18px}
+.bt-tab{background:none;border:0;border-right:1px solid var(--bt-line);color:var(--bt-dim);padding:11px 16px;font:600 12.5px "Outfit",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.bt-tab:last-child{border-right:0}
+.bt-tab[aria-selected="true"]{background:var(--bt-teal);color:#041714}
+.bt-schem{border:1px solid var(--bt-line2);background:var(--bt-panel);overflow-x:auto}
+.bt-schem svg{display:block;min-width:900px;width:100%;height:auto}
+.bt-schem text{font-family:"Outfit",sans-serif;fill:#EDEDF0}
+.bt-schem .lab{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;fill:var(--bt-dim)}
+.bt-schem .box{fill:#121216;stroke:rgba(255,255,255,.18)}
+.bt-schem .box.t{stroke:var(--bt-teal)}.bt-schem .box.p{stroke:var(--bt-purple)}.bt-schem .box.core{fill:#0A1F1A;stroke:var(--bt-teal);stroke-width:2}
+.bt-schem .ln{stroke:rgba(255,255,255,.28);stroke-width:1.4;fill:none}
+.bt-schem .ln.t{stroke:var(--bt-teal)}.bt-schem .ln.p{stroke:var(--bt-purple)}
+.bt-schem .flow{stroke-dasharray:5 6;animation:bt-flow 1.4s linear infinite}
+@keyframes bt-flow{to{stroke-dashoffset:-22}}
+.bt-panelSet>[hidden]{display:none!important}
+.bt-note{font-size:13px;color:var(--bt-dim);margin-top:12px}
+
+/* tables */
+.bt-tw{overflow-x:auto;border:1px solid var(--bt-line2);margin-top:28px}
+.bt-table{width:100%;border-collapse:collapse;min-width:760px;font-size:14.5px}
+.bt-table th{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--bt-dim);font-weight:500;text-align:left;padding:12px 16px;border-bottom:1px solid var(--bt-line2);background:var(--bt-panel)}
+.bt-table td{padding:13px 16px;border-bottom:1px solid var(--bt-line);vertical-align:top;line-height:1.45}
+.bt-table tr:last-child td{border-bottom:0}
+.bt-table td:first-child{font-weight:600;color:#fff}
+.bt-table .home{color:var(--bt-teal);font-weight:600}
+.bt-table small{display:block;color:var(--bt-dim);font-size:12.5px;margin-top:2px}
+.bt-filter{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.bt-chip{background:none;border:1px solid var(--bt-line2);color:#D2D2D8;padding:7px 12px;font:500 12.5px "Outfit",sans-serif;cursor:pointer}
+.bt-chip[aria-pressed="true"]{border-color:var(--bt-teal);color:var(--bt-teal)}
+
+/* roadmap */
+.bt-phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--bt-line2);margin-top:30px}
+.bt-phase{padding:22px;border-right:1px solid var(--bt-line);min-width:0}
+.bt-phase:last-child{border-right:0}
+.bt-phase .n{font-family:"Anton",Impact,sans-serif;font-size:56px;line-height:1;color:var(--bt-teal);opacity:.9}
+.bt-phase h4{margin:8px 0 4px;font-size:18px;font-weight:600}
+.bt-phase .w{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--bt-purple);text-transform:uppercase}
+.bt-phase ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.bt-phase li{font-size:14px;color:#D2D2D8;line-height:1.45;padding-left:14px;position:relative}
+.bt-phase li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:2px;background:var(--bt-teal)}
+.bt-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px);margin-top:30px}
+.bt-card{border:1px solid var(--bt-line2);padding:22px;background:var(--bt-panel);min-width:0}
+.bt-card h4{margin:0 0 12px;font-size:13px;font-family:"JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--bt-teal);font-weight:500}
+.bt-kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;font-size:14px;margin:0}
+.bt-kv dt{color:#EDEDF0}.bt-kv dd{margin:0;color:var(--bt-dim);font-family:"JetBrains Mono",monospace;font-size:12.5px;text-align:right}
+.bt-code{font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.7;color:#CFCFD6;white-space:pre;overflow-x:auto;margin:0}
+.bt-code b{color:var(--bt-teal);font-weight:500}
+.bt-steps{counter-reset:s;display:grid;gap:0;border:1px solid var(--bt-line2);margin-top:28px}
+.bt-step{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.2fr);gap:18px;padding:16px 20px;border-bottom:1px solid var(--bt-line);align-items:baseline}
+.bt-step:last-child{border-bottom:0}
+.bt-step .i{font-family:"Anton",Impact,sans-serif;font-size:30px;color:var(--bt-teal);line-height:1}
+.bt-step b{font-weight:600}
+.bt-step span{color:var(--bt-dim);font-size:14px;line-height:1.5}
+.bt-step code{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--bt-purple)}
+
+/* origin */
+.bt-origin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.bt-lessons{border:1px solid var(--bt-line2)}
+.bt-lesson{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:12px;padding:14px 18px;border-bottom:1px solid var(--bt-line);font-size:14.5px;align-items:center}
+.bt-lesson:last-child{border-bottom:0}
+.bt-lesson .x{color:var(--bt-bad)}
+.bt-lesson .a{color:var(--bt-dim);text-align:center}
+.bt-lesson .y{color:var(--bt-teal)}
+
+/* partner */
+.bt-partner{border:1px solid var(--bt-teal);padding:clamp(24px,4vw,44px);background:linear-gradient(135deg,rgba(73,54,94,.35),rgba(45,214,174,.08))}
+.bt-flowline{display:flex;flex-wrap:wrap;gap:0;margin-top:22px;border:1px solid var(--bt-line2)}
+.bt-flowline span{flex:1 1 110px;padding:12px 10px;text-align:center;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border-right:1px solid var(--bt-line);color:#E6E6EA}
+.bt-flowline span:last-child{border-right:0;background:var(--bt-teal);color:#041714}
+
+.bt-foot{border-top:1px solid var(--bt-line);padding-block:40px calc(40px + env(safe-area-inset-bottom,0px));color:var(--bt-dim);font-size:13px}
+.bt-foot .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.bt-foot a{color:#D2D2D8;text-decoration:none}.bt-foot a:hover{color:var(--bt-teal)}
+.bt-foot nav{display:flex;gap:18px;flex-wrap:wrap}
+
+@media (max-width:1000px){.bt-heroGrid,.bt-hiveGrid,.bt-origin{grid-template-columns:1fr}.bt-detail{position:static}.bt-live{grid-template-columns:repeat(2,minmax(0,1fr))}.bt-liveCard:nth-child(2){border-right:0}.bt-liveCard:nth-child(-n+2){border-bottom:1px solid var(--bt-line)}.bt-phases{grid-template-columns:repeat(2,minmax(0,1fr))}.bt-phase:nth-child(2){border-right:0}.bt-phase:nth-child(-n+2){border-bottom:1px solid var(--bt-line)}}
+@media (max-width:640px){.bt-live,.bt-phases,.bt-two{grid-template-columns:1fr}.bt-liveCard,.bt-phase{border-right:0;border-bottom:1px solid var(--bt-line)}.bt-step{grid-template-columns:44px minmax(0,1fr)}.bt-step span{grid-column:2}.bt-lesson{grid-template-columns:1fr;gap:4px}.bt-lesson .a{display:none}.bt-detail dl{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bt-schem .flow{animation:none}}
+
+/* toolkit */
+.bt-heroImg{border:1px solid var(--bt-line2);display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:14px;background:#0D0D10}
+.bt-fam{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:0;border:1px solid var(--bt-line2);margin-top:22px;background:var(--bt-panel)}
+.bt-fam+.bt-fam{margin-top:14px}
+.bt-famMedia{position:relative;min-height:220px;border-right:1px solid var(--bt-line);overflow:hidden}
+.bt-famMedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
+.bt-famMedia::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.78))}
+.bt-famCap{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.bt-famCap .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bt-teal)}
+.bt-famCap h3{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1;margin:6px 0 4px}
+.bt-famCap p{margin:0;color:#D2D2D8;font-size:13.5px;line-height:1.45}
+.bt-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bt-app{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:18px;border-right:1px solid var(--bt-line);border-bottom:1px solid var(--bt-line);min-width:0;text-decoration:none;transition:background .15s;align-content:start}
+.bt-app:nth-child(2n){border-right:0}
+.bt-app:hover{background:var(--bt-panel2)}
+.bt-app .g{width:52px;height:52px;display:grid;place-items:center;font-family:"Anton",Impact,sans-serif;font-size:22px;color:#041714;background:var(--bt-teal)}
+.bt-app .g.v{background:#9B81B6}.bt-app .g.o{background:#F2B13C}.bt-app .g.b{background:#5AA2FF}.bt-app .g.r{background:#FF8A65}
+.bt-app .h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bt-app b{font-size:17px;font-weight:600;color:#fff}
+.bt-app .rp{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--bt-dim);margin-top:2px}
+.bt-app p{margin:8px 0 10px;color:#C8C8CF;font-size:13.5px;line-height:1.45}
+.bt-app .go{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--bt-teal)}
+.bt-app[aria-disabled="true"]{opacity:.55;cursor:default}
+.bt-app[aria-disabled="true"] .go{color:var(--bt-dim)}
+.bt-note2{font-size:13px;color:var(--bt-dim);margin-top:14px;line-height:1.5}
+
+/* folds (under the hood) */
+.bt-fold .bt-wrap{max-width:none;padding-left:22px;padding-right:22px}
+.bt-fold{border:1px solid var(--bt-line2);margin-top:12px;background:var(--bt-panel)}
+.bt-fold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 22px}
+.bt-fold>summary::-webkit-details-marker{display:none}
+.bt-fold>summary .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bt-teal);display:block;margin-bottom:4px}
+.bt-fold>summary b{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px;line-height:1;color:#fff}
+.bt-fold>summary span.d{color:var(--bt-dim);font-size:13.5px;display:block;margin-top:5px}
+.bt-fold>summary .pm{font-family:"JetBrains Mono",monospace;font-size:20px;color:var(--bt-teal);width:36px;height:36px;border:1px solid var(--bt-line2);display:grid;place-items:center}
+.bt-fold[open]>summary .pm::before{content:"–"}.bt-fold:not([open])>summary .pm::before{content:"+"}
+.bt-fold>summary:hover{background:var(--bt-panel2)}
+.bt-fold .bt-sec{border-top:1px solid var(--bt-line);padding-block:clamp(28px,4vw,48px)}
+.bt-fold .bt-sec .bt-h2{font-size:clamp(24px,3vw,34px)}
+@media (max-width:1000px){.bt-fam{grid-template-columns:1fr}.bt-famMedia{border-right:0;border-bottom:1px solid var(--bt-line);min-height:200px}}
+@media (max-width:640px){.bt-apps{grid-template-columns:1fr}.bt-app{border-right:0}}
+
+/* ===== HUD layer (Black Tony Stark) — built on the locked BET tokens ===== */
+.bt-hero{background:linear-gradient(rgba(45,214,174,.045) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgba(45,214,174,.045) 1px,transparent 1px) 0 0/32px 100%,#000}
+.bt-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,transparent 0,rgba(45,214,174,.10) 50%,transparent 100%) 0 -100%/100% 30% no-repeat;animation:hudScan 7s linear infinite}
+@keyframes hudScan{to{background-position:0 230%}}
+.hud-frame{position:relative}
+.hud-frame::before,.hud-frame::after,.bt-famMedia::before{content:"";position:absolute;width:22px;height:22px;z-index:2;pointer-events:none;border:2px solid var(--bt-teal)}
+.hud-frame::before{left:-6px;top:-6px;border-right:0;border-bottom:0}
+.hud-frame::after{right:-6px;bottom:8px;border-left:0;border-top:0}
+.hud-hero .bt-heroImg{aspect-ratio:4/4.2;object-position:50% 18%;filter:contrast(1.04) saturate(1.05)}
+.hud-ring{position:absolute;right:-26px;top:-26px;width:120px;height:120px;border-radius:50%;border:1px dashed rgba(45,214,174,.55);box-shadow:inset 0 0 0 10px rgba(45,214,174,.06);animation:hudSpin 18s linear infinite;pointer-events:none;z-index:3}
+.hud-ring::after{content:"";position:absolute;inset:16px;border-radius:50%;border:2px solid transparent;border-top-color:var(--bt-teal);border-right-color:rgba(155,129,182,.8);animation:hudSpin 3.2s linear infinite reverse}
+@keyframes hudSpin{to{transform:rotate(360deg)}}
+.hud-tag{position:absolute;left:12px;top:12px;z-index:3;font:500 10.5px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--bt-teal);background:rgba(0,0,0,.65);border:1px solid rgba(45,214,174,.5);padding:4px 8px}
+.hud-read{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--bt-dim)}
+.hud-read b{color:#fff;font-weight:500}
+.hud-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bt-dim);margin-right:7px;vertical-align:1px}
+.hud-dot.ok{background:var(--bt-teal);box-shadow:0 0 0 4px rgba(45,214,174,.18);animation:hudPulse 2s ease-in-out infinite}
+.hud-dot.bad{background:var(--bt-bad)}
+@keyframes hudPulse{50%{box-shadow:0 0 0 7px rgba(45,214,174,0)}}
+.bt-famMedia::before{left:10px;top:10px;border-right:0;border-bottom:0}
+.bt-famMedia img{transition:transform .8s ease,filter .4s}
+.bt-fam:hover .bt-famMedia img{transform:scale(1.03);filter:saturate(1.15)}
+.bt-fam{position:relative}
+.bt-fam::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--bt-teal),transparent);transform:scaleX(0);transition:transform .5s ease}
+.bt-fam:hover::after{transform:scaleX(1)}
+.bt-app{position:relative;overflow:hidden}
+.bt-app::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(45,214,174,.10) 50%,transparent 70%) -150% 0/250% 100% no-repeat;transition:background-position .7s ease}
+.bt-app:hover::after{background-position:150% 0}
+.bt-app:hover{box-shadow:inset 0 0 0 1px rgba(45,214,174,.45)}
+.bt-app .g{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 18px rgba(45,214,174,.18)}
+@media (prefers-reduced-motion:reduce){.bt-hero::before,.hud-ring,.hud-ring::after,.hud-dot.ok{animation:none}}
+
+/* site header (mirrors billysorrells.com markup; styles come from /assets/bet.css) */
+.site-header .nav__list a[aria-current="page"]{color:var(--lime)}
+</style>
+<link rel="stylesheet" href="/assets/billo-glass.css?v=34e79f1e" data-billo-glass>
+<script src="/assets/billo-skins.js?v=b2e109c6" defer data-billo-skins></script>
+<link rel="stylesheet" href="/billotech/layout/explore.css?v=20261118a">
+<style id="bs-css">
+/* BilloTech stage (14 Nov 2026): products on top, on 16:9 renders already on the site. No headshots. Uses the page's own tokens. */
+.bs{position:relative;margin:4px 0 20px;border:1px solid var(--bt-line2);border-radius:var(--g-r-lg,24px);overflow:hidden;background:#07080B;isolation:isolate}
+.bs-track{position:relative;aspect-ratio:16/9;max-height:min(72vh,680px);width:100%}
+.bs-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
+.bs-slide.is-on{opacity:1;visibility:visible;transition:opacity .6s cubic-bezier(.2,.8,.2,1)}
+.bs-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bs-slide.is-on .bs-bg{animation:bsDrift 14s ease-out both}
+@keyframes bsDrift{from{transform:scale(1.07)}to{transform:scale(1)}}
+.bs-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.62) 34%,rgba(0,0,0,.10) 68%,rgba(0,0,0,.30) 100%),linear-gradient(0deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,0) 42%)}
+.bs-copy{position:absolute;left:clamp(20px,4.4vw,56px);bottom:clamp(84px,10vw,112px);width:min(46%,520px);z-index:2}
+.bs-right .bs-shade{background:linear-gradient(270deg,rgba(0,0,0,.90) 0%,rgba(0,0,0,.70) 30%,rgba(0,0,0,.06) 58%,rgba(0,0,0,.18) 100%),linear-gradient(0deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,0) 42%)}
+.bs-right .bs-copy{left:auto;right:clamp(20px,4.4vw,56px);width:min(40%,470px)}
+.bs-shift .bs-bg{left:-16%;width:116%;object-position:50% 0}
+.bs-k{font:500 12px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--bt-teal);margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.bs-k b{font-weight:500;color:#041714;background:var(--bt-teal);padding:3px 6px;letter-spacing:.08em}
+.bs-k b.real{background:#fff}
+.bs-t{font:400 clamp(34px,5.6vw,76px)/.94 "Anton",Impact,"Arial Narrow Bold",sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 14px;color:#fff;text-wrap:balance}
+.bs-t em{font-style:normal;color:var(--bt-teal)}
+.bs-d{font-size:clamp(15px,1.35vw,18px);line-height:1.5;color:#E4E4EA;margin:0 0 20px;max-width:46ch}
+.bs-cta{display:flex;gap:10px;flex-wrap:wrap}
+.bs-shot{position:absolute;right:clamp(20px,4.4vw,56px);bottom:clamp(84px,10vw,112px);width:min(40%,500px);height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;z-index:2;border:1px solid rgba(255,255,255,.28);border-radius:var(--g-r-md,18px);box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 6px rgba(0,0,0,.35);transform:perspective(1400px) rotateY(-9deg) rotateX(3deg) translateY(14px);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s,opacity .6s ease .1s}
+.bs-slide.is-on .bs-shot{transform:perspective(1400px) rotateY(-9deg) rotateX(3deg);opacity:1}
+.bs-nav{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;background:rgba(10,12,14,.62);-webkit-backdrop-filter:saturate(170%) blur(16px);backdrop-filter:saturate(170%) blur(16px);border-top:1px solid var(--bt-line2)}
+.bs-nav::-webkit-scrollbar{display:none}
+.bs-tab{position:relative;flex:1 0 auto;min-height:56px;padding:0 16px;background:none;border:0;border-right:1px solid var(--bt-line);color:var(--bt-dim);font:600 13px/1 "Outfit",sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px}
+.bs-tab:last-child{border-right:0}
+.bs-tab i{font:400 13px/1 "Anton",Impact,sans-serif;font-style:normal;color:#041714;background:var(--bt-teal);min-width:24px;height:24px;display:inline-grid;place-items:center;padding:0 4px;opacity:.55}
+.bs-tab:hover{color:#fff}
+.bs-tab[aria-selected="true"]{color:#fff}.bs-tab[aria-selected="true"] i{opacity:1}
+.bs-tab::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--bt-teal);transform:scaleX(0);transform-origin:left}
+.bs-tab[aria-selected="true"]::after{transform:scaleX(1)}
+.bs.is-auto .bs-tab[aria-selected="true"]::after{animation:bsBar var(--bs-ms,7000ms) linear both}
+@keyframes bsBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bs-tab:focus-visible{outline:2px solid var(--bt-teal);outline-offset:-3px}
+.bx-top .bx-quick{margin:0 0 28px}
+.bx-railHead{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--bt-dim);margin:0 0 12px}
+/* the hero's right column: one 16:9 show promo in the frame, the four numbers as one line under it */
+.hud-hero.bs-frame .bx-media{aspect-ratio:16/9;max-width:none;border-color:var(--bt-line2);border-radius:var(--g-r-md,18px)}
+.hud-hero.bs-frame .bx-media::after{display:none}
+.bt-heroGrid>div:last-child{align-self:center}
+.bs-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--bt-line2)}
+.bs-facts li{padding:14px 12px 0 0}
+.bs-facts b{display:block;font:400 34px/1 "Anton",Impact,sans-serif;color:#fff}
+.bs-facts span{display:block;margin-top:6px;font-size:13px;line-height:1.35;color:var(--bt-dim)}
+@media (max-width:820px){
+  /* phone: the picture on top, the words under it on solid black, so nothing sits on Billy */
+  .bs-track{aspect-ratio:auto;height:calc(62vw + 304px);max-height:none}
+  .bs-bg,.bs-shift .bs-bg{left:0;width:100%;height:62vw;bottom:auto;object-position:40% 30%}
+  .bs-shift .bs-bg{object-position:56% 20%}
+  .bs-shade,.bs-right .bs-shade{background:linear-gradient(180deg,rgba(7,8,11,0) 0,rgba(7,8,11,0) calc(62vw - 72px),#07080B 62vw)}
+  .bs-copy,.bs-right .bs-copy{left:16px;right:16px;width:auto;top:calc(62vw - 8px);bottom:auto}
+  .bs-k{flex-wrap:wrap;gap:6px 10px}.bs-k b{white-space:nowrap}
+  .bs-t{font-size:34px}
+  .bs-shot{display:none}
+  .bs-tab{flex:0 0 auto}
+  .bs-facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.bs-slide,.bs-shot{transition:none}.bs-slide.is-on .bs-bg,.bs.is-auto .bs-tab[aria-selected="true"]::after{animation:none}.bs-tab[aria-selected="true"]::after{transform:scaleX(1)}}
+</style>
+
+
+<script>
+(function(){
+  if (window.__btBanner) return; window.__btBanner = 1; window.__billoBanner = 1;
+  function mount(){
+    var old = document.getElementById('billo-banner'); if (old && old.getAttribute('data-bt')) return; if (old) old.parentNode.removeChild(old);
+    var a = document.createElement('a');
+    a.id = 'billo-banner'; a.setAttribute('data-bt', '1');
+    a.href = '/bad-turkeys/';
+    a.setAttribute('aria-label', 'Bad Turkeys is out now. Watch the full movie free.');
+    a.innerHTML = '<span class="bt-strip" aria-hidden="true"></span>' +
+      '<span class="bt-in"><span class="bt-k">OUT NOW</span>' +
+      '<span class="bt-ttl">BAD TURKEYS</span>' +
+      '<span class="bt-t">The city has no idea what’s coming for dinner. The full movie, free.</span>' +
+      '<span class="bt-go">▶ WATCH NOW</span></span>';
+    var s = document.createElement('style');
+    s.textContent =
+      '#billo-banner{position:relative;z-index:9999;display:block;height:54px;overflow:hidden;background:#050403;' +
+      'text-decoration:none;border-bottom:1px solid #3a2410;font:13px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}' +
+      '#billo-banner .bt-strip{position:absolute;inset:0 -1200px 0 0;background:url(/bad-turkeys/img/bad-turkeys-banner-strip-2400x120.jpg) repeat-x 0 50%/auto 100%;' +
+      'opacity:.95;animation:btpan 60s linear infinite}' +
+      '#billo-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.92) 0,rgba(5,4,3,.55) 35%,rgba(5,4,3,.55) 65%,rgba(5,4,3,.92) 100%)}' +
+      '@keyframes btpan{to{transform:translateX(-1200px)}}' +
+      '@media (prefers-reduced-motion:reduce){#billo-banner .bt-strip{animation:none}}' +
+      '#billo-banner .bt-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;height:100%;padding:0 14px}' +
+      '#billo-banner .bt-k{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#141310;background:#F2B13C;padding:4px 9px;border-radius:99px;white-space:nowrap}' +
+      '#billo-banner .bt-ttl{font:400 27px/1 Anton,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:.02em;white-space:nowrap;' +
+      'background:linear-gradient(180deg,#FFD65C 0,#F08A2A 55%,#E23A14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;' +
+      'filter:drop-shadow(0 0 8px rgba(255,90,10,.55))}' +
+      '#billo-banner .bt-t{color:#f3eee6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#billo-banner .bt-go{font-weight:800;font-size:12px;letter-spacing:.06em;color:#141310;background:#F2B13C;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 0 0 0 rgba(242,177,60,.6);animation:btpulse 2.4s ease-out infinite}' +
+      '@keyframes btpulse{0%{box-shadow:0 0 0 0 rgba(242,177,60,.55)}70%{box-shadow:0 0 0 10px rgba(242,177,60,0)}100%{box-shadow:0 0 0 0 rgba(242,177,60,0)}}' +
+      '#billo-banner:hover .bt-go{background:#ffc75a}' +
+      '@media(max-width:820px){#billo-banner .bt-t{display:none}}' +
+      '@media(max-width:420px){#billo-banner .bt-k{display:none}#billo-banner .bt-ttl{font-size:23px}#billo-banner .bt-go{padding:7px 11px}}';
+    (document.head || document.documentElement).appendChild(s);
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+</script>
+<script>
+(function(){
+  if (window.__btBanner) return; window.__btBanner = 1; window.__billoBanner = 1;
+  function mount(){
+    var old = document.getElementById('billo-banner'); if (old && old.getAttribute('data-bt')) return; if (old) old.parentNode.removeChild(old);
+    var a = document.createElement('a');
+    a.id = 'billo-banner'; a.setAttribute('data-bt', '1');
+    a.href = '/bad-turkeys/';
+    a.setAttribute('aria-label', 'Bad Turkeys is out now. Watch the full movie free.');
+    a.innerHTML = '<span class="bt-strip" aria-hidden="true"></span>' +
+      '<span class="bt-in"><span class="bt-k">OUT NOW</span>' +
+      '<span class="bt-ttl">BAD TURKEYS</span>' +
+      '<span class="bt-t">The city has no idea what’s coming for dinner. The full movie, free.</span>' +
+      '<span class="bt-go">▶ WATCH NOW</span></span>';
+    var s = document.createElement('style');
+    s.textContent =
+      '#billo-banner{position:relative;z-index:9999;display:block;height:54px;overflow:hidden;background:#050403;' +
+      'text-decoration:none;border-bottom:1px solid #3a2410;font:13px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}' +
+      '#billo-banner .bt-strip{position:absolute;inset:0 -1200px 0 0;background:url(/bad-turkeys/img/bad-turkeys-banner-strip-2400x120.jpg) repeat-x 0 50%/auto 100%;' +
+      'opacity:.95;animation:btpan 60s linear infinite}' +
+      '#billo-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.92) 0,rgba(5,4,3,.55) 35%,rgba(5,4,3,.55) 65%,rgba(5,4,3,.92) 100%)}' +
+      '@keyframes btpan{to{transform:translateX(-1200px)}}' +
+      '@media (prefers-reduced-motion:reduce){#billo-banner .bt-strip{animation:none}}' +
+      '#billo-banner .bt-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;height:100%;padding:0 14px}' +
+      '#billo-banner .bt-k{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#141310;background:#F2B13C;padding:4px 9px;border-radius:99px;white-space:nowrap}' +
+      '#billo-banner .bt-ttl{font:400 27px/1 Anton,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:.02em;white-space:nowrap;' +
+      'background:linear-gradient(180deg,#FFD65C 0,#F08A2A 55%,#E23A14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;' +
+      'filter:drop-shadow(0 0 8px rgba(255,90,10,.55))}' +
+      '#billo-banner .bt-t{color:#f3eee6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#billo-banner .bt-go{font-weight:800;font-size:12px;letter-spacing:.06em;color:#141310;background:#F2B13C;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 0 0 0 rgba(242,177,60,.6);animation:btpulse 2.4s ease-out infinite}' +
+      '@keyframes btpulse{0%{box-shadow:0 0 0 0 rgba(242,177,60,.55)}70%{box-shadow:0 0 0 10px rgba(242,177,60,0)}100%{box-shadow:0 0 0 0 rgba(242,177,60,0)}}' +
+      '#billo-banner:hover .bt-go{background:#ffc75a}' +
+      '@media(max-width:820px){#billo-banner .bt-t{display:none}}' +
+      '@media(max-width:420px){#billo-banner .bt-k{display:none}#billo-banner .bt-ttl{font-size:23px}#billo-banner .bt-go{padding:7px 11px}}';
+    (document.head || document.documentElement).appendChild(s);
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+</script>
+<script>
+(function(){
+  if (window.__btBanner) return; window.__btBanner = 1; window.__billoBanner = 1;
+  function mount(){
+    var old = document.getElementById('billo-banner'); if (old && old.getAttribute('data-bt')) return; if (old) old.parentNode.removeChild(old);
+    var a = document.createElement('a');
+    a.id = 'billo-banner'; a.setAttribute('data-bt', '1');
+    a.href = '/bad-turkeys/';
+    a.setAttribute('aria-label', 'Bad Turkeys is out now. Watch the full movie free.');
+    a.innerHTML = '<span class="bt-strip" aria-hidden="true"></span>' +
+      '<span class="bt-in"><span class="bt-k">OUT NOW</span>' +
+      '<span class="bt-ttl">BAD TURKEYS</span>' +
+      '<span class="bt-t">The city has no idea what’s coming for dinner. The full movie, free.</span>' +
+      '<span class="bt-go">▶ WATCH NOW</span></span>';
+    var s = document.createElement('style');
+    s.textContent =
+      '#billo-banner{position:relative;z-index:9999;display:block;height:54px;overflow:hidden;background:#050403;' +
+      'text-decoration:none;border-bottom:1px solid #3a2410;font:13px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}' +
+      '#billo-banner .bt-strip{position:absolute;inset:0 -1200px 0 0;background:url(/bad-turkeys/img/bad-turkeys-banner-strip-2400x120.jpg) repeat-x 0 50%/auto 100%;' +
+      'opacity:.95;animation:btpan 60s linear infinite}' +
+      '#billo-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.92) 0,rgba(5,4,3,.55) 35%,rgba(5,4,3,.55) 65%,rgba(5,4,3,.92) 100%)}' +
+      '@keyframes btpan{to{transform:translateX(-1200px)}}' +
+      '@media (prefers-reduced-motion:reduce){#billo-banner .bt-strip{animation:none}}' +
+      '#billo-banner .bt-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;height:100%;padding:0 14px}' +
+      '#billo-banner .bt-k{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#141310;background:#F2B13C;padding:4px 9px;border-radius:99px;white-space:nowrap}' +
+      '#billo-banner .bt-ttl{font:400 27px/1 Anton,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:.02em;white-space:nowrap;' +
+      'background:linear-gradient(180deg,#FFD65C 0,#F08A2A 55%,#E23A14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;' +
+      'filter:drop-shadow(0 0 8px rgba(255,90,10,.55))}' +
+      '#billo-banner .bt-t{color:#f3eee6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#billo-banner .bt-go{font-weight:800;font-size:12px;letter-spacing:.06em;color:#141310;background:#F2B13C;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 0 0 0 rgba(242,177,60,.6);animation:btpulse 2.4s ease-out infinite}' +
+      '@keyframes btpulse{0%{box-shadow:0 0 0 0 rgba(242,177,60,.55)}70%{box-shadow:0 0 0 10px rgba(242,177,60,0)}100%{box-shadow:0 0 0 0 rgba(242,177,60,0)}}' +
+      '#billo-banner:hover .bt-go{background:#ffc75a}' +
+      '@media(max-width:820px){#billo-banner .bt-t{display:none}}' +
+      '@media(max-width:420px){#billo-banner .bt-k{display:none}#billo-banner .bt-ttl{font-size:23px}#billo-banner .bt-go{padding:7px 11px}}';
+    (document.head || document.documentElement).appendChild(s);
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+</script>
+<style id="bt-nocut">
+/* 30 Nov 2026: every tool visible, nothing clipped off the edge */
+.bx-cats{flex-wrap:wrap;overflow:visible;row-gap:6px}
+.bs-nav{flex-wrap:wrap;overflow:visible}
+.bs-tab{flex:1 1 auto;min-height:48px}
+@media (max-width:820px){.bs-track{height:calc(62vw + 372px)}.bs-nav{position:static}.bs-tab{flex:1 1 45%;min-height:44px;padding:0 12px;border-bottom:1px solid var(--bt-line)}.bx-cats a{padding:7px 10px;font-size:13px}}
+</style>
+<!-- billotech-join -->
+
+<link rel="alternate" type="text/markdown" href="/billotech/pricing.md" title="BilloTech pricing (Markdown)">
+<script src="/billotech/join.js" defer></script>
+<script>
+(function(){
+  if (window.__btBanner) return; window.__btBanner = 1; window.__billoBanner = 1;
+  function mount(){
+    var old = document.getElementById('billo-banner'); if (old && old.getAttribute('data-bt')) return; if (old) old.parentNode.removeChild(old);
+    var a = document.createElement('a');
+    a.id = 'billo-banner'; a.setAttribute('data-bt', '1');
+    a.href = '/bad-turkeys/';
+    a.setAttribute('aria-label', 'Bad Turkeys is out now. Watch the full movie free.');
+    a.innerHTML = '<span class="bt-strip" aria-hidden="true"></span>' +
+      '<span class="bt-in"><span class="bt-k">OUT NOW</span>' +
+      '<span class="bt-ttl">BAD TURKEYS</span>' +
+      '<span class="bt-t">The city has no idea what’s coming for dinner. The full movie, free.</span>' +
+      '<span class="bt-go">▶ WATCH NOW</span></span>';
+    var s = document.createElement('style');
+    s.textContent =
+      '#billo-banner{position:relative;z-index:9999;display:block;height:54px;overflow:hidden;background:#050403;' +
+      'text-decoration:none;border-bottom:1px solid #3a2410;font:13px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}' +
+      '#billo-banner .bt-strip{position:absolute;inset:0 -1200px 0 0;background:url(/bad-turkeys/img/bad-turkeys-banner-strip-2400x120.jpg) repeat-x 0 50%/auto 100%;' +
+      'opacity:.95;animation:btpan 60s linear infinite}' +
+      '#billo-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.92) 0,rgba(5,4,3,.55) 35%,rgba(5,4,3,.55) 65%,rgba(5,4,3,.92) 100%)}' +
+      '@keyframes btpan{to{transform:translateX(-1200px)}}' +
+      '@media (prefers-reduced-motion:reduce){#billo-banner .bt-strip{animation:none}}' +
+      '#billo-banner .bt-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;height:100%;padding:0 14px}' +
+      '#billo-banner .bt-k{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#141310;background:#F2B13C;padding:4px 9px;border-radius:99px;white-space:nowrap}' +
+      '#billo-banner .bt-ttl{font:400 27px/1 Anton,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:.02em;white-space:nowrap;' +
+      'background:linear-gradient(180deg,#FFD65C 0,#F08A2A 55%,#E23A14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;' +
+      'filter:drop-shadow(0 0 8px rgba(255,90,10,.55))}' +
+      '#billo-banner .bt-t{color:#f3eee6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#billo-banner .bt-go{font-weight:800;font-size:12px;letter-spacing:.06em;color:#141310;background:#F2B13C;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 0 0 0 rgba(242,177,60,.6);animation:btpulse 2.4s ease-out infinite}' +
+      '@keyframes btpulse{0%{box-shadow:0 0 0 0 rgba(242,177,60,.55)}70%{box-shadow:0 0 0 10px rgba(242,177,60,0)}100%{box-shadow:0 0 0 0 rgba(242,177,60,0)}}' +
+      '#billo-banner:hover .bt-go{background:#ffc75a}' +
+      '@media(max-width:820px){#billo-banner .bt-t{display:none}}' +
+      '@media(max-width:420px){#billo-banner .bt-k{display:none}#billo-banner .bt-ttl{font-size:23px}#billo-banner .bt-go{padding:7px 11px}}';
+    (document.head || document.documentElement).appendChild(s);
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+</script>
+<script>
+(function(){
+  if (window.__btBanner) return; window.__btBanner = 1; window.__billoBanner = 1;
+  function mount(){
+    var old = document.getElementById('billo-banner'); if (old && old.getAttribute('data-bt')) return; if (old) old.parentNode.removeChild(old);
+    var a = document.createElement('a');
+    a.id = 'billo-banner'; a.setAttribute('data-bt', '1');
+    a.href = '/bad-turkeys/';
+    a.setAttribute('aria-label', 'Bad Turkeys is out now. Watch the full movie free.');
+    a.innerHTML = '<span class="bt-strip" aria-hidden="true"></span>' +
+      '<span class="bt-in"><span class="bt-k">OUT NOW</span>' +
+      '<span class="bt-ttl">BAD TURKEYS</span>' +
+      '<span class="bt-t">The city has no idea what’s coming for dinner. The full movie, free.</span>' +
+      '<span class="bt-go">▶ WATCH NOW</span></span>';
+    var s = document.createElement('style');
+    s.textContent =
+      '#billo-banner{position:relative;z-index:9999;display:block;height:54px;overflow:hidden;background:#050403;' +
+      'text-decoration:none;border-bottom:1px solid #3a2410;font:13px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}' +
+      '#billo-banner .bt-strip{position:absolute;inset:0 -1200px 0 0;background:url(/bad-turkeys/img/bad-turkeys-banner-strip-2400x120.jpg) repeat-x 0 50%/auto 100%;' +
+      'opacity:.95;animation:btpan 60s linear infinite}' +
+      '#billo-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.92) 0,rgba(5,4,3,.55) 35%,rgba(5,4,3,.55) 65%,rgba(5,4,3,.92) 100%)}' +
+      '@keyframes btpan{to{transform:translateX(-1200px)}}' +
+      '@media (prefers-reduced-motion:reduce){#billo-banner .bt-strip{animation:none}}' +
+      '#billo-banner .bt-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;height:100%;padding:0 14px}' +
+      '#billo-banner .bt-k{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#141310;background:#F2B13C;padding:4px 9px;border-radius:99px;white-space:nowrap}' +
+      '#billo-banner .bt-ttl{font:400 27px/1 Anton,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:.02em;white-space:nowrap;' +
+      'background:linear-gradient(180deg,#FFD65C 0,#F08A2A 55%,#E23A14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;' +
+      'filter:drop-shadow(0 0 8px rgba(255,90,10,.55))}' +
+      '#billo-banner .bt-t{color:#f3eee6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#billo-banner .bt-go{font-weight:800;font-size:12px;letter-spacing:.06em;color:#141310;background:#F2B13C;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 0 0 0 rgba(242,177,60,.6);animation:btpulse 2.4s ease-out infinite}' +
+      '@keyframes btpulse{0%{box-shadow:0 0 0 0 rgba(242,177,60,.55)}70%{box-shadow:0 0 0 10px rgba(242,177,60,0)}100%{box-shadow:0 0 0 0 rgba(242,177,60,0)}}' +
+      '#billo-banner:hover .bt-go{background:#ffc75a}' +
+      '@media(max-width:820px){#billo-banner .bt-t{display:none}}' +
+      '@media(max-width:420px){#billo-banner .bt-k{display:none}#billo-banner .bt-ttl{font-size:23px}#billo-banner .bt-go{padding:7px 11px}}';
+    (document.head || document.documentElement).appendChild(s);
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+</script>
+<style id="billo-hide-1130">/* 30 Nov 2026 · hidden for now on Billy's call · delete this style block to bring it all back */
+#bad-turkeys,#map,#hudRead,#billo-banner,a[href="#bad-turkeys"]{display:none!important}
+.bx-tag{margin-left:.45em}
+</style>
+<script>
+(function(){
+  if (window.__btBanner) return; window.__btBanner = 1; window.__billoBanner = 1;
+  function mount(){
+    var old = document.getElementById('billo-banner'); if (old && old.getAttribute('data-bt')) return; if (old) old.parentNode.removeChild(old);
+    var a = document.createElement('a');
+    a.id = 'billo-banner'; a.setAttribute('data-bt', '1');
+    a.href = '/bad-turkeys/';
+    a.setAttribute('aria-label', 'Bad Turkeys is out now. Watch the full movie free.');
+    a.innerHTML = '<span class="bt-strip" aria-hidden="true"></span>' +
+      '<span class="bt-in"><span class="bt-k">OUT NOW</span>' +
+      '<span class="bt-ttl">BAD TURKEYS</span>' +
+      '<span class="bt-t">The city has no idea what’s coming for dinner. The full movie, free.</span>' +
+      '<span class="bt-go">▶ WATCH NOW</span></span>';
+    var s = document.createElement('style');
+    s.textContent =
+      '#billo-banner{position:relative;z-index:9999;display:block;height:54px;overflow:hidden;background:#050403;' +
+      'text-decoration:none;border-bottom:1px solid #3a2410;font:13px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}' +
+      '#billo-banner .bt-strip{position:absolute;inset:0 -1200px 0 0;background:url(/bad-turkeys/img/bad-turkeys-banner-strip-2400x120.jpg) repeat-x 0 50%/auto 100%;' +
+      'opacity:.95;animation:btpan 60s linear infinite}' +
+      '#billo-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.92) 0,rgba(5,4,3,.55) 35%,rgba(5,4,3,.55) 65%,rgba(5,4,3,.92) 100%)}' +
+      '@keyframes btpan{to{transform:translateX(-1200px)}}' +
+      '@media (prefers-reduced-motion:reduce){#billo-banner .bt-strip{animation:none}}' +
+      '#billo-banner .bt-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;height:100%;padding:0 14px}' +
+      '#billo-banner .bt-k{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#141310;background:#F2B13C;padding:4px 9px;border-radius:99px;white-space:nowrap}' +
+      '#billo-banner .bt-ttl{font:400 27px/1 Anton,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:.02em;white-space:nowrap;' +
+      'background:linear-gradient(180deg,#FFD65C 0,#F08A2A 55%,#E23A14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;' +
+      'filter:drop-shadow(0 0 8px rgba(255,90,10,.55))}' +
+      '#billo-banner .bt-t{color:#f3eee6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#billo-banner .bt-go{font-weight:800;font-size:12px;letter-spacing:.06em;color:#141310;background:#F2B13C;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 0 0 0 rgba(242,177,60,.6);animation:btpulse 2.4s ease-out infinite}' +
+      '@keyframes btpulse{0%{box-shadow:0 0 0 0 rgba(242,177,60,.55)}70%{box-shadow:0 0 0 10px rgba(242,177,60,0)}100%{box-shadow:0 0 0 0 rgba(242,177,60,0)}}' +
+      '#billo-banner:hover .bt-go{background:#ffc75a}' +
+      '@media(max-width:820px){#billo-banner .bt-t{display:none}}' +
+      '@media(max-width:420px){#billo-banner .bt-k{display:none}#billo-banner .bt-ttl{font-size:23px}#billo-banner .bt-go{padding:7px 11px}}';
+    (document.head || document.documentElement).appendChild(s);
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+</script>
+<!-- billo-shelves --><link rel="stylesheet" href="/billotech/shelves/shelves.css?v=20261204"><style>
+/* page additions — BilloTech tokens only */
+.xr-drop{margin-top:22px;border:1px solid var(--bt-line2);background:var(--bt-panel);padding:18px;display:grid;gap:14px}
+.xr-lab{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--bt-dim)}
+.xr-row{display:flex;flex-wrap:wrap;gap:8px}
+.xr-row input{flex:1 1 280px;min-width:0;background:#000;color:#F3F3F3;border:1px solid var(--bt-line2);padding:14px;font:500 15px "JetBrains Mono",monospace}
+.xr-row input:focus{outline:2px solid var(--bt-teal);outline-offset:1px}
+.xr-modes,.xr-ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.xr-mode{font:500 12px "JetBrains Mono",monospace;padding:6px 10px;border:1px solid var(--bt-line2);background:transparent;color:var(--bt-dim);cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+.xr-mode[aria-pressed="true"]{border-color:var(--bt-teal);color:var(--bt-teal)}
+.xr-ex{font-size:13px;color:var(--bt-dim)}
+.xr-ex button{font:12px "JetBrains Mono",monospace;background:var(--bt-panel2);color:#C8C8CF;border:0;padding:5px 8px;cursor:pointer}
+.xr-ex button:hover{color:#fff}
+.xr-plan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:baseline;border-top:1px dashed var(--bt-line2);padding-top:14px;margin:0}
+.xr-plan dt{font:500 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--bt-dim)}
+.xr-plan dd{margin:0;min-width:0;color:#D9D9DE}
+.xr-eng{font-family:"Anton",Impact,sans-serif;font-size:26px;color:var(--bt-teal);letter-spacing:.02em}
+.xr-act{color:var(--bt-dim);font-size:13px}
+.xr-cmd{display:flex;gap:8px;min-width:0}
+.xr-cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;background:#000;border:1px solid var(--bt-line2);padding:9px 11px;font:13px "JetBrains Mono",monospace;color:#F3F3F3}
+.xr-copy{font:500 12px "JetBrains Mono",monospace;background:transparent;border:1px solid var(--bt-line2);color:var(--bt-dim);padding:0 10px;cursor:pointer}
+.xr-copy:hover{color:var(--bt-teal);border-color:var(--bt-teal)}
+.xr-also{display:grid;gap:6px}
+.xr-status{font:13px "JetBrains Mono",monospace;color:var(--bt-dim);min-height:1.4em}
+.xr-status.ok{color:var(--bt-teal)}.xr-status.bad{color:var(--bt-bad)}.xr-status.warn{color:var(--bt-warn)}
+.xr-owner summary{cursor:pointer;font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bt-dim)}
+.xr-owner[open]{display:grid;gap:10px}
+.xr-flow{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}
+.xr-flow li{border-left:2px solid var(--bt-teal);padding:2px 0 2px 14px;color:#C8C8CF;font-size:14.5px;line-height:1.5;counter-increment:s}
+.xr-flow li::before{content:"STEP " counter(s);display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--bt-teal);margin-bottom:4px}
+.xr-flow b{color:#fff}
+.xr-flow code,.bt-note2 code{font:12.5px "JetBrains Mono",monospace;color:#F3F3F3}
+.xr-engines{margin-top:22px;border-top:1px solid var(--bt-line2);border-left:1px solid var(--bt-line2);background:var(--bt-panel)}
+@media (min-width:900px){.xr-engines{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.xr-cmds{display:grid;gap:12px;margin:22px 0}
+.xr-cmds .r{display:grid;gap:4px}.xr-cmds .r span{font-size:13.5px;color:#C8C8CF}
+.xr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:22px;border:1px solid var(--bt-line2)}
+.xr-col{padding:18px;display:grid;gap:10px;align-content:start;background:var(--bt-panel)}
+.xr-col+.xr-col{border-left:1px solid var(--bt-line2)}
+.xr-col h3{margin:0;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.01em;color:#fff}
+.xr-col p{margin:0;color:#C8C8CF;font-size:14.5px;line-height:1.55}
+.xr-tag{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--bt-teal)}
+@media (max-width:640px){.xr-col+.xr-col{border-left:0;border-top:1px solid var(--bt-line2)}}
+@media (max-width:560px){.xr-plan{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  if (window.__btBanner) return; window.__btBanner = 1; window.__billoBanner = 1;
+  function mount(){
+    var old = document.getElementById('billo-banner'); if (old && old.getAttribute('data-bt')) return; if (old) old.parentNode.removeChild(old);
+    var a = document.createElement('a');
+    a.id = 'billo-banner'; a.setAttribute('data-bt', '1');
+    a.href = '/bad-turkeys/';
+    a.setAttribute('aria-label', 'Bad Turkeys is out now. Watch the full movie free.');
+    a.innerHTML = '<span class="bt-strip" aria-hidden="true"></span>' +
+      '<span class="bt-in"><span class="bt-k">OUT NOW</span>' +
+      '<span class="bt-ttl">BAD TURKEYS</span>' +
+      '<span class="bt-t">The city has no idea what’s coming for dinner. The full movie, free.</span>' +
+      '<span class="bt-go">▶ WATCH NOW</span></span>';
+    var s = document.createElement('style');
+    s.textContent =
+      '#billo-banner{position:relative;z-index:9999;display:block;height:54px;overflow:hidden;background:#050403;' +
+      'text-decoration:none;border-bottom:1px solid #3a2410;font:13px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}' +
+      '#billo-banner .bt-strip{position:absolute;inset:0 -1200px 0 0;background:url(/bad-turkeys/img/bad-turkeys-banner-strip-2400x120.jpg) repeat-x 0 50%/auto 100%;' +
+      'opacity:.95;animation:btpan 60s linear infinite}' +
+      '#billo-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.92) 0,rgba(5,4,3,.55) 35%,rgba(5,4,3,.55) 65%,rgba(5,4,3,.92) 100%)}' +
+      '@keyframes btpan{to{transform:translateX(-1200px)}}' +
+      '@media (prefers-reduced-motion:reduce){#billo-banner .bt-strip{animation:none}}' +
+      '#billo-banner .bt-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;height:100%;padding:0 14px}' +
+      '#billo-banner .bt-k{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#141310;background:#F2B13C;padding:4px 9px;border-radius:99px;white-space:nowrap}' +
+      '#billo-banner .bt-ttl{font:400 27px/1 Anton,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:.02em;white-space:nowrap;' +
+      'background:linear-gradient(180deg,#FFD65C 0,#F08A2A 55%,#E23A14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;' +
+      'filter:drop-shadow(0 0 8px rgba(255,90,10,.55))}' +
+      '#billo-banner .bt-t{color:#f3eee6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#billo-banner .bt-go{font-weight:800;font-size:12px;letter-spacing:.06em;color:#141310;background:#F2B13C;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 0 0 0 rgba(242,177,60,.6);animation:btpulse 2.4s ease-out infinite}' +
+      '@keyframes btpulse{0%{box-shadow:0 0 0 0 rgba(242,177,60,.55)}70%{box-shadow:0 0 0 10px rgba(242,177,60,0)}100%{box-shadow:0 0 0 0 rgba(242,177,60,0)}}' +
+      '#billo-banner:hover .bt-go{background:#ffc75a}' +
+      '@media(max-width:820px){#billo-banner .bt-t{display:none}}' +
+      '@media(max-width:420px){#billo-banner .bt-k{display:none}#billo-banner .bt-ttl{font-size:23px}#billo-banner .bt-go{padding:7px 11px}}';
+    (document.head || document.documentElement).appendChild(s);
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+</script>
+</head>
+<body>
+
+<header class="site-header" id="nav">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/">Billy<b>.</b>Sorrells</a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav__list" id="navlinks">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/videos/">Videos</a></li>
+        <li><a href="/#tour">Tour</a></li>
+        <li><a href="/tickets/">Tickets</a></li>
+        <li><a href="/studios/">Studios</a></li>
+        <li><a href="/shop/">Shop</a></li>
+        <li><a href="/billotech/" aria-current="page">BilloTech</a></li>
+        <li><a href="/billotech/free/">Free</a></li>
+        <li><a href="/billotech/garage/">Garage</a></li>
+        <li><a href="/billo-os/">Billo OS</a></li>
+        <li><a href="/billo-os/intelligence/">Intelligence</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--lime btn--sm header-cta" href="/billotech/pro/#start" data-ev="join_click">Join BilloTech</a>
+    <button class="navtoggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Open main menu">
+      <span class="navtoggle__bar"></span><span class="navtoggle__bar"></span><span class="navtoggle__bar"></span>
+    </button>
+  </div>
+</header>
+<style>
+/* Oz product page — page-scoped (oz-) on the locked BET tokens. */
+.oz-hero .bt-h1{font-size:clamp(64px,13vw,190px);line-height:.86;margin-bottom:18px}
+.oz-badge{display:inline-flex;gap:8px;align-items:center;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--bt-line2);padding:6px 10px;color:#D9D9DE}
+.oz-badge i{width:8px;height:8px;background:var(--bt-teal);display:inline-block;animation:ozp 1.6s ease-in-out infinite}
+@keyframes ozp{50%{opacity:.25}}
+.oz-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--bt-line);margin-top:40px}
+.oz-stats div{padding:22px 20px;border-right:1px solid var(--bt-line)}.oz-stats div:last-child{border-right:0}
+.oz-stats b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:clamp(38px,5vw,62px);line-height:1;color:var(--bt-teal)}
+.oz-stats span{color:var(--bt-dim);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.oz-tabs{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--bt-line);border-bottom:0;margin-top:26px}
+.oz-tab{appearance:none;background:transparent;color:#C8C8CF;border:0;border-right:1px solid var(--bt-line);padding:14px 18px;font:600 13px "Outfit",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.oz-tab[aria-selected=true]{background:var(--bt-teal);color:#041714}
+.oz-tab:focus-visible{outline:2px solid var(--bt-teal);outline-offset:-2px}
+.oz-shot{border:1px solid var(--bt-line);background:#05090a}
+.oz-shot img{display:block;width:100%;height:auto}
+.oz-cap{padding:14px 18px;border-top:1px solid var(--bt-line);color:#C8C8CF;font-size:15px}
+.oz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--bt-line);border:1px solid var(--bt-line);margin-top:28px}
+.oz-card{background:#000;padding:26px 22px;min-height:190px}
+.oz-card .n{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--bt-purple);text-transform:uppercase}
+.oz-card h3{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:28px;margin:10px 0 8px;letter-spacing:.01em}
+.oz-card p{margin:0;color:#BDBDC6;line-height:1.55;font-size:15px}
+.oz-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:28px}
+.oz-box{border:1px solid var(--bt-line);background:var(--bt-panel);padding:22px}
+.oz-box label{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bt-dim);margin:0 0 8px}
+.oz-box textarea,.oz-box input{width:100%;background:#000;color:#F3F3F3;border:1px solid var(--bt-line2);padding:12px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;border-radius:0}
+.oz-box textarea:focus,.oz-box input:focus{outline:2px solid var(--bt-teal);outline-offset:-1px}
+.oz-res{margin:14px 0 0;padding:0;list-style:none;font:14px/1.5 "JetBrains Mono",monospace}
+.oz-res li{padding:8px 0;border-bottom:1px solid var(--bt-line);display:flex;gap:12px}
+.oz-res .y{color:var(--bt-teal)}.oz-res .x{color:var(--bt-bad)}
+.oz-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.oz-mode{appearance:none;border:1px solid var(--bt-line2);background:transparent;color:#D9D9DE;padding:9px 14px;font:600 12px "Outfit",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.oz-mode[aria-pressed=true]{border-color:var(--bt-teal);color:var(--bt-teal)}
+.oz-cmd{display:flex;align-items:stretch;border:1px solid var(--bt-line2);margin-top:10px}
+.oz-cmd code{flex:1;padding:12px 14px;font:13.5px/1.5 "JetBrains Mono",monospace;color:#F3F3F3;white-space:pre-wrap;word-break:break-all;background:#000}
+.oz-cmd button{appearance:none;border:0;border-left:1px solid var(--bt-line2);background:var(--bt-panel2);color:#fff;font:600 12px "Outfit",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:0 16px;cursor:pointer}
+.oz-cmd button:hover{background:var(--bt-teal);color:#041714}
+.oz-note{color:var(--bt-dim);font-size:14px;margin-top:12px;line-height:1.5}
+.oz-price{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--bt-line);border:1px solid var(--bt-line);margin-top:28px}
+.oz-plan{background:#000;padding:26px 22px;display:flex;flex-direction:column;gap:12px}
+.oz-plan.hot{background:linear-gradient(180deg,rgba(45,214,174,.10),transparent 60%),#000;outline:1px solid var(--bt-teal);outline-offset:-1px}
+.oz-plan h3{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;margin:0}
+.oz-plan .p{font-family:"Anton",Impact,sans-serif;font-size:48px;line-height:1;color:var(--bt-teal)}
+.oz-plan .p small{font-family:"Outfit",sans-serif;font-size:14px;color:var(--bt-dim);margin-left:6px}
+.oz-plan ul{margin:0;padding:0 0 0 18px;color:#C8C8CF;line-height:1.6;font-size:14.5px;flex:1}
+.oz-plan .bt-btn{justify-content:center;margin-top:6px}
+.oz-bill{display:inline-flex;border:1px solid var(--bt-line2);margin-top:14px}
+.oz-bill button{appearance:none;border:0;background:transparent;color:#C8C8CF;padding:9px 14px;font:600 12px "Outfit",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.oz-bill button[aria-pressed=true]{background:var(--bt-teal);color:#041714}
+.oz-steps{counter-reset:s;list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--bt-line);border:1px solid var(--bt-line)}
+.oz-steps li{background:#000;padding:24px 22px;counter-increment:s}
+.oz-steps li::before{content:"0" counter(s);font-family:"Anton",Impact,sans-serif;font-size:44px;color:var(--bt-teal);display:block;line-height:1;margin-bottom:10px}
+.oz-steps b{display:block;font-size:17px;margin-bottom:6px}.oz-steps p{margin:0;color:#BDBDC6;line-height:1.55}
+.oz-faq details{border-top:1px solid var(--bt-line);padding:16px 0}.oz-faq details:last-child{border-bottom:1px solid var(--bt-line)}
+.oz-faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.oz-faq summary::after{content:"+";color:var(--bt-teal);font-family:"JetBrains Mono",monospace}
+.oz-faq details[open] summary::after{content:"–"}
+.oz-faq p{color:#C8C8CF;line-height:1.6;margin:10px 0 0;max-width:72ch}
+.oz-rules{border-left:3px solid var(--bt-purple);padding:14px 18px;background:var(--bt-panel);color:#D9D9DE;line-height:1.55;margin-top:24px}
+@media (max-width:900px){.oz-grid,.oz-price{grid-template-columns:1fr 1fr}.oz-two{grid-template-columns:1fr}.oz-steps{grid-template-columns:1fr}.oz-stats{grid-template-columns:1fr 1fr}.oz-stats div:nth-child(2){border-right:0}.oz-stats div:nth-child(-n+2){border-bottom:1px solid var(--bt-line)}}
+@media (max-width:560px){.oz-grid,.oz-price{grid-template-columns:1fr}.oz-tab{flex:1 1 50%;border-bottom:1px solid var(--bt-line)}}
+</style>
+
+<main class="bt" id="main">
+<section class="bt-hero oz-hero">
+  <div class="bt-wrap">
+    <p class="bt-kicker">BilloTech · Intelligence suite</p>
+    <span class="oz-badge"><i></i> Live · v1.1 · macOS + Linux</span>
+    <h1 class="bt-h1" style="margin-top:18px">Oz<em>.</em></h1>
+    <p class="bt-lede">One app behind the curtain. Oz puts thirty-two investigation and security tools in a single command center: run them, chain them, file every result under a case, and hand the client a finished report. It runs on your machine, and your cases, findings and keys stay there.</p>
+    <div class="bt-btns">
+      <a class="bt-btn bt-btn--pri" href="/billotech/oz/Oz.zip" download data-ev="oz_download">Download Oz · free</a>
+      <a class="bt-btn" href="#tour">See it work</a>
+      <a class="bt-btn" href="#enterprise">Enterprise</a>
+    </div>
+    <div class="oz-stats" aria-label="Oz at a glance">
+      <div><b>32</b><span>tools, one app</span></div>
+      <div><b>4</b><span>one-click playbooks</span></div>
+      <div><b>3</b><span>ways to run it</span></div>
+      <div><b>100%</b><span>runs on your machine</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bt-sec" id="tour">
+  <div class="bt-wrap">
+    <p class="bt-kicker">The tour</p>
+    <h2 class="bt-h2">Pick it. Run it. File it.</h2>
+    <p class="bt-p">Real screens from Oz, not mockups. Click through.</p>
+    <div class="oz-tabs" role="tablist" aria-label="Oz screens" id="oz-tabs"></div>
+    <figure class="oz-shot" style="margin:0"><img id="oz-img" src="/billotech/oz/shots/oz-play.webp" width="1440" height="900" alt="Oz playbook running" loading="lazy"><figcaption class="oz-cap" id="oz-cap"></figcaption></figure>
+  </div>
+</section>
+
+<section class="bt-sec" id="what">
+  <div class="bt-wrap">
+    <p class="bt-kicker">What Oz does</p>
+    <h2 class="bt-h2">Every lens in one window</h2>
+    <div class="oz-grid">
+      <div class="oz-card"><span class="n">01 · Recon</span><h3>Map a footprint</h3><p>Subdomains, hosts, people and public documents tied to an organization, collected from open sources and filed in minutes.</p></div>
+      <div class="oz-card"><span class="n">02 · Network</span><h3>See what's exposed</h3><p>Find the services, ports and versions a network shows the world, from your own scans and from internet-wide indexes.</p></div>
+      <div class="oz-card"><span class="n">03 · Earth</span><h3>Watch the ground</h3><p>Satellite imagery, live air traffic and precise location codes for site checks, logistics and situational awareness.</p></div>
+      <div class="oz-card"><span class="n">04 · Leaks</span><h3>Know what's out there</h3><p>Check whether emails and domains turn up in known breaches, pastes and hidden-web indexes before someone else does.</p></div>
+      <div class="oz-card"><span class="n">05 · Files</span><h3>Read what files hide</h3><p>Authors, software, GPS points and timestamps buried in photos and documents, pulled out and laid flat.</p></div>
+      <div class="oz-card"><span class="n">06 · Reverse</span><h3>Open the box</h3><p>Take apart software to see what it really does, and map industrial networks from captured traffic, without touching them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bt-sec" id="run">
+  <div class="bt-wrap">
+    <p class="bt-kicker">Three ways to run</p>
+    <h2 class="bt-h2">Desk. Terminal. Agent.</h2>
+    <p class="bt-p">One core runs all three: same engines, same keys, same case history. Pick how you work and copy the command.</p>
+    <div class="oz-two">
+      <div>
+        <div class="oz-modes" id="oz-modes" role="group" aria-label="How to run Oz"></div>
+        <p class="bt-p" id="oz-mode-txt"></p>
+        <div class="oz-cmd"><code id="oz-cmd"></code><button type="button" id="oz-copy">Copy</button></div>
+        <p class="oz-note" id="oz-mode-note"></p>
+      </div>
+      <div class="oz-box">
+        <label for="oz-pb">Playbooks · one target, every step</label>
+        <div class="oz-modes" id="oz-pbs" role="group" aria-label="Playbook"></div>
+        <input id="oz-pb" placeholder="example.com" autocomplete="off" spellcheck="false">
+        <ul class="oz-res" id="oz-pb-steps"></ul>
+        <div class="oz-cmd"><code id="oz-pb-cmd"></code><button type="button" data-copy="oz-pb-cmd">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bt-sec" id="scope">
+  <div class="bt-wrap">
+    <p class="bt-kicker">Rules of engagement, built in</p>
+    <h2 class="bt-h2">It won't touch what you don't own</h2>
+    <p class="bt-p">Anything in Oz that reaches out to a live target checks your scope list first. Outside the list, it refuses before a single packet leaves. Try the same check Oz runs:</p>
+    <div class="oz-two">
+      <div class="oz-box">
+        <label for="oz-scope">Your scope · one per line</label>
+        <textarea id="oz-scope" rows="5" spellcheck="false">10.20.0.0/24
+example.com
+203.0.113.7</textarea>
+      </div>
+      <div class="oz-box">
+        <label for="oz-targets">Targets to check</label>
+        <input id="oz-targets" value="10.20.0.77, mail.example.com, 10.21.0.4, notexample.com" spellcheck="false">
+        <ul class="oz-res" id="oz-scope-out" aria-live="polite"></ul>
+      </div>
+    </div>
+    <div class="oz-rules">Oz is for systems, people and data you own or are authorized in writing to assess. Every run is logged with what ran, when and what came back, so your engagement holds up afterward.</div>
+  </div>
+</section>
+
+<section class="bt-sec" id="enterprise">
+  <div class="bt-wrap">
+    <p class="bt-kicker">Built for teams</p>
+    <h2 class="bt-h2">Enterprise without the enterprise bloat</h2>
+    <div class="oz-grid">
+      <div class="oz-card"><span class="n">Cases</span><h3>One file per job</h3><p>Every run lands in a case with its command, timing and full output. Switch cases in one click; nothing gets mixed up.</p></div>
+      <div class="oz-card"><span class="n">Reports</span><h3>Client-ready in a click</h3><p>Branded HTML report, or Markdown, JSON and CSV for your own systems. Prints clean to PDF.</p></div>
+      <div class="oz-card"><span class="n">Audit</span><h3>A record that holds up</h3><p>An append-only run log on your own disk: who ran what, against what, and what came back.</p></div>
+      <div class="oz-card"><span class="n">API</span><h3>Agents welcome</h3><p>A local, token-locked API lets your agents and pipelines run Oz with the same scope and logging as a person.</p></div>
+      <div class="oz-card"><span class="n">Reproducible</span><h3>Same build, every seat</h3><p>Every engine is pinned to an exact version, so every analyst on the team runs identical tools.</p></div>
+      <div class="oz-card"><span class="n">Local-first</span><h3>Your data stays home</h3><p>Oz runs on your hardware. No cloud copy of your targets, findings or keys unless you choose to export.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bt-sec" id="pricing">
+  <div class="bt-wrap">
+    <p class="bt-kicker">Pricing</p>
+    <h2 class="bt-h2">Free runs on your machine</h2>
+    <p class="bt-p">Same deal as all of BilloTech: if it runs on your machine, it costs nothing. Pay when Oz is part of paid work or a team.</p>
+    <div class="oz-bill" role="group" aria-label="Billing"><button type="button" data-bill="m" aria-pressed="true">Monthly</button><button type="button" data-bill="y" aria-pressed="false">Yearly · 2 months free</button></div>
+    <div class="oz-price">
+      <div class="oz-plan"><h3>Free</h3><div class="p">$0</div><ul><li>All 32 tools, all 3 ways to run</li><li>Cases, playbooks, reports, API</li><li>Personal and learning use</li></ul><a class="bt-btn" href="/billotech/oz/Oz.zip" download data-ev="oz_download">Download</a></div>
+      <div class="oz-plan hot"><h3>Pro</h3><div class="p" data-m="$8" data-y="$80">$8<small>/mo</small></div><ul><li>Commercial license for client work</li><li>White-label reports with your logo</li><li>Priority fixes on Billy's build desk</li><li>Rides your BilloTech Pro plan</li></ul><a class="bt-btn bt-btn--pri" href="/billotech/pro/#pay" data-ev="oz_pro">Go Pro</a></div>
+      <div class="oz-plan"><h3>Team</h3><div class="p" data-m="$49" data-y="$490">$49<small>/seat/mo</small></div><ul><li>Everything in Pro, per analyst</li><li>Volume license, invoice billing</li><li>Team setup and onboarding call</li><li>Priority support</li></ul><a class="bt-btn" href="mailto:bookbillysorrells@gmail.com?subject=Oz%20Team" data-ev="oz_team">Talk to us</a></div>
+      <div class="oz-plan"><h3>Enterprise</h3><div class="p">Custom</div><ul><li>On-prem or air-gapped install</li><li>Custom playbooks and engines</li><li>Training for your team</li><li>Support agreement</li></ul><a class="bt-btn" href="mailto:bookbillysorrells@gmail.com?subject=Oz%20Enterprise" data-ev="oz_ent">Contact sales</a></div>
+    </div>
+    <p class="oz-note">Schools: free with a verified school email, same as the rest of BilloTech (SWAC, MEAC, Houston ISD, Fort Bend ISD, Katy ISD). Cyber programs get a classroom setup on request.</p>
+  </div>
+</section>
+
+<section class="bt-sec" id="start">
+  <div class="bt-wrap">
+    <p class="bt-kicker">Get it running</p>
+    <h2 class="bt-h2">Three steps</h2>
+    <ol class="oz-steps">
+      <li><b>Download</b><p>Get <a href="/billotech/oz/Oz.zip" download style="color:var(--bt-teal)">Oz.zip</a> (84 KB) and unzip it anywhere.</p></li>
+      <li><b>Install</b><p>Open a terminal in the Oz folder and run <code class="bt-mono">./install.sh</code>. It fetches and builds everything, then checks itself.</p></li>
+      <li><b>Open Oz</b><p>On a Mac, double-click Oz.app. Anywhere else, run <code class="bt-mono">oz-desk</code>, or <code class="bt-mono">oz</code> in the terminal.</p></li>
+    </ol>
+    <p class="oz-note">Needs macOS 13+ or Linux, about 10 GB free, and an internet connection for the first install. Run <code class="bt-mono">oz doctor</code> any time and it tells you exactly what to fix.</p>
+  </div>
+</section>
+
+<section class="bt-sec" id="faq">
+  <div class="bt-wrap oz-faq">
+    <p class="bt-kicker">Questions</p>
+    <h2 class="bt-h2">Straight answers</h2>
+    <details><summary>Is it really free?</summary><p>Yes. Oz runs on your own computer, so it costs nothing for personal and learning use. Pro and Team are for using Oz in paid client work or across a team.</p></details>
+    <details><summary>Does my data go anywhere?</summary><p>No. Cases, results and keys live in your Oz folder. The only outside traffic is what you point Oz at, plus the services you add your own keys for.</p></details>
+    <details><summary>What stops someone from misusing it?</summary><p>Anything that reaches a live target only runs against your written scope list, and every run is logged. Oz is for assets you own or are authorized to assess.</p></details>
+    <details><summary>Can my AI agents use it?</summary><p>Yes. Turn on the local API in Settings with a token, and your agents run Oz with the same scope checks and logging as a person.</p></details>
+    <details><summary>Windows?</summary><p>Oz runs on macOS and Linux today. On Windows, run it inside WSL. A native Windows build is on the roadmap.</p></details>
+  </div>
+</section>
+<footer class="bt-foot">
+  <div class="bt-wrap row">
+    <span>© 2026 Billy Sorrells Entertainment · BilloTech</span>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/billotech/free/">Free</a><a href="/llms.txt">llms.txt</a><a href="/tickets/">Tickets</a><a href="/studios/">Studios</a><a href="/shop/">Shop</a><a href="/billotech/dispatch/">Dispatch</a><a href="/site-version.json" id="siteVer">Site version</a><a href="mailto:bookbillysorrells@gmail.com">Contact</a></nav>
+  </div>
+</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var tog=document.querySelector(".navtoggle"), list=document.getElementById("navlinks");
+if(tog&&list){tog.addEventListener("click",function(){var o=tog.getAttribute("aria-expanded")==="true";tog.setAttribute("aria-expanded",String(!o));document.body.classList.toggle("nav-open",!o);list.classList.toggle("is-open",!o)})}
+function $(id){return document.getElementById(id)}
+function track(e,v){try{if(window.BilloPulse)window.BilloPulse.track(e,v)}catch(_){}}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-ev]");if(a)track(a.getAttribute("data-ev"))});
+
+/* tour */
+var SHOTS=[["play","Playbooks","One target in. Every step runs in order and files under the case, then hands the next step the floor."],
+ ["run","Run","Pick a tool, type what you want, hit Run. Output streams live and every run is saved and numbered."],
+ ["hist","History","Every run in the case: what ran, when, how it ended. One click makes the report."],
+ ["report","Report","The deliverable: a branded case report with every command and result. Prints clean to PDF; your logo on Pro."],
+ ["set","Settings","Keys and scope in one place. Tools that need a key light up the moment it's set."]];
+var tabs=$("oz-tabs"),img=$("oz-img"),cap=$("oz-cap");
+SHOTS.forEach(function(s,i){var b=document.createElement("button");b.className="oz-tab";b.type="button";b.setAttribute("role","tab");b.textContent=s[1];
+ b.addEventListener("click",function(){pick(i)});tabs.appendChild(b)});
+function pick(i){var s=SHOTS[i];img.src="/billotech/oz/shots/oz-"+s[0]+".webp";img.alt="Oz · "+s[1];cap.textContent=s[2];
+ [].forEach.call(tabs.children,function(b,j){b.setAttribute("aria-selected",String(i===j))});track("oz_tour",s[0])}
+pick(0);
+
+/* ways to run */
+var MODES=[["Desk","oz-desk","The desktop app. Components down the left, run and stop with a click, History and Settings tabs. On a Mac it's Oz.app.","Double-click Oz.app, or run the command."],
+ ["Terminal","oz --case acme","The full-screen terminal app: same layout, keyboard-driven, several jobs at once. Works over SSH on a box with no screen.","Arrow keys pick · Tab types arguments · Enter runs · h opens history."],
+ ["Command","oz --case acme export --format html -o acme.html","One command at a time for scripts and scheduled jobs. Plain text in, plain text out, real exit codes.","oz check lists every tool and what it needs. oz doctor says what to fix."],
+ ["Agent","oz serve --port 7777","A local, token-locked API. Your agents list tools, run jobs and pull reports with the same scope checks and logging as a person.","POST /v1/run · POST /v1/playbook · GET /v1/report"]];
+var mw=$("oz-modes");
+MODES.forEach(function(m,i){var b=document.createElement("button");b.className="oz-mode";b.type="button";b.textContent=m[0];b.addEventListener("click",function(){mode(i)});mw.appendChild(b)});
+function mode(i){var m=MODES[i];$("oz-cmd").textContent=m[1];$("oz-mode-txt").textContent=m[2];$("oz-mode-note").textContent=m[3];
+ [].forEach.call(mw.children,function(b,j){b.setAttribute("aria-pressed",String(i===j))})}
+mode(0);
+
+/* playbooks */
+var PBS=[["domain","Domain footprint","example.com",["Search the open web for exposed files and logins","Collect subdomains, hosts and addresses","Check hidden-web indexes"]],
+ ["host","Host exposure","10.20.0.5",["Scan the host's services and versions (scope-checked)","Pull what internet-wide indexes already know"]],
+ ["breach","Breach check","name@company.com",["Check known breaches","Search leak and paste archives"]],
+ ["file","File metadata","./photo.jpg",["Lay out every author, device, GPS point and timestamp inside the file"]]];
+var pw=$("oz-pbs"),pi=$("oz-pb"),cur=0;
+PBS.forEach(function(p,i){var b=document.createElement("button");b.className="oz-mode";b.type="button";b.textContent=p[1];b.addEventListener("click",function(){cur=i;pb()});pw.appendChild(b)});
+pi.addEventListener("input",pb);
+function pb(){var p=PBS[cur];pi.placeholder=p[2];var t=pi.value.trim()||p[2];
+ [].forEach.call(pw.children,function(b,j){b.setAttribute("aria-pressed",String(cur===j))});
+ var ul=$("oz-pb-steps");ul.innerHTML="";p[3].forEach(function(s,i){var li=document.createElement("li");var a=document.createElement("span");a.className="y";a.textContent=(i+1)+".";var b=document.createElement("span");b.textContent=s;li.appendChild(a);li.appendChild(b);ul.appendChild(li)});
+ $("oz-pb-cmd").textContent="oz --case acme play "+p[0]+" "+(/\s/.test(t)?JSON.stringify(t):t)}
+pb();
+
+/* scope check — the same rules Oz enforces */
+function ip(s){var m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s);if(!m)return null;var n=0;for(var i=1;i<5;i++){var o=+m[i];if(o>255)return null;n=n*256+o}return n>>>0}
+function mask(b){return b===0?0:(0xFFFFFFFF<<(32-b))>>>0}
+function entry(s){s=s.trim().toLowerCase();if(!s)return null;var c=s.split("/");
+ if(c.length===2){var a=ip(c[0]),b=+c[1];if(a===null||!(b>=0&&b<=32))return null;return{n:(a&mask(b))>>>0,b:b}}
+ var a2=ip(s);if(a2!==null)return{n:a2,b:32};
+ if(/^[a-z0-9*][a-z0-9.\-*]*\.[a-z0-9\-]+$/.test(s)&&/[a-z]/.test(s))return{d:s.replace(/^\*\./,"")};return null}
+function covered(t,sc){return sc.some(function(s){if(s.d!==undefined&&t.d!==undefined)return t.d===s.d||t.d.slice(-(s.d.length+1))==="."+s.d;
+ if(s.b!==undefined&&t.b!==undefined)return t.b>=s.b&&((t.n&mask(s.b))>>>0)===s.n;return false})}
+function scope(){var sc=$("oz-scope").value.split(/\n/).map(entry).filter(Boolean),out=$("oz-scope-out");out.innerHTML="";
+ $("oz-targets").value.split(/[,\s]+/).filter(Boolean).forEach(function(t){var e=entry(t),ok=!!e&&covered(e,sc);
+  var li=document.createElement("li"),a=document.createElement("span");a.className=ok?"y":"x";a.textContent=ok?"✔ runs   ":"✘ refused";
+  var b=document.createElement("span");b.textContent=t+(e?"":" (not a target)");li.appendChild(a);li.appendChild(b);out.appendChild(li)})}
+$("oz-scope").addEventListener("input",scope);$("oz-targets").addEventListener("input",scope);scope();
+
+/* billing */
+var bills=document.querySelectorAll("[data-bill]");
+[].forEach.call(bills,function(b){b.addEventListener("click",function(){var y=b.getAttribute("data-bill")==="y";
+ [].forEach.call(bills,function(x){x.setAttribute("aria-pressed",String(x===b))});
+ [].forEach.call(document.querySelectorAll(".oz-plan .p[data-m]"),function(p){var u=p.querySelector("small").textContent.replace(/\/(mo|yr)$/,y?"/yr":"/mo").replace("/mo/","/").replace("/yr/","/");
+  var unit=p.getAttribute("data-m")==="$49"?(y?"/seat/yr":"/seat/mo"):(y?"/yr":"/mo");p.innerHTML="";p.appendChild(document.createTextNode(p.getAttribute(y?"data-y":"data-m")));var s=document.createElement("small");s.textContent=unit;p.appendChild(s)})})});
+
+/* copy */
+function copy(id,btn){var t=$(id).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy"},1400)},function(){var r=document.createRange();r.selectNodeContents($(id));var s=getSelection();s.removeAllRanges();s.addRange(r)});track("oz_copy",id)}
+$("oz-copy").addEventListener("click",function(){copy("oz-cmd",this)});
+[].forEach.call(document.querySelectorAll("[data-copy]"),function(b){b.addEventListener("click",function(){copy(b.getAttribute("data-copy"),b)})});
+})();
+</script>
+
+</body>
+</html>
