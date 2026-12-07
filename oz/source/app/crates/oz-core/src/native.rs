@@ -141,12 +141,17 @@ async fn ahmia(q: &str, h: &Home) -> Result<String> {
 // ---------- CVE lookup (public vulnerability database) ----------
 
 async fn cve(q: &str, h: &Home) -> Result<String> {
-    let q = q.trim();
-    if q.is_empty() { bail!("usage: oz cve CVE-2024-3094   or   oz cve nginx 1.24") }
+    // accept `--limit N` anywhere in the query
+    let mut limit = 40usize; let mut words = Vec::new(); let mut it = q.split_whitespace();
+    while let Some(w) = it.next() {
+        if w == "--limit" { limit = it.next().and_then(|n| n.parse().ok()).unwrap_or(40).clamp(1, 2000) } else { words.push(w) }
+    }
+    let joined = words.join(" "); let q = joined.as_str();
+    if q.is_empty() { bail!("usage: oz cve CVE-2024-3094   or   oz cve nginx 1.24 [--limit 40]") }
     let url = if q.to_ascii_uppercase().starts_with("CVE-") {
         Url::parse_with_params("https://services.nvd.nist.gov/rest/json/cves/2.0", &[("cveId", q.to_ascii_uppercase())])?
     } else {
-        Url::parse_with_params("https://services.nvd.nist.gov/rest/json/cves/2.0", &[("keywordSearch", q.to_string()), ("resultsPerPage", "40".into())])?
+        Url::parse_with_params("https://services.nvd.nist.gov/rest/json/cves/2.0", &[("keywordSearch", q.to_string()), ("resultsPerPage", "2000".to_string())])?
     };
     let mut req = client(h)?.get(url);
     if let Some(k) = h.key("NVD_API_KEY") { req = req.header("apiKey", k) }
@@ -165,8 +170,8 @@ async fn cve(q: &str, h: &Home) -> Result<String> {
         rows.push((score, format!("{id:<16} {score:>4.1} {sev:<9} {date}  {}", desc.chars().take(150).collect::<String>())));
     }
     rows.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
-    let mut out = format!("{total} matching CVEs (highest severity first, up to 40 shown)\n");
-    for (_, r) in rows { out += &r; out.push('\n') }
+    let mut out = format!("{total} matching CVEs (highest severity first, up to {limit} shown)\n");
+    for (_, r) in rows.into_iter().take(limit) { out += &r; out.push('\n') }
     Ok(out)
 }
 

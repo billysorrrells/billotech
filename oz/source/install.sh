@@ -97,13 +97,24 @@ if [ ! -x "$OZ/runtime/jdk8fx/bin/java" ]; then
   fi
 fi
 if [ "$OS" = "Darwin" ]; then brew install -q ant >/dev/null 2>&1; else command -v ant >/dev/null || $SUDO apt-get install -y -qq ant >/dev/null; fi
-GM="$V/GRASSMARLIN/GM3/lib"; MVN=https://repo1.maven.org/maven2
-[ -s "$GM/antlr-4.5-complete.jar" ] || curl -sfL --retry 4 --retry-delay 2 --max-time 120 -o "$GM/antlr-4.5-complete.jar" https://www.antlr.org/download/antlr-4.5-complete.jar || curl -sfL --retry 4 --retry-delay 2 -o "$GM/antlr-4.5-complete.jar" $MVN/org/antlr/antlr4/4.5/antlr4-4.5.jar
-[ -s "$GM/commons-io-2.4.jar" ] || curl -sfL --retry 4 --retry-delay 2 -o "$GM/commons-io-2.4.jar" $MVN/commons-io/commons-io/2.4/commons-io-2.4.jar
-[ -s "$GM/commons-lang3-3.3.2.jar" ] || curl -sfL --retry 4 --retry-delay 2 -o "$GM/commons-lang3-3.3.2.jar" $MVN/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar
-for j in antlr-4.5-complete commons-io-2.4 commons-lang3-3.3.2; do [ -s "$GM/$j.jar" ] || echo "missing $j.jar (network?) — rerun ./install.sh" >>"$LOG/grassmarlin.log"; done
-( cd "$V/GRASSMARLIN/GM3" && env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS JAVA_HOME="$OZ/runtime/jdk8fx" PATH="$OZ/runtime/jdk8fx/bin:$PATH" ant -q -f build-ant.xml distribution ) \
-  >"$LOG/grassmarlin.log" 2>&1 && ok grassmarlin || bad grassmarlin
+GM="$V/GRASSMARLIN/GM3/lib"
+# fetch a jar: try every mirror, several rounds, and keep it only if it is a real jar
+jar() { f="$GM/$1.jar"; shift
+  unzip -tqq "$f" >/dev/null 2>&1 && return 0
+  for round in 1 2 3; do for u in "$@"; do
+    curl -sfL --retry 3 --retry-delay 2 --max-time 180 -o "$f.part" "$u" && unzip -tqq "$f.part" >/dev/null 2>&1 && mv "$f.part" "$f" && return 0
+  done; sleep $((round*3)); done; rm -f "$f.part"; return 1; }
+M1=https://repo1.maven.org/maven2; M2=https://repo.maven.apache.org/maven2; M3=https://maven-central.storage-download.googleapis.com/maven2
+GMOK=1
+jar antlr-4.5-complete https://www.antlr.org/download/antlr-4.5-complete.jar $M1/org/antlr/antlr4/4.5/antlr4-4.5.jar $M2/org/antlr/antlr4/4.5/antlr4-4.5.jar || GMOK=0
+jar commons-io-2.4 $M1/commons-io/commons-io/2.4/commons-io-2.4.jar $M2/commons-io/commons-io/2.4/commons-io-2.4.jar $M3/commons-io/commons-io/2.4/commons-io-2.4.jar || GMOK=0
+jar commons-lang3-3.3.2 $M1/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar $M2/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar $M3/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar || GMOK=0
+if [ "$GMOK" = 1 ]; then
+  ( cd "$V/GRASSMARLIN/GM3" && env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS JAVA_HOME="$OZ/runtime/jdk8fx" PATH="$OZ/runtime/jdk8fx/bin:$PATH" ant -q -f build-ant.xml distribution ) \
+    >"$LOG/grassmarlin.log" 2>&1 && ok grassmarlin || bad grassmarlin
+else
+  echo "a library download failed after every mirror; check the connection and rerun ./install.sh" >"$LOG/grassmarlin.log"; bad grassmarlin
+fi
 # Ghidra: latest public release, needs JDK 21.
 if [ ! -x "$V/ghidra/ghidraRun" ]; then
   if [ "$OS" = "Darwin" ]; then
