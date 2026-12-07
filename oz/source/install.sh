@@ -136,7 +136,13 @@ if [ "${JHAVE:-0}" -lt "$JMIN" ] 2>/dev/null; then
   echo "java for ghidra: wants $JMIN, got $("$OZ/runtime/jdk-ghidra/bin/java" -version 2>&1 | head -1)" >>"$LOG/ghidra.log"
 fi
 rm -rf "$OZ/runtime/jdk21" "$OZ/runtime/jdk21-dl"   # earlier v1.2.2 layout
-[ -x "$V/ghidra/ghidraRun" ] && [ -x "$OZ/runtime/jdk-ghidra/bin/java" ] && ok ghidra || bad ghidra
+# The public Ghidra release ships its decompiler only for Intel Linux/Windows/Mac. On Apple Silicon or ARM Linux,
+# compile it here (NSA's own Gradle task; needs the Xcode command line tools or a C++ compiler).
+case "$OS-$AZ" in Darwin-aarch64) GP=mac_arm_64;; Darwin-x64) GP=mac_x86_64;; *-aarch64) GP=linux_arm_64;; *) GP=linux_x86_64;; esac
+if [ -x "$V/ghidra/ghidraRun" ] && [ ! -x "$V/ghidra/Ghidra/Features/Decompiler/os/$GP/decompile" ] && [ ! -x "$V/ghidra/Ghidra/Features/Decompiler/build/os/$GP/decompile" ]; then
+  ( cd "$V/ghidra/support/gradle" && JAVA_HOME="$OZ/runtime/jdk-ghidra" PATH="$OZ/runtime/jdk-ghidra/bin:$PATH" ./gradlew -q buildNatives ) >"$LOG/ghidra-natives.log" 2>&1
+fi
+[ -x "$V/ghidra/ghidraRun" ] && [ -x "$OZ/runtime/jdk-ghidra/bin/java" ] && { [ -x "$V/ghidra/Ghidra/Features/Decompiler/os/$GP/decompile" ] || [ -x "$V/ghidra/Ghidra/Features/Decompiler/build/os/$GP/decompile" ]; } && ok ghidra || bad ghidra
 command -v tor >/dev/null && ok tor || bad tor
 
 echo "== Oz: Rust app (oz, oz-desk) and Craft launcher"
