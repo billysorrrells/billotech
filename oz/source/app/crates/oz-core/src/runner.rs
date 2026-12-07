@@ -30,8 +30,8 @@ pub fn command(h: &Home, c: &Comp, args: &[String]) -> Command {
     if let Some(d) = c.cwd { cmd.current_dir(h.p(d)); }
     cmd.envs(h.keys());
     cmd.env("OZ_HOME", &h.root);
-    // Oz's private Java 21 (for Ghidra): put it first so tools find it without a system install
-    let jdk = h.root.join("runtime/jdk21");
+    // Oz's private Java (the version Ghidra asks for): put it first so tools find it without a system install
+    let jdk = h.root.join("runtime/jdk-ghidra");
     if jdk.join("bin/java").exists() {
         cmd.env("JAVA_HOME", &jdk);
         let path = std::env::var("PATH").unwrap_or_default();

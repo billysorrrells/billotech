@@ -115,22 +115,28 @@ if [ "$GMOK" = 1 ]; then
 else
   echo "a library download failed after every mirror; check the connection and rerun ./install.sh" >"$LOG/grassmarlin.log"; bad grassmarlin
 fi
-# Ghidra: official NSA release from GitHub (Mac and Linux), with its own Java 21 inside Oz — no admin password.
-if [ ! -x "$OZ/runtime/jdk21/bin/java" ]; then
-  U=$(curl -s "https://api.azul.com/metadata/v1/zulu/packages/?java_version=21&os=$AZOS&arch=$AZ&java_package_type=jdk&javafx_bundled=false&archive_type=tar.gz&latest=true&release_status=ga" | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['download_url'])" 2>/dev/null)
-  if [ -n "$U" ]; then
-    curl -sfL --retry 4 "$U" -o /tmp/oz_jdk21.tgz && mkdir -p "$OZ/runtime/jdk21-dl" && tar xzf /tmp/oz_jdk21.tgz -C "$OZ/runtime/jdk21-dl" && rm -f /tmp/oz_jdk21.tgz
-    J=$(find "$OZ/runtime/jdk21-dl" -name java -path "*/bin/*" -type f | head -1)
-    [ -n "$J" ] && ln -sfn "$(dirname "$(dirname "$J")")" "$OZ/runtime/jdk21"
-  fi
-fi
+# Ghidra: official NSA release from GitHub (Mac and Linux), plus the exact Java version that release asks for,
+# kept inside Oz (runtime/jdk-ghidra) — no admin password, no system Java needed.
 if [ ! -x "$V/ghidra/ghidraRun" ]; then
   Z=$(curl -s https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest | grep -oE 'https://[^"]+_PUBLIC_[0-9]+\.zip' | head -1)
   { echo "release: ${Z:-none found}"; [ -n "$Z" ] && curl -sfL --retry 4 "$Z" -o /tmp/oz_ghidra.zip && unzip -q -o /tmp/oz_ghidra.zip -d "$OZ/runtime" && rm -f /tmp/oz_ghidra.zip; } >"$LOG/ghidra.log" 2>&1
   G=$(ls -d "$OZ"/runtime/ghidra_*_PUBLIC 2>/dev/null | tail -1)
   [ -n "${G:-}" ] && ln -sfn "$G" "$V/ghidra"
 fi
-[ -x "$V/ghidra/ghidraRun" ] && ok ghidra || bad ghidra
+JMIN=$(grep -E '^application.java.min=' "$V/ghidra/Ghidra/application.properties" 2>/dev/null | cut -d= -f2); JMIN=${JMIN:-21}
+JHAVE=$("$OZ/runtime/jdk-ghidra/bin/java" -version 2>&1 | head -1 | grep -oE '"[0-9]+' | tr -d '"')
+if [ "${JHAVE:-0}" -lt "$JMIN" ] 2>/dev/null; then
+  U=$(curl -s "https://api.azul.com/metadata/v1/zulu/packages/?java_version=$JMIN&os=$AZOS&arch=$AZ&java_package_type=jdk&javafx_bundled=false&archive_type=tar.gz&latest=true&release_status=ga" | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['download_url'])" 2>/dev/null)
+  if [ -n "$U" ]; then
+    rm -rf "$OZ/runtime/jdk-ghidra-dl"; mkdir -p "$OZ/runtime/jdk-ghidra-dl"
+    curl -sfL --retry 4 "$U" -o /tmp/oz_jdkg.tgz && tar xzf /tmp/oz_jdkg.tgz -C "$OZ/runtime/jdk-ghidra-dl" && rm -f /tmp/oz_jdkg.tgz
+    J=$(find "$OZ/runtime/jdk-ghidra-dl" -name java -path "*/bin/*" -type f | head -1)
+    [ -n "$J" ] && ln -sfn "$(dirname "$(dirname "$J")")" "$OZ/runtime/jdk-ghidra"
+  fi
+  echo "java for ghidra: wants $JMIN, got $("$OZ/runtime/jdk-ghidra/bin/java" -version 2>&1 | head -1)" >>"$LOG/ghidra.log"
+fi
+rm -rf "$OZ/runtime/jdk21" "$OZ/runtime/jdk21-dl"   # earlier v1.2.2 layout
+[ -x "$V/ghidra/ghidraRun" ] && [ -x "$OZ/runtime/jdk-ghidra/bin/java" ] && ok ghidra || bad ghidra
 command -v tor >/dev/null && ok tor || bad tor
 
 echo "== Oz: Rust app (oz, oz-desk) and Craft launcher"
