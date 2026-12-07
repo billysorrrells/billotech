@@ -17,13 +17,23 @@ pub fn missing_keys(h: &Home, c: &Comp) -> Vec<&'static str> {
 
 /// The exact process a component launches.
 pub fn command(h: &Home, c: &Comp, args: &[String]) -> Command {
-    let mut cmd = Command::new(c.program_path(h));
+    let is_root = std::env::var("USER").map(|u| u == "root").unwrap_or(false);
+    let mut cmd = if c.admin && !is_root {
+        let mut s = Command::new("sudo");
+        s.arg(c.program_path(h));
+        s
+    } else { Command::new(c.program_path(h)) };
     for a in c.pre {
         match a.strip_prefix('@') { Some(rel) => cmd.arg(h.p(rel)), None => cmd.arg(a) };
     }
     if args.is_empty() { cmd.args(c.defaults); } else { cmd.args(args); }
     if let Some(d) = c.cwd { cmd.current_dir(h.p(d)); }
     cmd.envs(h.keys());
+    cmd.env("OZ_HOME", &h.root);
+    if h.tor_on() && c.name != "tor" {
+        let p = "socks5h://127.0.0.1:9050";
+        for k in ["ALL_PROXY", "all_proxy", "HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"] { cmd.env(k, p); }
+    }
     cmd
 }
 

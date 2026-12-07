@@ -2,7 +2,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use eframe::egui::{self, Color32, RichText};
-use oz_core::{home::KEY_NAMES, playbook, registry, report, runner, scope, Comp, Event, Home, Kind, Row, Status, Store};
+use oz_core::{home::{KEY_NAMES, SWITCHES}, playbook, registry, report, runner, scope, Comp, Event, Home, Kind, Row, Status, Store};
 use std::{collections::HashMap, sync::Arc};
 use tokio::{runtime::Runtime, sync::mpsc};
 
@@ -38,6 +38,8 @@ struct Desk {
     scope_text: String,
     pb_target: String,
     pb_sel: usize,
+    scope_guard: bool,
+    tor_route: bool,
 }
 
 fn main() -> eframe::Result {
@@ -57,7 +59,7 @@ fn main() -> eframe::Result {
             rt: Runtime::new().expect("tokio runtime"), home, store, comps: registry::all(), sel: 0,
             args: HashMap::new(), out: HashMap::new(), live: HashMap::new(), tx, rx, tab: Tab::Run,
             history: Vec::new(), viewing: None, keys: Vec::new(), note: String::new(),
-            case: "general".into(), cases: Vec::new(), scope_text: String::new(), pb_target: String::new(), pb_sel: 0,
+            case: "general".into(), cases: Vec::new(), scope_text: String::new(), pb_target: String::new(), pb_sel: 0, scope_guard: false, tor_route: false,
         };
         d.cases = d.store.cases().unwrap_or_default();
         d.load_keys();
@@ -81,13 +83,16 @@ impl Desk {
     fn load_keys(&mut self) {
         let mut h = Home::discover().unwrap_or_else(|_| unreachable!());
         h.reload_keys();
-        self.keys = KEY_NAMES.iter().map(|k| (k.to_string(), h.key(k).unwrap_or("").to_string())).collect();
+        self.keys = KEY_NAMES.iter().filter(|k| !SWITCHES.contains(k)).map(|k| (k.to_string(), h.key(k).unwrap_or("").to_string())).collect();
+        self.scope_guard = h.scope_on();
+        self.tor_route = h.tor_on();
         self.scope_text = std::fs::read_to_string(scope::file(&h)).unwrap_or_else(|_| scope::TEMPLATE.to_string());
     }
 
     fn save_keys(&mut self) {
         let body: String = std::iter::once("# Oz API keys — edited in Oz Desk\n".to_string())
             .chain(self.keys.iter().map(|(k, v)| format!("{k}={}\n", v.trim())))
+            .chain([format!("OZ_SCOPE_GUARD={}\n", if self.scope_guard { "on" } else { "off" }), format!("OZ_TOR={}\n", if self.tor_route { "on" } else { "off" })])
             .collect();
         match std::fs::write(self.home.keys_file(), body) {
             Ok(_) => {
@@ -328,8 +333,12 @@ impl Desk {
             }
         });
         ui.add_space(16.0);
+        ui.label(RichText::new("Switches").strong().color(ACCENT));
+        ui.checkbox(&mut self.tor_route, "Route through Tor — every tool's traffic goes through Tor (start the tor component first)");
+        ui.checkbox(&mut self.scope_guard, "Scope guard — scanners only run against the targets listed below");
+        ui.add_space(12.0);
         ui.label(RichText::new("Scope — authorized targets").strong().color(ACCENT));
-        ui.label(RichText::new("Components that touch a target directly only run against what is listed here: one IP, range (10.0.0.0/24) or domain per line.").color(DIM));
+        ui.label(RichText::new("Used when the scope guard is on: one IP, range (10.0.0.0/24) or domain per line.").color(DIM));
         ui.add(egui::TextEdit::multiline(&mut self.scope_text).font(egui::TextStyle::Monospace).desired_rows(6).desired_width(520.0));
         ui.add_space(10.0);
         if ui.add(egui::Button::new(RichText::new("  Save settings  ").strong().color(Color32::BLACK)).fill(ACCENT)).clicked() { self.save_keys() }

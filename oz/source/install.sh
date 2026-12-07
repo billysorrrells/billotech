@@ -12,10 +12,13 @@ echo "== Oz: checking toolchain"
 OS="$(uname -s)"
 if [ "$OS" = "Darwin" ]; then
   command -v brew >/dev/null || { echo "Install Homebrew first: https://brew.sh"; exit 1; }
-  brew install -q libpcap perl node git >/dev/null 2>&1 || true
+  brew install -q libpcap perl node git tor >/dev/null 2>&1 || true
+  brew install -q --cask google-earth-pro >"$LOG/earth.log" 2>&1 || true
+  brew install -q --cask maltego >"$LOG/maltego.log" 2>&1 || true
 elif command -v apt-get >/dev/null; then
   SUDO=""; [ "$(id -u)" = 0 ] || SUDO=sudo
-  $SUDO apt-get update -qq && $SUDO apt-get install -y -qq build-essential libpcap-dev libssl-dev libffi-dev libxml2-dev libxslt1-dev perl nodejs npm git curl >/dev/null
+  $SUDO apt-get update -qq && $SUDO apt-get install -y -qq build-essential libpcap-dev libssl-dev libffi-dev libxml2-dev libxslt1-dev perl nodejs npm git curl tor >/dev/null
+  if [ ! -x /opt/google/earth/pro/googleearth ]; then curl -sfL --retry 3 -o /tmp/oz_earth.deb https://dl.google.com/dl/earth/client/current/google-earth-pro-stable_current_amd64.deb && $SUDO apt-get install -y -qq /tmp/oz_earth.deb >"$LOG/earth.log" 2>&1; rm -f /tmp/oz_earth.deb; fi
 fi
 command -v uv >/dev/null || { curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"; }
 uv python install 3.11 3.13 3.14 >/dev/null 2>&1
@@ -54,13 +57,31 @@ pyenv recon      3.13 -r "$V/recon-ng/REQUIREMENTS"
 pyenv metagoofil 3.13 -r "$V/metagoofil/requirements.txt"
 pyenv onion      3.13 "$V/OnionSearch"
 pyenv zoomeye    3.13 "$V/ZoomEye-python"
+pyenv archiver   3.12 "$V/auto-archiver"
+pyenv octosuite  3.13 "$V/octosuite"
+pyenv edgar      3.13 "$V/EDGAR"
+pyenv reach      3.13 "$V/Agent-Reach"
+pyenv telepathy  3.11 "$V/Telepathy-Community"
 pyenv core       3.13 "$V/shodan-python" "$V/censys-python" \
   "$V/sentinelhub-py" "$V/planet-client-python" "$V/w3w-python-wrapper" \
-  "$V/FlightRadarAPI/python" "$V/SDK/Python" requests "setuptools<81"
+  "$V/FlightRadarAPI/python" "$V/SDK/Python" requests websockets pillow "setuptools<81"
 
 echo "== Oz: web components"
 ( cd "$V/OSINT-Framework" && npm ci --silent ) >"$LOG/framework.log" 2>&1 && ok framework || bad framework
-echo "  • worldview builds on first 'oz worldview' (pulls live NASA layer data)"
+# Worldview needs Node 24: Oz keeps its own copy in runtime/node24 (no change to the system's Node).
+NODE_V=$(curl -sf https://nodejs.org/dist/index.json | python3 -c "import json,sys;print([x['version'] for x in json.load(sys.stdin) if x['version'].startswith('v24.')][0])" 2>/dev/null)
+case "$(uname -s)-$(uname -m)" in Darwin-arm64) NP=darwin-arm64;; Darwin-*) NP=darwin-x64;; Linux-aarch64) NP=linux-arm64;; *) NP=linux-x64;; esac
+if [ -n "$NODE_V" ] && [ ! -x "$OZ/runtime/node24/bin/node" ]; then
+  mkdir -p "$OZ/runtime" && curl -sfL --retry 3 "https://nodejs.org/dist/$NODE_V/node-$NODE_V-$NP.tar.gz" | tar xz -C "$OZ/runtime" \
+    && ln -sfn "$OZ/runtime/node-$NODE_V-$NP" "$OZ/runtime/node24"
+fi
+if [ ! -d "$V/worldview/build" ] && [ ! -d "$V/worldview/web/build" ]; then
+  ( cd "$V/worldview" && export PATH="$OZ/runtime/node24/bin:$PATH" && npm install --no-audit --no-fund && npm run build ) >"$LOG/worldview.log" 2>&1
+fi
+# The development build leaves name placeholders; fill them in.
+[ -d "$V/worldview/web/build" ] && grep -rlE "@(OFFICIAL_)?NAME@" "$V/worldview/web" --include=*.html --include=*.js --include=*.json 2>/dev/null \
+  | xargs -I{} perl -pi -e 's/\@OFFICIAL_NAME\@/NASA Worldview/g; s/\@NAME\@/Worldview/g' "{}" 2>/dev/null
+( [ -d "$V/worldview/build" ] || [ -d "$V/worldview/web/build" ] ) && ok worldview || bad worldview
 
 echo "== Oz: reverse engineering + industrial network map"
 ARCH="$(uname -m)"; case "$ARCH" in arm64|aarch64) AZ=aarch64;; *) AZ=x64;; esac
@@ -97,6 +118,7 @@ if [ ! -x "$V/ghidra/ghidraRun" ]; then
   [ -n "${G:-}" ] && ln -sfn "$G" "$V/ghidra"
 fi
 [ -x "$V/ghidra/ghidraRun" ] && ok ghidra || bad ghidra
+command -v tor >/dev/null && ok tor || bad tor
 
 echo "== Oz: Rust app (oz, oz-desk) and Craft launcher"
 command -v cargo >/dev/null || { curl -sSf https://sh.rustup.rs | sh -s -- -y -q; . "$HOME/.cargo/env"; }

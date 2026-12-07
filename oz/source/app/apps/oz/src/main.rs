@@ -35,6 +35,8 @@ enum Cmd {
         #[command(subcommand)]
         op: Option<ScopeOp>,
     },
+    /// Turn a switch on or off: oz switch tor on · oz switch scope off
+    Switch { name: String, state: String },
     /// Run a playbook: oz play domain example.com
     Play { name: Option<String>, target: Option<String> },
     /// Every case with its run count
@@ -93,6 +95,14 @@ async fn main() -> Result<()> {
             Ok(())
         }
         Cmd::Scope { op } => scope_cmd(&home, op.unwrap_or(ScopeOp::List)),
+        Cmd::Switch { name, state } => {
+            let key = match name.as_str() { "tor" => "OZ_TOR", "scope" => "OZ_SCOPE_GUARD", _ => bail!("switches: tor, scope") };
+            let on = matches!(state.as_str(), "on" | "true" | "1" | "yes");
+            let mut h = Home::discover()?;
+            h.set(key, if on { "on" } else { "off" })?;
+            println!("{name} {}", if on { "on" } else { "off" });
+            Ok(())
+        }
         Cmd::Play { name, target } => {
             let (Some(name), Some(target)) = (name, target) else {
                 for p in playbook::all() {
@@ -183,7 +193,8 @@ fn doctor(home: &Home) -> Result<()> {
     let keyless: Vec<_> = all.iter().filter(|c| matches!(c.status(home), Status::NeedsKey(_))).map(|c| c.name).collect();
     println!("  • {} components waiting on keys{}", keyless.len(), if keyless.is_empty() { String::new() } else { format!(": {} (oz keys)", keyless.join(", ")) });
     let sc = scope::load(home);
-    line(!sc.is_empty(), &format!("scope file lists {} authorized target(s)", sc.len()), "oz scope add <ip|range|domain>");
+    println!("  • scope guard {} ({} target(s) listed) · route through Tor {}", if home.scope_on() { "ON" } else { "off" }, sc.len(), if home.tor_on() { "ON" } else { "off" });
+    if home.tor_on() { line(registry::on_path("tor"), "tor installed", "rerun ./install.sh") }
     let free = std::process::Command::new("df").args(["-Pk", &home.root.display().to_string()]).output().ok()
         .and_then(|o| String::from_utf8(o.stdout).ok())
         .and_then(|s| s.lines().nth(1).and_then(|l| l.split_whitespace().nth(3)).and_then(|k| k.parse::<u64>().ok()));

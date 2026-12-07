@@ -90,7 +90,7 @@ fn range_ends(t: &str) -> Option<(Ipv4Addr, Ipv4Addr)> {
 }
 
 pub fn check(h: &Home, c: &Comp, args: &[String]) -> Result<()> {
-    if !c.active { return Ok(()) }
+    if !c.active || !h.scope_on() { return Ok(()) }
     let scope = load(h);
     if scope.is_empty() {
         bail!("{} touches targets directly, so it only runs against authorized targets. Add them to oz.scope (Settings in Oz Desk, or `oz scope add 10.0.0.0/24`).", c.name)

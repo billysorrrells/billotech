@@ -34,6 +34,8 @@ pub struct Comp {
     pub hint: &'static str,
     /// Touches a target directly: only runs against targets in oz.scope.
     pub active: bool,
+    /// Needs admin rights (raw packets): runs in a terminal under sudo.
+    pub admin: bool,
 }
 
 #[derive(Clone, PartialEq, Debug)]
@@ -41,7 +43,7 @@ pub enum Status { Ready, NeedsKey(Vec<&'static str>), NotBuilt }
 
 impl Comp {
     fn new(name: &'static str, group: &'static str, kind: Kind, program: &'static str, pre: &'static [&'static str]) -> Self {
-        Self { name, group, kind, program, pre, cwd: None, defaults: &[], keys: &[], init: None, interactive: false, built: None, hint: "", active: false }
+        Self { name, group, kind, program, pre, cwd: None, defaults: &[], keys: &[], init: None, interactive: false, built: None, hint: "", active: false, admin: false }
     }
     fn link(name: &'static str, url: &'static str) -> Self { Self::new(name, "Outside", Kind::Link(url), "", &[]) }
     fn cwd(mut self, d: &'static str) -> Self { self.cwd = Some(d); self }
@@ -52,6 +54,7 @@ impl Comp {
     fn built(mut self, p: &'static str) -> Self { self.built = Some(p); self }
     fn hint(mut self, h: &'static str) -> Self { self.hint = h; self }
     fn active(mut self) -> Self { self.active = true; self }
+    fn admin(mut self) -> Self { self.admin = true; self.interactive = true; self }
 
     pub fn program_path(&self, h: &Home) -> PathBuf {
         if self.program.contains('/') { h.p(self.program) } else { PathBuf::from(self.program) }
@@ -60,7 +63,9 @@ impl Comp {
     pub fn status(&self, h: &Home) -> Status {
         let built = match self.built {
             Some(p) => h.p(p).exists(),
-            None => !self.program.contains('/') || h.p(self.program).exists(),
+            None if self.program.is_empty() => true,
+            None if !self.program.contains('/') => on_path(self.program),
+            None => h.p(self.program).exists(),
         };
         if !built { return Status::NotBuilt; }
         let missing: Vec<_> = self.keys.iter().copied().filter(|k| h.key(k).is_none()).collect();
@@ -78,12 +83,27 @@ impl Comp {
     }
 }
 
+/// Is a program on PATH?
+pub fn on_path(prog: &str) -> bool {
+    std::env::var_os("PATH").map(|p| std::env::split_paths(&p).any(|d| d.join(prog).is_file())).unwrap_or(false)
+}
+
 pub fn find(name: &str) -> Option<Comp> { all().into_iter().find(|c| c.name == name) }
 
 /// Every Oz component, in display order.
 pub fn all() -> Vec<Comp> {
     use Kind::*;
     const TOOLS: &str = "@oz_tools.py";
+    #[cfg(target_os = "macos")] const OPEN: &str = "open";
+    #[cfg(target_os = "macos")] const MALTEGO: [&str; 2] = ["-a", "Maltego"];
+    #[cfg(target_os = "macos")] const EARTH: [&str; 2] = ["-a", "Google Earth Pro"];
+    #[cfg(target_os = "macos")] const MALTEGO_BUILT: &str = "/Applications/Maltego.app";
+    #[cfg(target_os = "macos")] const EARTH_BUILT: &str = "/Applications/Google Earth Pro.app";
+    #[cfg(not(target_os = "macos"))] const OPEN: &str = "sh";
+    #[cfg(not(target_os = "macos"))] const MALTEGO: [&str; 2] = ["-c", "exec maltego"];
+    #[cfg(not(target_os = "macos"))] const EARTH: [&str; 2] = ["-c", "exec google-earth-pro"];
+    #[cfg(not(target_os = "macos"))] const MALTEGO_BUILT: &str = "/usr/bin/maltego";
+    #[cfg(not(target_os = "macos"))] const EARTH_BUILT: &str = "/opt/google/earth/pro/googleearth";
     vec![
         Comp::new("harvester", "Recon", Engine, "envs/harvester/bin/theHarvester", &[]).hint("-d example.com -b all"),
         Comp::new("spiderfoot", "Recon", Web(5001), "envs/spiderfoot/bin/python", &["sf.py"])
@@ -96,7 +116,8 @@ pub fn all() -> Vec<Comp> {
             .cwd("vendor/OSINT-Framework").built("vendor/OSINT-Framework/node_modules").hint("(no args = web app)"),
 
         Comp::new("nmap", "Network", Engine, "vendor/nmap/nmap", &["--datadir", "@vendor/nmap"]).active().hint("-sV -Pn 127.0.0.1"),
-        Comp::new("masscan", "Network", Engine, "vendor/masscan/bin/masscan", &[]).active().hint("-p80,443 10.0.0.0/24 --rate 1000"),
+        Comp::new("masscan", "Network", Engine, "vendor/masscan/bin/masscan", &[]).active().admin().hint("-p80,443 10.0.0.0/24 --rate 1000"),
+        Comp::new("cve", "Network", Native, "", &[]).hint("CVE-2024-3094   or   nginx 1.24"),
         Comp::new("shodan", "Network", Engine, "envs/core/bin/shodan", &[])
             .keys(&["SHODAN_API_KEY"]).init(&["init"], "SHODAN_API_KEY").hint("host 8.8.8.8"),
         Comp::new("censys", "Network", Engine, "envs/core/bin/censys", &[])
@@ -106,21 +127,34 @@ pub fn all() -> Vec<Comp> {
 
         Comp::new("exif", "Files", Engine, "perl", &["@vendor/exiftool/exiftool"])
             .built("vendor/exiftool/exiftool").hint("photo.jpg"),
+        Comp::new("foca", "Files", Native, "", &[]).built("vendor/exiftool/exiftool").hint("example.com --limit 30   or   --dir ./documents"),
 
         Comp::new("planet", "Earth", Engine, "envs/core/bin/planet", &[]).keys(&["PL_API_KEY"]).hint("data search PSScene"),
         Comp::new("sentinel", "Earth", Engine, "envs/core/bin/python", &[TOOLS, "sentinel"])
             .keys(&["SH_CLIENT_ID", "SH_CLIENT_SECRET"]).hint("-95.36 29.76 30"),
+        Comp::new("sentinel-image", "Earth", Engine, "envs/core/bin/python", &[TOOLS, "sentinel_image"])
+            .keys(&["SH_CLIENT_ID", "SH_CLIENT_SECRET"]).hint("-95.36 29.76 30   (saves a true-color image)"),
         Comp::new("flights", "Earth", Engine, "envs/core/bin/python", &[TOOLS, "flights"]).hint("UAL"),
+        Comp::new("ships", "Earth", Engine, "envs/core/bin/python", &[TOOLS, "ships"]).keys(&["AISSTREAM_API_KEY"]).hint("29.0 -95.5 30.0 -94.5 60   (box + seconds)"),
         Comp::new("worldview", "Earth", Web(3000), "bash",
-            &["-c", "[ -d node_modules ] || npm ci; [ -d web/build ] || npm run build; npm start"])
-            .cwd("vendor/worldview").built("vendor/worldview/package.json").hint("(first run builds it)"),
+            &["-c", "export PATH=\"$OZ_HOME/runtime/node24/bin:$PATH\"; [ -d node_modules ] || npm install --no-audit --no-fund; [ -d build ] || [ -d web/build ] || npm run build; exec npm start"])
+            .cwd("vendor/worldview").built("vendor/worldview/node_modules").hint("(no args = NASA Worldview on :3000)"),
         Comp::new("w3w", "Earth", Native, "", &[]).keys(&["W3W_API_KEY"]).hint("29.7604,-95.3698  or  ///index.home.raft"),
 
         Comp::new("hibp", "Leaks", Native, "", &[]).keys(&["HIBP_API_KEY"]).hint("name@example.com"),
         Comp::new("intelx", "Leaks", Engine, "envs/core/bin/python", &[TOOLS, "intelx"]).keys(&["INTELX_API_KEY"]).hint("example.com"),
         Comp::new("onion", "Leaks", Engine, "envs/onion/bin/onionsearch", &[]).hint("\"search words\" --limit 3"),
         Comp::new("ahmia", "Leaks", Native, "", &[]).hint("search words"),
-        Comp::new("dork", "Leaks", Native, "", &[]).hint("example.com"),
+        Comp::new("dork", "Leaks", Native, "", &[]).hint("example.com   or   'site:x.com filetype:pdf'"),
+
+        Comp::new("socmint", "Social", Engine, "envs/reach/bin/agent-reach", &[]).hint("read https://x.com/user/status/123"),
+        Comp::new("telegram", "Social", Engine, "envs/telepathy/bin/python", &["-c", "from src.telepathy.telepathy import cli; cli()"])
+            .cwd("vendor/Telepathy-Community").interactive().hint("-t channelname"),
+        Comp::new("archive", "Social", Engine, "envs/archiver/bin/auto-archiver", &[]).hint("--help"),
+        Comp::new("octosuite", "Social", Engine, "envs/octosuite/bin/octosuite", &[]).interactive().hint("(opens its console)"),
+        Comp::new("edgar", "Social", Engine, "envs/edgar/bin/edgar-tool", &[]).hint("text-search \"company name\""),
+
+        Comp::new("tor", "OPSEC", Engine, "tor", &["--SocksPort", "9050"]).hint("(no args = start Tor; Settings › Route through Tor)"),
 
         Comp::new("ghidra", "Reverse", Engine, "vendor/ghidra/ghidraRun", &[]).hint("(opens Ghidra)"),
         Comp::new("ghidra-headless", "Reverse", Engine, "vendor/ghidra/support/analyzeHeadless", &[])
@@ -132,8 +166,10 @@ pub fn all() -> Vec<Comp> {
         Comp::new("craft", "Suite", Engine, "vendor/craft-launcher/target/release/artcraft-launcher", &[])
             .hint("(opens the Craft launcher)"),
 
-        Comp::link("maltego", "https://www.maltego.com/downloads/"),
-        Comp::link("earth", "https://www.google.com/earth/about/versions/#earth-pro"),
+        Comp::new("maltego", "Desktop", Engine, OPEN, &MALTEGO).built(MALTEGO_BUILT).hint("(opens Maltego)"),
+        Comp::new("earth", "Desktop", Engine, OPEN, &EARTH).built(EARTH_BUILT).hint("(opens Google Earth Pro)"),
+        Comp::link("osm-search", "https://osm-search.bellingcat.com/"),
+        Comp::link("maltego-web", "https://www.maltego.com/downloads/"),
         Comp::link("fr24", "https://www.flightradar24.com"),
         Comp::link("marinetraffic", "https://www.marinetraffic.com"),
         Comp::link("worldview-web", "https://worldview.earthdata.nasa.gov"),
