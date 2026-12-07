@@ -168,9 +168,24 @@ ln -sf "$OZ/app/target/release/oz" "$B/oz"
 ln -sf "$OZ/app/target/release/oz-desk" "$B/oz-desk"
 chmod +x "$OZ/oz.sh"
 if [ "$OS" = "Darwin" ]; then   # double-clickable Oz.app in the Oz folder
-  A="$OZ/Oz.app/Contents"; mkdir -p "$A/MacOS"
-  printf '#!/bin/bash\nexport OZ_HOME="%s"\nexec "%s/app/target/release/oz-desk"\n' "$OZ" "$OZ" >"$A/MacOS/Oz"; chmod +x "$A/MacOS/Oz"
-  printf '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleName</key><string>Oz</string><key>CFBundleExecutable</key><string>Oz</string><key>CFBundleIdentifier</key><string>com.billysorrells.oz</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>' >"$A/Info.plist"
+  # The app's main program is the real Oz desktop binary (macOS refuses unsigned script launchers),
+  # it gets its folder through LSEnvironment, and it is signed locally (ad hoc) so Gatekeeper opens it.
+  A="$OZ/Oz.app/Contents"; rm -rf "$OZ/Oz.app"; mkdir -p "$A/MacOS"
+  cp "$OZ/app/target/release/oz-desk" "$A/MacOS/Oz"
+  cat >"$A/Info.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Oz</string><key>CFBundleDisplayName</key><string>Oz</string>
+<key>CFBundleExecutable</key><string>Oz</string><key>CFBundleIdentifier</key><string>com.billysorrells.oz</string>
+<key>CFBundlePackageType</key><string>APPL</string><key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleShortVersionString</key><string>1.2</string><key>CFBundleVersion</key><string>1.2.4</string>
+<key>LSMinimumSystemVersion</key><string>11.0</string><key>NSHighResolutionCapable</key><true/>
+<key>LSEnvironment</key><dict><key>OZ_HOME</key><string>$OZ</string></dict>
+</dict></plist>
+PLIST
+  codesign --force --deep -s - "$OZ/Oz.app" >/dev/null 2>&1 || true
+  /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$OZ/Oz.app" >/dev/null 2>&1 || true
   echo "  • Oz.app is ready in your Oz folder — drag it to Applications or the Dock"
 fi
 echo
