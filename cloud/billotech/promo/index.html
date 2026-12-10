@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BilloTech AI Promo Studio · Houston promo &amp; music videos by Billy Sorrells</title>
 <meta name="description" content="AI promo videos and music videos for Houston businesses, comedians and artists, written and directed by comedian Billy Sorrells (Wild 'N Out, Roast Me, BET). Delivered in 48 hours.">
-<link rel="canonical" href="https://billysorrells.com/billotech/studio/">
+<link rel="canonical" href="https://billysorrells.com/billotech/promo/">
 <meta property="og:title" content="BilloTech AI Promo Studio"><meta property="og:description" content="Your ad, written and directed by a comedian. Houston first. Delivered in 48 hours.">
 <link rel="icon" href="/billotech/apps/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/billotech/apps/app.css"><link rel="stylesheet" href="/billotech/site.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"BilloTech AI Promo Studio","url":"https://billysorrells.com/billotech/studio/","founder":{"@type":"Person","name":"Billy Sorrells","url":"https://billysorrells.com"},"areaServed":[{"@type":"City","name":"Houston"},{"@type":"State","name":"Texas"}],"makesOffer":[
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"BilloTech AI Promo Studio","url":"https://billysorrells.com/billotech/promo/","founder":{"@type":"Person","name":"Billy Sorrells","url":"https://billysorrells.com"},"areaServed":[{"@type":"City","name":"Houston"},{"@type":"State","name":"Texas"}],"makesOffer":[
 {"@type":"Offer","name":"Starter Reel","price":"250","priceCurrency":"USD"},{"@type":"Offer","name":"Show Promo Kit","price":"400","priceCurrency":"USD"},{"@type":"Offer","name":"Monthly","price":"750","priceCurrency":"USD"},{"@type":"Offer","name":"Event Launch","price":"1500","priceCurrency":"USD"},
 {"@type":"Offer","name":"Music Visualizer","price":"300","priceCurrency":"USD"},{"@type":"Offer","name":"Lyric Video","price":"350","priceCurrency":"USD"},{"@type":"Offer","name":"AI Music Video","price":"1200","priceCurrency":"USD"}]}
 </script>
@@ -349,7 +349,7 @@ async function loadWarm(){try{const r=await api("/warm");$("fTable").innerHTML=r
 async function addWarm(w){try{await api("/lead",{method:"POST",body:JSON.stringify({org:w.org,name:w.name||w.org,email:w.email||"",phone:w.phone||"",status:"prospect",kind:"warm",source:"billo-os:"+w.from,detail:{warm_from:w.from}})});toast("Added "+w.org);load()}catch(e){toast(e.message)}}
 
 /* ---------------- outreach ---------------- */
-const SITE="billysorrells.com/billotech/studio";
+const SITE="billysorrells.com/billotech/promo";
 const DMS={
  venue:(n,b)=>`${n}! Billy Sorrells here (Wild 'N Out, Roast Me). I'm opening a few founding spots in my new AI promo studio and I want ${b} in it.\n\nI write the hook like a joke, shoot it like a movie and hand you a Reel in 48 hours — your spot, cinematic, captioned, ready to post.\n\nFounding rate this week: $250. Want a free concept for ${b} first? No strings.\n\n${SITE}`,
  comic:(n,b)=>`${n}, what's good — saw ${b} coming up. I'm cutting AI show promos for comics now: trailer, story version and an on-sale end card, written by a comic so the funny actually lands.\n\nShow Promo Kit is $400, delivered in 48h. Want me to pitch you a hook?\n\n${SITE}`,
