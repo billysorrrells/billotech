@@ -453,5 +453,6 @@ function exportCSV(){const h=["status","kind","org","name","email","phone","city
 /* ---------------- boot ---------------- */
 (async()=>{renderCats();renderLocs();renderTrends();try{CFG=(await api("/config")).config||{}}catch(e){CFG={}}renderPublic();claimReturn();if(location.hash==="#console")go("console")})();
 </script>
+<script src="/billotech/pulse.js" defer></script>
 </body>
 </html>
