@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madicin One — Eric Rashad Edition · BilloTech channel strip</title>
+<meta name="description" content="Madicin One, Eric Rashad Edition: a seven-module vocal and mastering channel strip that runs in the browser. Real EQ, FET and opto compression, saturation, space, and a master bus — plus a channel-strip recipe you can copy straight into Logic or Pro Tools.">
+<meta name="theme-color" content="#0c0b0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Madicin One — Eric Rashad Edition · BilloTech">
+<meta property="og:description" content="Six modules in one chassis, in the browser. EQ, FET, opto, saturation, space, master bus. Free.">
+<meta property="og:url" content="https://madicin-one.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="madicin-one-version" content="2.1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0b0a'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f2a93b' stroke-width='2'/%3E%3Cpath d='M16 16 L22 9' stroke='%23f2a93b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
+<style>
+/* ============================================================
+   MADICIN ONE 2.0
+   A 500-series rack strip. Meter bridge on top, six modules,
+   session notes below. Every panel shares one height grid so the
+   rails line up; every instrument tells the truth about its data.
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --bg:#0c0b0a;
+  --face:linear-gradient(#000b,#000c),url(assets/face.webp) center/cover;
+  --face2:#24211d;
+  --edge:#3a352e;
+  --ink:#efe6d4;
+  --dim:#a89f8e;
+  --acc:#f2a93b;
+  --acc-ink:#150f05;
+  --led:#ff5a2a;
+  --ring:#2b2722;
+  --cheek:transparent;
+  --screen:#080706;
+  --screen-ink:#f7d9a0;
+  --screen-dim:#948a7a;
+  --ok:#7fe3a8;
+  --bad:#ff7a4d;
+  --field:#0b0a08;
+  --field-ink:#f3ead8;
+  --wave:#f2a93b;
+  --mark:#ffb347;
+  --shadow:0 30px 60px #000c,inset 0 1px #fff2,0 0 0 2px #000,0 0 0 4px var(--edge);
+  --r:10px;
+}
+body[data-skin=wood]{
+  --face:linear-gradient(#0007,#0009),url(assets/face.webp) center/cover;
+  --face2:#2a2724;--edge:#453b2e;--acc:#ffb347;--cheek:url(assets/wood.webp) center/cover;
+}
+body[data-skin=eric]{
+  --bg:#0a0806;
+  --face:linear-gradient(#2a201355,#0a0806ee),url(assets/face.webp) center/cover;
+  --face2:#1f1b15;--edge:#6b563a;--ink:#fbf3e3;--dim:#bda98a;
+  --acc:#ecc06a;--acc-ink:#1a1206;--led:#ff4a2a;--ring:#4a3f2c;
+  --screen:#0b0906;--screen-ink:#fbeccb;--screen-dim:#a89a7f;
+  --wave:#f0c274;--mark:#ecc06a;--ok:#8fe3b0;--bad:#ff7f52;
+}
+body[data-skin=chrome]{
+  color-scheme:light;
+  --bg:#1b1e22;
+  --face:linear-gradient(180deg,#dfe3e8,#b6bcc4 58%,#cfd4da);
+  --face2:#c9ced4;--edge:#7d848d;--ink:#15171a;--dim:#3f454d;
+  --acc:#9a1f18;--acc-ink:#fff;--led:#c0301c;--ring:#9aa0a8;
+  --screen:#14181d;--screen-ink:#f2e7cf;--screen-dim:#9aa4ae;
+  --ok:#0f6b4f;--bad:#9a1f18;--field:#f7f8fa;--field-ink:#15171a;
+  --wave:#b06a12;--mark:#7a4e05;
+  --shadow:0 30px 60px #0008,inset 0 1px #fff,0 0 0 2px #6c737b,0 0 0 4px #9aa1a9;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.55 Archivo,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overflow-x:clip}
+img{max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--acc);color:var(--acc-ink);
+  padding:12px 16px;border-radius:8px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip:focus{top:12px}
+:where(button,select,textarea,input,a):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px max(3vw,12px) 28px}
+
+/* ---------- chassis ---------- */
+.chassis{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.cheek{background:var(--cheek) center/cover;background-color:#121110}
+.inner{background:var(--face);padding:16px 16px 18px;color:var(--ink);position:relative}
+
+/* ---------- header ---------- */
+.site-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 18px;align-items:start;margin-bottom:16px}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-width:0}
+h1.visually-brand{font:800 clamp(20px,2.6vw,27px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em;margin:0;
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px}
+.sig{font:400 clamp(42px,6.4vw,66px)/.9 "Mrs Saint Delafield",cursive;color:var(--acc);
+  text-shadow:0 2px 0 #00000066,0 0 18px color-mix(in srgb,var(--acc) 34%,transparent);
+  transform:rotate(-4deg);display:inline-block;padding:0 4px 0 6px}
+body[data-skin=chrome] .sig{text-shadow:0 1px 0 #ffffffaa}
+.one{font:800 clamp(17px,2.2vw,24px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:.3em;
+  border:2px solid currentColor;padding:5px 9px 4px;border-radius:5px;align-self:center}
+.tagline{flex:1 1 100%;color:var(--dim);font-size:13.5px;margin:4px 0 0}
+.nameplate{display:inline-flex;align-items:baseline;gap:9px;margin-top:8px;margin-left:4px;
+  border:1px solid var(--acc);border-radius:5px;padding:5px 10px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 13%,transparent),transparent);
+  box-shadow:inset 0 1px #ffffff1a;width:max-content;max-width:100%}
+.nameplate b{font:800 12.5px/1 Archivo,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--acc)}
+.nameplate span{font:500 9.5px/1 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.head-side{display:grid;gap:8px;justify-items:end;text-align:right}
+.medal{width:54px;height:54px;border-radius:50%;overflow:hidden;position:relative;
+  border:2px solid var(--acc);background:linear-gradient(160deg,#2a2013,#0d0b08);
+  display:grid;place-items:center;box-shadow:0 0 0 3px #00000066,inset 0 1px #ffffff22;flex:0 0 auto}
+.medal img{width:100%;height:100%;object-fit:cover;display:block}
+.medal .mono{display:none;font:800 16px/1 Archivo,sans-serif;letter-spacing:.06em;color:var(--acc)}
+.brandrow{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap}
+.edition{border:1px dashed var(--edge);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;
+  justify-content:space-between;gap:10px;background:linear-gradient(150deg,#1a150c,#100e0b);
+  text-decoration:none;color:#f6edda}
+.edition:hover{border-color:var(--acc)}
+.edition .ek{font:700 10px/1 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:#e2b25c}
+.edition h3{font:800 19px/1.08 Archivo,sans-serif;font-stretch:112%;margin:0;text-transform:uppercase;color:#f6edda}
+.edition p{margin:0;font-size:12.5px;color:#b3a58f;line-height:1.5}
+.edition .go{font:700 12px/1 Archivo,sans-serif;letter-spacing:.04em;color:#e2b25c}
+.badge{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--screen);
+  border:1px solid var(--edge);color:var(--screen-ink);border-radius:6px;padding:7px 9px;white-space:nowrap}
+.skins{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.skins button{min-height:40px;padding:0 12px;font-size:13px}
+.skins-label{flex:1 1 100%;text-align:right;font:500 11px/1 ui-monospace,monospace;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+
+/* ---------- shared panel chrome ---------- */
+.panel,.mod,.readout,.spec,.vu,.wave{background:var(--face2);border:1px solid var(--edge);border-radius:var(--r)}
+.screen{background:var(--screen);border:1px solid var(--edge);border-radius:var(--r)}
+
+/* ---------- meter bridge ---------- */
+.bridge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.5fr) minmax(0,1.05fr);
+  grid-auto-rows:200px;gap:10px;margin-bottom:12px;align-items:stretch}
+.vu{position:relative;height:100%;overflow:hidden;background:var(--screen)}
+.vu canvas{position:absolute;inset:0;width:100%;height:100%}
+.spec{position:relative;height:100%;min-height:150px;overflow:hidden;background:var(--screen)}
+.spec canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.readout{background:var(--screen);color:var(--screen-ink);padding:11px 13px;overflow:hidden;
+  font:500 12.5px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-content:start}
+.readout .rlab{color:var(--screen-dim);font-size:12px;letter-spacing:.02em}
+.readout b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;color:var(--screen-ink)}
+.readout .rhead{grid-column:1/-1;font:600 11px/1 ui-monospace,monospace;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--screen-dim);margin-bottom:2px;display:flex;justify-content:space-between;gap:8px}
+.readout .rhead span{color:var(--screen-dim);font-weight:500;letter-spacing:.06em;text-transform:none}
+.readout .grline{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap;margin-top:1px}
+.readout .grc{display:flex;flex-direction:column;gap:1px;flex:1 1 0;min-width:44px}
+.readout .grc b{font:600 10px/1 ui-monospace,monospace;letter-spacing:.1em;color:var(--screen-dim);text-align:left}
+.readout .grc i{font-style:normal;font-weight:600;font-size:13px;color:var(--screen-ink);font-variant-numeric:tabular-nums}
+.readout .rule{grid-column:1/-1;height:1px;background:color-mix(in srgb,var(--screen-ink) 14%,transparent);margin:6px 0}
+
+/* ---------- waveform / transport ---------- */
+.wave{position:relative;height:112px;overflow:hidden;background:var(--screen);margin-bottom:10px}
+.wave canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.wave-label{position:absolute;left:10px;top:7px;font:500 11px/1 ui-monospace,monospace;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--screen-dim);pointer-events:none}
+.wave-time{position:absolute;right:10px;top:7px;font:500 11.5px/1 ui-monospace,monospace;
+  color:var(--screen-ink);pointer-events:none;font-variant-numeric:tabular-nums}
+.drop{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:20px;
+  background:color-mix(in srgb,var(--screen) 82%,transparent);
+  border:2px dashed var(--acc);border-radius:var(--r);pointer-events:none}
+.drop[hidden]{display:none}
+.drop strong{display:block;font-size:17px;margin-bottom:4px}
+.drop span{display:block;color:var(--screen-dim);font-size:13px}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;pointer-events:none}
+.empty[hidden]{display:none}
+.empty strong{display:block;font-size:15.5px;color:var(--screen-ink);margin-bottom:3px}
+.empty span{display:block;font-size:12.5px;color:var(--screen-dim)}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--face2);
+  border:1px solid var(--edge);border-radius:var(--r);padding:10px;margin-bottom:12px}
+button,select{font:600 14px/1.2 Archivo,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;
+  border:1px solid var(--edge);background:linear-gradient(#3a352e,#221f1b);color:#f3ead8;cursor:pointer}
+body[data-skin=wood] button,body[data-skin=wood] select{background:linear-gradient(#42372a,#241f19)}
+body[data-skin=chrome] button,body[data-skin=chrome] select{background:linear-gradient(#fbfcfd,#c4c9cf);color:#15171a}
+button:hover{filter:brightness(1.12)}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true],button.on{box-shadow:inset 0 0 0 2px var(--acc);color:var(--ink)}
+.pwr[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--edge);background:linear-gradient(#2f2a22,#1a1712)}
+body[data-skin=chrome] .pwr[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--edge);background:linear-gradient(#e9edf1,#b9c0c7)}
+body[data-skin=chrome] button[aria-pressed=true],body[data-skin=chrome] button.on{color:#15171a}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.bar .grow{flex:1 1 220px;min-width:160px}
+.bar select{max-width:100%}
+.status{font-size:13px;color:var(--ok);min-height:20px;flex:1 1 100%;margin:0;
+  font-variant-numeric:tabular-nums}
+.status[data-tone=warn]{color:var(--acc)}
+.status[data-tone=bad]{color:var(--bad)}
+body[data-skin=chrome] .status{color:var(--ok)}
+body[data-skin=chrome] .status[data-tone=warn]{color:#7a4e05}
+body[data-skin=chrome] .status[data-tone=bad]{color:var(--bad)}
+
+/* dirty marker */
+.edited{display:inline-flex;align-items:center;gap:5px;font:600 11px/1 ui-monospace,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--mark);opacity:0;transition:opacity .15s}
+.edited[data-on=true]{opacity:1}
+.edited[hidden]{display:none}
+
+/* ---------- sources ---------- */
+.panel{background:var(--face2);border:1px solid var(--edge);border-radius:var(--r);padding:14px}
+.panel h2{font:800 17px/1.2 Archivo,sans-serif;font-stretch:112%;margin:0 0 8px;letter-spacing:-.005em}
+.panel + .panel{margin-top:0}
+.note{font-size:12.5px;color:var(--dim);line-height:1.5}
+#sources{margin-bottom:12px}
+.srcl{display:grid;gap:6px;margin:10px 0 2px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;
+  background:color-mix(in srgb,var(--screen) 55%,transparent);border:1px solid var(--edge);
+  border-radius:8px;padding:8px 10px;font-size:13px}
+.srow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.srow em{font:500 11.5px/1 ui-monospace,monospace;color:var(--dim);font-style:normal}
+.srow button{min-height:36px;padding:0 10px;font-size:12px}
+.srow .empty-row{color:var(--dim);font-weight:400}
+details{font-size:13px;color:var(--dim)}
+details summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center;gap:8px}
+details summary:hover{color:var(--acc)}
+details summary::marker{color:var(--acc)}
+details ol{padding-left:20px;margin:8px 0 0;display:grid;gap:7px;line-height:1.55}
+details b{color:var(--ink)}
+
+/* ---------- rack ---------- */
+.rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px;align-items:stretch}
+@media(max-width:1000px){.rack{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.rack{grid-template-columns:1fr}}
+.mod{display:flex;flex-direction:column;padding:12px 12px 10px;position:relative;
+  background:linear-gradient(#ffffff08,#0003),var(--face2);
+  border-top:3px solid var(--acc);box-shadow:inset 0 1px #fff1;transition:opacity .18s,border-color .18s}
+.mod[data-on=false]{border-top-color:var(--edge)}
+.mod[data-on=false] .knobs,.mod[data-on=false] .mm,.mod[data-on=false] select{opacity:.42;filter:grayscale(.7)}
+.mod[data-on=false]::after{content:"BYPASSED";position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);z-index:2;
+  font:700 9.5px/1 ui-monospace,monospace;letter-spacing:.2em;color:var(--acc);
+  background:var(--face2);border:1px solid var(--acc);border-radius:4px;padding:4px 6px;pointer-events:none}
+.modhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;min-height:36px}
+.modhead h3{font:800 13.5px/1.15 Archivo,sans-serif;font-stretch:112%;letter-spacing:.01em;
+  margin:0;text-transform:uppercase}
+.modhead h3 span{display:block;font:500 10px/1.4 ui-monospace,monospace;letter-spacing:.14em;
+  color:var(--dim);text-transform:uppercase;margin-top:3px}
+.pwr{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 10px;
+  font:700 11px/1 ui-monospace,monospace;letter-spacing:.12em}
+.pwr .led{width:8px;height:8px;border-radius:50%;background:#4a3a2a;box-shadow:none}
+.pwr[aria-pressed=true] .led{background:var(--led);box-shadow:0 0 9px var(--led)}
+.mod select{width:100%;margin-bottom:10px;min-height:40px;font-size:13px}
+.grp{margin-bottom:6px}
+.glab{display:block;font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--dim);margin:0 0 7px}
+.knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 2px}
+.mod[data-mod=air] .knobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.k{display:grid;justify-items:center;gap:3px;text-align:center}
+.k .v{font:600 12px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.k .lb{font:500 12px/1.25 Archivo,sans-serif;color:var(--dim);text-align:center;
+  overflow-wrap:anywhere;hyphens:auto}
+.knob{position:relative;width:62px;height:62px;border-radius:50%;touch-action:none;cursor:ns-resize}
+.knob:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.knob::after{content:"";position:absolute;inset:-4px;border-radius:50%}
+.viz{display:block;width:100%;flex:1 1 auto;min-height:56px;margin:10px 0 0;border-radius:6px;background:color-mix(in srgb,var(--screen) 65%,var(--face2));border:1px solid var(--edge)}
+.mod[data-on=false] .viz{opacity:.4}
+.mm{display:grid;grid-template-columns:auto 1fr auto;gap:4px 7px;align-items:center;
+  margin-top:auto;padding-top:9px;border-top:1px solid var(--edge);
+  font:500 11px/1 ui-monospace,monospace;color:var(--dim)}
+.mm .mlab{letter-spacing:.06em}
+.mm .mtr{height:6px;border-radius:3px;background:color-mix(in srgb,var(--screen) 80%,var(--face2));
+  position:relative;overflow:hidden}
+.mm .mtr i{position:absolute;inset:0 auto 0 0;width:var(--w,0%);
+  background:linear-gradient(90deg,#3fae6a,#d8c24a 76%,var(--led));transition:width .05s linear}
+.mm .mtr.g{direction:rtl}
+.mm .mtr.g i{inset:0 0 0 auto;background:linear-gradient(270deg,var(--led),#ffb36b)}
+.mm b{font-weight:600;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;min-width:38px}
+
+/* ---------- lower ---------- */
+.lower{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;align-items:start}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{min-height:40px;font-size:13px;padding:0 12px}
+pre{background:var(--screen);color:var(--screen-ink);border:1px solid var(--edge);border-radius:8px;
+  padding:12px 13px;font:12.5px/1.62 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  max-height:340px;overflow:auto;white-space:pre-wrap;margin:0;-webkit-text-size-adjust:100%}
+pre:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+textarea,input[type=text],input[type=email],input[type=password]{
+  width:100%;font:16px/1.5 Archivo,sans-serif;background:var(--field);color:var(--field-ink);
+  border:1px solid var(--edge);border-radius:8px;padding:11px 12px}
+textarea{min-height:104px;resize:vertical}
+form#authF{display:none;gap:8px;margin-top:10px;grid-template-columns:1fr 1fr auto;align-items:center}
+form#authF[data-open=true]{display:grid}
+body[data-skin=chrome] textarea,body[data-skin=chrome] input[type=text],
+body[data-skin=chrome] input[type=email],body[data-skin=chrome] input[type=password]{background:#fff;color:#15171a}
+.fine{font-size:11.5px;color:var(--dim);line-height:1.5;margin:14px 0 0}
+
+/* ---------- footer ---------- */
+.site-foot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--edge);font-size:12.5px;color:var(--dim)}
+.site-foot a{color:var(--acc);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.site-foot a:hover{border-bottom-color:var(--acc)}
+.site-foot b{color:var(--acc);font-weight:700}
+.site-foot .keys{font:500 11px/1.4 ui-monospace,monospace}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .bridge{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+  .vu{height:200px}
+  .spec{grid-column:1/-1;grid-row:2;height:180px}
+  .readout{grid-row:2;overflow:visible}
+}
+@media(max-width:900px){
+  .lower{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .site-head{grid-template-columns:1fr}
+  .head-side{justify-items:start;text-align:left;grid-auto-flow:row}
+  .skins{justify-content:flex-start}
+  .skins-label{text-align:left}
+  .chassis{grid-template-columns:8px minmax(0,1fr) 8px}
+  .inner{padding:13px 12px 16px}
+  .rack{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .knob{width:58px;height:58px}
+  .k .v,.k .lb{font-size:11.5px}
+  .bar{gap:7px}
+  .bar button,.bar select{flex:1 1 auto}
+  .bar .grow{flex:1 1 100%}
+}
+@media(max-width:520px){
+  .bridge{grid-template-columns:1fr 1fr}
+  .spec,.readout{grid-column:1/-1}
+  .readout{grid-row:auto}
+  .rack{grid-template-columns:1fr 1fr}
+  .mod{padding:11px 9px 9px}
+  .modhead h3{font-size:12px}
+  .pwr{padding:0 7px;min-height:38px;gap:5px}
+  .pwr .pwtxt{font-size:10px}
+  .knobs{gap:9px 0}
+  .knob{width:54px;height:54px}
+  .vu{height:160px}
+  .wave{height:104px}
+  form#authF[data-open=true]{grid-template-columns:1fr}
+  .site-foot{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:360px){
+  .rack{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .chassis{box-shadow:none;border:1px solid #ccc}
+  .bar,.skins,.tabs,.wave,.bridge{display:none}
+}
+</style>
+<style>
+.creditbar-er{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:0;padding:9px 16px;
+  border-top:1px solid rgba(242,169,59,.18);border-bottom:1px solid rgba(242,169,59,.1);
+  background:radial-gradient(520px 80px at 50% 0%,rgba(242,169,59,.08),transparent 72%);
+  font-family:'Archivo',system-ui,sans-serif}
+.creditbar-er .k{font-size:7px;letter-spacing:.28em;text-transform:uppercase;color:#a89f8e}
+.creditbar-er b{font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-stretch:112%;
+  font-size:clamp(20px,2.6vw,34px);letter-spacing:.08em;line-height:1;
+  background:linear-gradient(180deg,#ffe6b0,#f2a93b 55%,#a86a14);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(242,169,59,.35))}
+.creditbar-er .sep{color:rgba(242,169,59,.4);font-size:18px}
+.er-plate{display:flex;align-items:center;justify-content:center;gap:9px;margin:8px 0 0;
+  font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.24em;text-transform:uppercase;color:#8a8070}
+.er-plate b{color:#f2a93b;font-weight:700}
+</style>
+</head>
+<body data-skin="eric">
+<a class="skip" href="#rack">Skip to the modules</a>
+<div class="wrap">
+<div class="chassis"><div class="cheek"></div><div class="inner">
+
+  <header class="site-head">
+    <div class="brand">
+      <div class="brandrow">
+        <div class="medal" aria-hidden="true">
+          <img src="assets/eric.jpg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="mono">ER</span>
+        </div>
+        <h1 class="visually-brand"><span class="sig" aria-hidden="true">Madicin</span><span class="one">ONE</span>
+          <span class="sr-only">Madicin One — BilloTech signature channel strip</span></h1>
+      </div>
+      <div class="nameplate"><b>Eric Rashad</b><span>Edition</span></div>
+      <p class="tagline">Seven modules in one chassis — vocal, guitar, mastering, and the Air stage.</p>
+    </div>
+    <div class="head-side">
+      <span class="badge">v2.1 · Eric Rashad Edition</span>
+      <div class="skins" role="group" aria-label="Faceplate">
+        <span class="skins-label" aria-hidden="true">Faceplate</span>
+        <button data-skin-btn="classic" aria-pressed="true">Classic</button>
+        <button data-skin-btn="wood" aria-pressed="false">Wood</button>
+        <button data-skin-btn="chrome" aria-pressed="false">Chrome</button>
+        <button data-skin-btn="eric" aria-pressed="false">Eric</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="creditbar-er">
+    <span class="k">Styled by</span><b>ERIC RASHAD MUSIC</b>
+    <span class="sep">·</span>
+    <span class="k">Powered through</span><b>BILLO TECH</b>
+  </div>
+  <div class="er-plate"><span>MADICIN ONE</span><span>·</span><b>ER-1969</b><span>·</span><span>BILLO TECH</span></div>
+
+  <main>
+    <section class="bridge" aria-label="Meter bridge">
+      <div class="vu"><canvas id="vuL" role="img" aria-label="Left channel VU meter"></canvas></div>
+      <div class="vu"><canvas id="vuR" role="img" aria-label="Right channel VU meter"></canvas></div>
+      <div class="spec"><canvas id="spec" role="img" aria-label="Spectrum and EQ curve"></canvas></div>
+      <div class="readout" aria-live="off">
+        <div class="rhead">Output <span>dBFS</span></div>
+        <span class="rlab">Peak L</span><b id="pkL">–inf</b>
+        <span class="rlab">Peak R</span><b id="pkR">–inf</b>
+        <span class="rlab">RMS</span><b id="rms">–inf</b>
+        <span class="rlab">LUFS-M</span><b id="lufs">–inf</b>
+        <span class="rlab">Correlation</span><b id="corr">0.00</b>
+        <div class="rule"></div>
+        <div class="rhead">Gain reduction <span>dB</span></div>
+        <div class="grline">
+          <span class="grc"><b>FET</b><i id="gr_fc">0.0</i></span>
+          <span class="grc"><b>OPTO</b><i id="gr_oc">0.0</i></span>
+          <span class="grc"><b>GLUE</b><i id="gr_gc">0.0</i></span>
+          <span class="grc"><b>LIM</b><i id="gr_lim">0.0</i></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Track">
+      <div class="wave" id="waveBox">
+        <canvas id="wave" role="img" tabindex="0" aria-label="Waveform. Click, drag or use arrow keys to seek."></canvas>
+        <span class="wave-label" id="waveLabel">Waveform</span>
+        <span class="wave-time" id="waveTime">0:00.0 / 0:00.0</span>
+        <div class="empty" id="empty"><div><strong>Drop a vocal here</strong><span>or press Load raw vocal — WAV, AIFF, MP3, M4A</span></div></div>
+        <div class="drop" id="drop" hidden><div><strong>Drop to load</strong><span>First file becomes the raw vocal · extra files load as references</span></div></div>
+      </div>
+      <div class="bar">
+        <button id="loadBtn" type="button">Load raw vocal</button>
+        <input class="sr-only" type="file" id="fileIn" accept="audio/*" aria-label="Load the raw vocal or track">
+        <button id="play" type="button" aria-pressed="false">Play</button>
+        <button id="ab" type="button" aria-pressed="false">A/B bypass</button>
+        <label class="sr-only" for="preset">Preset</label>
+        <select id="preset" class="grow"></select>
+        <span class="edited" id="edited" hidden>edited</span>
+        <button id="refBtn" type="button">+ References</button>
+        <input class="sr-only" type="file" id="refIn" accept="audio/*" multiple aria-label="Add reference tracks">
+        <button id="print" type="button">Print WAV</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite" data-tone="warn">Load a track to start.</p>
+    </section>
+
+    <section class="panel" id="sources" aria-labelledby="h-sources">
+      <h2 id="h-sources">Sources</h2>
+      <p class="note" style="margin:0">The raw vocal runs through the strip. References play untouched and level-matched to the strip's output, so you hear the difference and not the volume. <b>Match</b> turns a reference into a custom knob setting.</p>
+      <div class="srcl" id="srcList"></div>
+      <details>
+        <summary>How to bring a session in from Logic</summary>
+        <ol>
+          <li><b>Raw vocal:</b> select the dry region, <b>Track › Bounce in Place</b> (⌃⌘B) with plug-ins off, or <b>File › Export › Selection as Audio File</b>. Load it above.</li>
+          <li><b>Your mixed version of the same take:</b> solo the vocal with your chain on, <b>File › Bounce › Project or Section</b>, 24-bit WAV. Add it with <b>+ References</b> and press <b>Match</b> — the strip learns your tone and level from the before/after pair.</li>
+          <li><b>Records you mix toward:</b> add 3–5 as references and A/B them against the strip.</li>
+          <li><b>Your channel strip:</b> in the mixer, click the strip's settings button › <b>Save Channel Strip Setting As…</b>, screenshot each plug-in window, and send it with a Tune request.</li>
+          <li><b>Whole song:</b> <b>File › Export › All Tracks as Audio Files</b> gives every stem; load the lead vocal stem here.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="rack" id="rack" aria-label="Modules"></section>
+
+    <section class="lower" aria-label="Session notes">
+      <div class="panel">
+        <h2>Lay it in your session</h2>
+        <div class="tabs" role="group" aria-label="Output format">
+          <button data-lay="logic" aria-pressed="true">Logic channel strip</button>
+          <button data-lay="pt" aria-pressed="false">Pro Tools insert chain</button>
+          <button data-lay="print" aria-pressed="false">Print &amp; drag</button>
+        </div>
+        <pre id="lay" tabindex="0" aria-label="Settings recipe"></pre>
+        <div class="rowbtns"><button id="copyLay" type="button">Copy</button><button id="dlPreset" type="button">Save preset (.json)</button></div>
+      </div>
+      <div class="panel">
+        <h2>Tweak the sound</h2>
+        <p class="note" style="margin:0 0 10px">Say what to change. It goes to the Billo OS lane with every knob setting attached, and the answer comes back as knob moves you can hear.</p>
+        <div class="tabs" role="group" aria-label="Request type">
+          <button data-rt="tune" aria-pressed="true">Tune</button>
+          <button data-rt="style" aria-pressed="false">New style</button>
+        </div>
+        <label class="sr-only" for="reqText">What should change?</label>
+        <textarea id="reqText" rows="4" placeholder="e.g. Make the halo darker, longer tail, more slap delay on the ad-libs"></textarea>
+        <div class="rowbtns"><button id="send" type="button">Tweak the sound</button><button id="undoTweak" type="button" disabled>Undo tweak</button></div>
+        <form id="authF" data-open="false" autocomplete="on">
+          <input type="email" id="authE" placeholder="Owner email" autocomplete="username" aria-label="Owner email">
+          <input type="password" id="authP" placeholder="Billo OS password" autocomplete="current-password" aria-label="Password">
+          <button type="submit">Sign in</button>
+        </form>
+        <p class="status" id="reqStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <p class="fine">Artist chains are “-style” starting points built from how those records are commonly engineered — not the engineers' actual session settings. Meters: sample peak per channel, K-weighted momentary loudness (400 ms, ungated). Nothing you load leaves this browser.</p>
+  </main>
+
+  <footer class="site-foot">
+    <span>Madicin One · <b>Eric Rashad Edition</b> · <a href="https://billysorrells.com/billotech">BilloTech</a> · <a href="https://billysorrells.com/billotech/studio/soundcraft/">Billo Sound</a></span>
+    <span>v2.1</span>
+    <span class="keys">Keys: Tab to a knob · ↑↓ ←→ adjust · Shift fine · double-click reset · Space play/stop</span>
+  </footer>
+</div><div class="cheek"></div></div>
+</div>
+<noscript><p style="max-width:60ch;margin:24px auto;color:#efe6d4;font:16px/1.5 system-ui">Madicin One needs JavaScript for its audio engine. Turn it on and reload.</p></noscript>
+<script src="madicin.js" defer></script>
+</body>
+</html>

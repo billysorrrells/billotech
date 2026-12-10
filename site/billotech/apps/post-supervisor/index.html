@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premiere First AI Post Supervisor</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#07080d;color:#f5f7fb;font-family:Inter,Segoe UI,system-ui,-apple-system,sans-serif}button,input,select{font:inherit}
+body{overflow-x:hidden;background:radial-gradient(circle at 12% -8%,rgba(217,119,6,.22),transparent 28rem),radial-gradient(circle at 86% 6%,rgba(20,184,166,.16),transparent 27rem),radial-gradient(circle at 62% 112%,rgba(185,28,28,.16),transparent 35rem),#07080d}
+body:before{content:"";position:fixed;inset:-14vh -8vw auto -8vw;height:70vh;pointer-events:none;opacity:.22;background:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:56px 56px;transform:perspective(680px) rotateX(62deg) translateY(-116px);transform-origin:top;mask-image:linear-gradient(to bottom,#000,transparent 82%);z-index:0}
+a{color:#ffd166;text-decoration:none}a:hover{text-decoration:underline}.shell{position:relative;z-index:2;max-width:1620px;margin:0 auto;padding:22px}.top{position:sticky;top:0;z-index:20;margin:-22px -22px 18px;padding:16px 22px;background:rgba(7,8,13,.84);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 16px 60px rgba(0,0,0,.42);backdrop-filter:blur(20px) saturate(1.2)}
+.top-inner{max-width:1620px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}.brand{letter-spacing:.11em;text-transform:uppercase;font-weight:900;font-size:14px;white-space:nowrap}.brand b{color:#ffd166}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a,.btn{border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));color:#f4f7fb;border-radius:8px;padding:9px 11px;cursor:pointer;text-align:center}.nav a:hover,.btn:hover{border-color:#ffd166;text-decoration:none}.status-pill{border:1px solid rgba(34,197,94,.35);background:rgba(22,101,52,.22);color:#bbf7d0;border-radius:999px;padding:8px 11px;font-size:12px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(320px,1.1fr) minmax(320px,.9fr);gap:18px;align-items:stretch;margin:10px 0 18px}.hero-panel,.panel,.card{border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(17,20,29,.94),rgba(10,12,18,.94));border-radius:8px;box-shadow:0 20px 48px rgba(0,0,0,.28)}.hero-panel{padding:24px;min-height:330px;position:relative;overflow:hidden}.hero-panel:after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border:1px solid rgba(255,209,102,.22);transform:rotate(25deg);box-shadow:0 0 90px rgba(255,209,102,.08)}.eyebrow{color:#ffd166;text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:800}.h1{font-size:clamp(34px,4.6vw,72px);line-height:.94;margin:16px 0 14px;font-weight:950;letter-spacing:0}.lead{max-width:880px;color:#c7ceda;font-size:17px;line-height:1.58}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.primary{background:linear-gradient(90deg,#b91c1c,#d97706)!important;border-color:#f59e0b!important;color:#fff!important}.danger-soft{border-color:rgba(248,113,113,.35)!important;background:rgba(127,29,29,.22)!important;color:#fecaca!important}
+.readiness{padding:18px;display:grid;gap:14px}.score{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}.dial{width:126px;height:126px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffd166 var(--score),rgba(255,255,255,.1) 0);position:relative}.dial:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#0d111a}.dial strong{position:relative;font-size:36px}.meter{height:10px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden}.meter span{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#ffd166,#14b8a6);width:var(--w)}.micro{color:#9ca6b5;font-size:12px;line-height:1.45}.section{margin-top:22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:12px}.section h2{margin:0;font-size:18px;text-transform:uppercase;letter-spacing:.1em}.section p{margin:6px 0 0;color:#9ca6b5}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}.panel,.card{padding:16px;min-width:0}.kpi{font-size:34px;font-weight:950;line-height:1}.label{color:#aab2c0;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-top:5px}.list{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}.list li{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);border-radius:8px;padding:9px 10px;color:#d8dde6}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{border-bottom:1px solid rgba(255,255,255,.08);padding:9px 8px;text-align:left;vertical-align:top}.table th{color:#ffd166;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.code{font-family:Consolas,Menlo,monospace;font-size:12px;color:#dce4f2;word-break:break-word}.rail{display:flex;gap:8px;flex-wrap:wrap}.tag{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 9px;color:#cfd6e3;font-size:12px}
+.searchbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(160px,230px) minmax(160px,230px) auto;gap:10px;margin-bottom:14px}.searchbar input,.searchbar select{min-height:42px;border:1px solid rgba(255,255,255,.13);background:#0f131c;color:#f4f7fb;border-radius:8px;padding:0 12px;outline:none}.asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.asset{padding:0;overflow:hidden}.media{aspect-ratio:16/9;background:#0b0e15;display:grid;place-items:center;color:#687386;position:relative}.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}.badge{position:absolute;left:9px;top:9px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:5px 7px;font-size:11px}.asset-body{padding:12px}.asset-title{font-weight:850;line-height:1.25;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.asset-meta{display:flex;justify-content:space-between;color:#9ca6b5;font-size:12px;margin-top:8px;gap:10px}.asset-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}.asset-actions button,.asset-actions a{min-height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#f4f7fb;display:grid;place-items:center;cursor:pointer}.drawer{position:fixed;inset:0;display:none;background:rgba(0,0,0,.76);z-index:50;padding:24px;align-items:center;justify-content:center;backdrop-filter:blur(10px)}.drawer.show{display:flex}.modal{width:min(900px,100%);max-height:90vh;overflow:auto}.toast{position:fixed;right:18px;bottom:18px;background:#111827;border:1px solid rgba(255,255,255,.14);padding:10px 12px;border-radius:8px;display:none;z-index:60}
+@media(max-width:1040px){.top-inner,.hero{grid-template-columns:1fr}.searchbar{grid-template-columns:1fr}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.shell{padding:14px}.top{margin:-14px -14px 14px;padding:14px}.score{grid-template-columns:1fr}.dial{margin:auto}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<style>
+.searchbar input,.searchbar select,.searchbar .btn{min-width:0;max-width:100%}
+@media(max-width:1040px){
+  .searchbar{grid-template-columns:minmax(0,1fr)}
+  .searchbar input,.searchbar select,.searchbar .btn{width:100%;min-width:0}
+  .hero,.score{grid-template-columns:minmax(0,1fr)}
+  img,svg,video,canvas,table{max-width:100%;height:auto}
+}
+</style></head>
+<body>
+<div class="top">
+  <div class="top-inner">
+    <div class="brand">Premiere First <b>AI Post Supervisor</b></div>
+    <nav class="nav">
+      <a href="#supervisor">Supervisor</a>
+      <a href="#agents">Agent API</a>
+      <a href="#skills">Skills</a>
+      <a href="#assets">VFX Browser</a>
+      <a href="#reports">Reports</a>
+    </nav>
+    <div class="status-pill" id="liveStatus">Loading public command pack</div>
+  </div>
+</div>
+
+<main class="shell">
+  <section class="hero" id="supervisor">
+    <div class="hero-panel">
+      <div class="eyebrow">Netlify public command center</div>
+      <div class="h1">Your Premiere-ready editing brain, cleaned for the web.</div>
+      <p class="lead">This site publishes the useful intelligence: VFX search, PPG/Premiere readiness, MotionVFX inventory, skill indexes, repo summaries, reports, and agent-control contracts. It deliberately excludes credentials, session state, private auth files, and raw local media.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#assets">Search Assets</a>
+        <a class="btn" href="data/premiere_supervisor_public.json" target="_blank" rel="noopener">Open Public JSON</a>
+        <a class="btn" href="http://127.0.0.1:5223/dashboard" target="_blank" rel="noopener">Open Local Dashboard</a>
+      </div>
+    </div>
+    <div class="hero-panel readiness">
+      <div class="score">
+        <div class="dial" id="dial" style="--score:0deg"><strong id="score">--</strong></div>
+        <div>
+          <div class="eyebrow">Premiere autonomy readiness</div>
+          <p class="lead" id="nextBuild">Loading next best build...</p>
+          <div class="meter"><span id="scoreMeter" style="--w:0%"></span></div>
+          <p class="micro" id="futureScore"></p>
+        </div>
+      </div>
+      <ul class="list" id="strengths"></ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Command Snapshot</h2><p>Sanitized public numbers pulled from your local machine and dashboard audits.</p></div></div>
+    <div class="grid" id="snapshot"></div>
+  </section>
+
+  <section class="section" id="agents">
+    <div class="section-head"><div><h2>Agent Control Surface</h2><p>What Claude, ChatGPT, Codex, and local agents can call. Netlify shows the contract; your local bridge executes the jobs.</p></div></div>
+    <div class="grid">
+      <div class="panel span-5">
+        <h3>Local execution target</h3>
+        <p class="micro">Static Netlify cannot mutate Premiere by itself. The airtight pattern is: Netlify dashboard for visibility, local dashboard/bridge for execution, Premiere UXP or ExtendScript queue for timeline control.</p>
+        <ul class="list" id="agentFacts"></ul>
+      </div>
+      <div class="panel span-7">
+        <h3>Agent tools</h3>
+        <table class="table" id="agentTools"><thead><tr><th>Tool</th><th>Route</th><th>Purpose</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section-head"><div><h2>Skills, Repos, MotionVFX</h2><p>Indexed local capability without publishing private auth material.</p></div></div>
+    <div class="grid">
+      <div class="panel span-4"><h3>Skill mix</h3><div class="rail" id="skillKinds"></div><ul class="list" id="skillSample"></ul></div>
+      <div class="panel span-4"><h3>MotionVFX inventory</h3><div class="rail" id="motionKinds"></div><ul class="list" id="motionFacts"></ul></div>
+      <div class="panel span-4"><h3>Repository candidates</h3><ul class="list" id="repoCandidates"></ul></div>
+    </div>
+  </section>
+
+  <section class="section" id="assets">
+    <div class="section-head">
+      <div><h2>VFX Asset Browser</h2><p>Searchable static export. Latest first. Public-safe metadata only.</p></div>
+      <div class="rail"><span class="tag" id="assetCount">0 indexed</span><span class="tag" id="shownCount">0 shown</span></div>
+    </div>
+    <div class="searchbar">
+      <input id="q" placeholder="Search title, category, tags, style, mood..." autocomplete="off">
+      <select id="category"><option value="">All categories</option></select>
+      <select id="tag"><option value="">All tags/styles</option></select>
+      <button class="btn" id="refresh">Refresh</button>
+    </div>
+    <div class="asset-grid" id="assetGrid"></div>
+  </section>
+
+  <section class="section" id="reports">
+    <div class="section-head"><div><h2>Reports</h2><p>Open the deeper build reports that explain the Premiere plan, gaps, and GitHub publication boundaries.</p></div></div>
+    <div class="grid">
+      <div class="panel span-6"><h3>Airtight rule</h3><p id="securityNote" class="lead"></p><ul class="list" id="missing"></ul></div>
+      <div class="panel span-6">
+        <h3>Public report files</h3>
+        <ul class="list">
+          <li><a href="data/PPG_AI_AGENT_CONTROL_AUDIT.md" target="_blank" rel="noopener">PPG AI Agent Control Audit</a></li>
+          <li><a href="data/PREMIERE_FAVORITE_GAP_REPORT.md" target="_blank" rel="noopener">Premiere Favorite Gap Report</a></li>
+          <li><a href="data/OPEN_GENERATIVE_AI_PREMIERE_ADAPTER.md" target="_blank" rel="noopener">Open Generative AI Premiere Adapter</a></li>
+          <li><a href="data/LOCAL_REPO_SKILL_AUDIT.md" target="_blank" rel="noopener">Sanitized Local Repo Skill Audit</a></li>
+          <li><a href="data/GITHUB_REPO_CREATION_PLAN.md" target="_blank" rel="noopener">GitHub Repo Creation Plan</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)closePanel()"><div class="modal panel" id="modal"></div></div>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+let supervisor=null, assets=[], view=[], searchTimer=null;
+const $=id=>document.getElementById(id);
+const esc=s=>{const d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML};
+const fmt=n=>Number(n||0).toLocaleString();
+function entries(o){return Object.entries(o||{}).sort((a,b)=>b[1]-a[1])}
+function firstMedia(a){const p=a.preview_urls||[];return p.find(u=>/\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(u))||p.find(u=>/\.(mp4|mov|webm)(\?|$)/i.test(u))||''}
+function media(a){const u=firstMedia(a);if(!u)return '<span>No preview</span>';if(/\.(mp4|mov|webm)(\?|$)/i.test(u))return `<video src="${esc(u)}" muted loop preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()"></video>`;return `<img src="${esc(u)}" loading="lazy" onerror="this.parentElement.innerHTML='<span>Preview failed</span>'">`}
+function parseStyle(raw){try{const o=JSON.parse(raw||'{}');return [o.style,o.asset_type].filter(Boolean).join(', ')}catch{return raw||''}}
+function tokens(a){return [a.title,a.category,a.tags,a.ai_tags,a.description].filter(Boolean).join(' ').toLowerCase()}
+function shortCat(c){return (c||'Uncategorized').split('>').map(x=>x.trim()).filter(Boolean)[0]||'Uncategorized'}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1300)}
+function renderSupervisor(){
+  const r=supervisor.readiness||{}, strengths=r.current_strengths||{}, repos=supervisor.repo_counts||{}, motion=supervisor.motionvfx||{}, tools=((supervisor.agent_manifest||{}).tools||[]);
+  $('liveStatus').textContent='Public command pack loaded';
+  const score=Number(r.score_now||0), next=Number(r.score_after_next_bridge||0);
+  $('score').textContent=score; $('dial').style.setProperty('--score',(score*3.6)+'deg'); $('scoreMeter').style.setProperty('--w',score+'%');
+  $('nextBuild').textContent=r.next_best_build||'Install the local Premiere bridge next.';
+  $('futureScore').textContent=`Expected after next bridge: ${next}/100`;
+  $('strengths').innerHTML=entries(strengths).map(([k,v])=>`<li><b>${esc(k.replaceAll('_',' '))}</b>: ${esc(v)}</li>`).join('');
+  const cards=[
+    ['Indexed local assets', strengths.indexed_assets],
+    ['Videos', strengths.videos],
+    ['Stills', strengths.stills],
+    ['MotionVFX zips', strengths.motionvfx_local_zips],
+    ['Skills found', repos.skills],
+    ['Git repos', repos.repos],
+    ['Premiere skills', (repos.skill_kinds||{}).premiere],
+    ['Protected private files', repos.secret_like_files_not_read]
+  ];
+  $('snapshot').innerHTML=cards.map(([l,v])=>`<div class="card span-3"><div class="kpi">${fmt(v)}</div><div class="label">${esc(l)}</div></div>`).join('');
+  $('agentFacts').innerHTML=[
+    ['Local dashboard', supervisor.local_dashboard],
+    ['Netlify frontend', supervisor.netlify_frontend],
+    ['Premiere package ready', strengths.premiere_exports_ready],
+    ['Agent API ready', strengths.agent_api_ready]
+  ].map(([k,v])=>`<li><b>${esc(k)}</b><br><span class="code">${esc(v)}</span></li>`).join('');
+  $('agentTools').querySelector('tbody').innerHTML=tools.slice(0,18).map(t=>`<tr><td>${esc(t.name)}</td><td class="code">${esc(t.route)}</td><td>${esc(t.description||t.method||'')}</td></tr>`).join('');
+  $('skillKinds').innerHTML=entries((supervisor.skill_counts||repos.skill_kinds||{})).map(([k,v])=>`<span class="tag">${esc(k)} ${fmt(v)}</span>`).join('');
+  $('skillSample').innerHTML=(supervisor.skills_sample||[]).slice(0,8).map(s=>`<li>${esc(s.name||s.path||s)}</li>`).join('');
+  $('motionKinds').innerHTML=entries(motion.counts_by_kind||{}).slice(0,12).map(([k,v])=>`<span class="tag">${esc(k)} ${fmt(v)}</span>`).join('');
+  $('motionFacts').innerHTML=[
+    ['Scraped products', motion.total_scraped],
+    ['Local zips', motion.total_local_zips],
+    ['Downloaded scraped items', motion.downloaded_scraped]
+  ].map(([k,v])=>`<li><b>${esc(k)}</b>: ${fmt(v)}</li>`).join('');
+  $('repoCandidates').innerHTML=(supervisor.github_candidates||[]).map(r=>`<li><b>${esc(r.name||r.repo||'repo')}</b><br><span class="micro">${esc(r.purpose||r.description||'')}</span></li>`).join('');
+  $('securityNote').textContent=supervisor.security_note||'Credential and auth-like files are intentionally excluded.';
+  $('missing').innerHTML=(r.why_not_100||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+}
+function setupAssetFilters(){
+  const cats=new Map(); assets.forEach(a=>cats.set(a.category||'Uncategorized',(cats.get(a.category||'Uncategorized')||0)+1));
+  const catList=[...cats.entries()].sort((a,b)=>b[1]-a[1]).slice(0,120);
+  $('category').innerHTML='<option value="">All categories</option>'+catList.map(([c,n])=>`<option value="${esc(c)}">${esc(c)} (${n})</option>`).join('');
+  const tags=new Map(); assets.forEach(a=>String([a.tags,parseStyle(a.ai_tags)].filter(Boolean).join(',')).split(/[>,|,]/).map(x=>x.trim()).filter(Boolean).forEach(t=>tags.set(t,(tags.get(t)||0)+1)));
+  $('tag').innerHTML='<option value="">All tags/styles</option>'+[...tags.entries()].sort((a,b)=>b[1]-a[1]).slice(0,120).map(([t,n])=>`<option value="${esc(t)}">${esc(t)} (${n})</option>`).join('');
+}
+function filterAssets(){
+  const q=$('q').value.trim().toLowerCase(), c=$('category').value, t=$('tag').value.toLowerCase();
+  view=assets.filter(a=>(!q||tokens(a).includes(q))&&(!c||a.category===c)&&(!t||tokens(a).includes(t))).slice(0,240);
+  $('shownCount').textContent=`${fmt(view.length)} shown`; renderAssets();
+}
+function renderAssets(){
+  $('assetGrid').innerHTML=view.map(a=>`<article class="card asset"><div class="media">${media(a)}<div class="badge">${esc(shortCat(a.category))}</div></div><div class="asset-body"><div class="asset-title">${esc(a.title)}</div><div class="asset-meta"><span>${esc((a.date_scraped||a.date_published||'').slice(0,10))}</span><span>${(a.download_links||[]).length} links</span></div><p class="micro">${esc([a.tags,parseStyle(a.ai_tags)].filter(Boolean).join(' | '))}</p></div><div class="asset-actions"><button onclick="copyPost(${a.id})">Copy link</button><button onclick="openAsset(${a.id})">Details</button></div></article>`).join('')||'<div class="panel span-12">No matching assets.</div>';
+}
+async function copyPost(id){const a=assets.find(x=>x.id===id);await navigator.clipboard.writeText((a&&a.post_url)||'');toast('Post link copied')}
+function openAsset(id){const a=assets.find(x=>x.id===id);const downloads=(a.download_links||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join('<br>')||'No download links.';$('modal').innerHTML=`<button class="btn" style="float:right" onclick="closePanel()">Close</button><h2>${esc(a.title)}</h2><p class="micro">${esc(a.category||'')} | ${esc((a.date_scraped||'').slice(0,19))}</p><div class="media" style="margin:12px 0">${media(a)}</div><p>${esc(a.description||'')}</p><p><a href="${esc(a.post_url||'#')}" target="_blank" rel="noopener">Open original post</a></p><h3>Download links</h3><p class="code">${downloads}</p>`;$('drawer').classList.add('show')}
+function closePanel(){$('drawer').classList.remove('show')}
+function schedule(){clearTimeout(searchTimer);searchTimer=setTimeout(filterAssets,160)}
+$('q').oninput=schedule; $('category').onchange=filterAssets; $('tag').onchange=filterAssets; $('refresh').onclick=()=>location.reload();
+(async()=>{
+  [supervisor,assets]=await Promise.all([
+    fetch('data/premiere_supervisor_public.json').then(r=>r.json()),
+    fetch('data/vfx_index.json').then(r=>r.json())
+  ]);
+  renderSupervisor();
+  assets.sort((a,b)=>String(b.date_scraped||b.date_published||'').localeCompare(String(a.date_scraped||a.date_published||'')));
+  $('assetCount').textContent=`${fmt(assets.length)} indexed`;
+  setupAssetFilters();
+  filterAssets();
+})().catch(err=>{$('liveStatus').textContent='Load failed: '+err.message;console.error(err)});
+</script>
+</body>
+</html>

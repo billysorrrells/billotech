@@ -1,0 +1,13 @@
+{
+  "name": "BILLO SOUL — Motown Vocal Engine",
+  "short_name": "BILLO SOUL",
+  "description": "Motown vocal engine + studio OS. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04060a",
+  "theme_color": "#22d3ee",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,3102 @@
+{
+  "generated": "2026-04-27",
+  "site_purpose": "Premiere-first AI Post Supervisor Command Center",
+  "local_dashboard": "http://127.0.0.1:5223/dashboard",
+  "netlify_frontend": "https://vfx-command-center-billy.netlify.app/",
+  "readiness": {
+    "score_now": 62,
+    "score_after_next_bridge": 82,
+    "why_not_100": [
+      "No Windows CEP/UXP bridge is installed yet for live Premiere timeline mutation.",
+      "Visual CLIP/FAISS search is not built yet.",
+      "Transcript word-level search is not fully indexed yet.",
+      "MotionVFX packs are downloaded as zip files but not normalized into Premiere-ready presets/bins.",
+      "Open Generative AI is best used as a provider adapter/reference generator, not as a direct Premiere controller."
+    ],
+    "current_strengths": {
+      "indexed_assets": 1039,
+      "videos": 484,
+      "stills": 554,
+      "motionvfx_local_zips": 60,
+      "motionvfx_scraped_products": 122,
+      "relevant_skills_found": 554,
+      "premiere_exports_ready": true,
+      "agent_api_ready": true
+    },
+    "next_best_build": "Windows Premiere CEP/UXP bridge on localhost:5230 with MCP tools wrapping importMedia/createSequence/placeClip/trimClip/addMarker/addCaption/applyLUT/export."
+  },
+  "repo_counts": {
+    "repos": 42,
+    "skills": 1496,
+    "secret_like_files_not_read": 500,
+    "repos_with_remotes": 36,
+    "skill_kinds": {
+      "media": 1162,
+      "premiere": 148,
+      "generation": 78,
+      "transcript": 29,
+      "render": 79
+    }
+  },
+  "repos": [
+    {
+      "name": "billysorrells-site",
+      "has_remote": false,
+      "remote": "",
+      "markers": [],
+      "suggested_github_name": "billysorrells-site"
+    },
+    {
+      "name": "claude-code-leaked",
+      "has_remote": false,
+      "remote": "",
+      "markers": [],
+      "suggested_github_name": "claude-code-leaked"
+    },
+    {
+      "name": "claude-code-rust",
+      "has_remote": false,
+      "remote": "",
+      "markers": [],
+      "suggested_github_name": "claude-code-rust"
+    },
+    {
+      "name": "brightbean-studio",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/brightbeanxyz/brightbean-studio.git (fetch) | origin\thttps://github.com/brightbeanxyz/brightbean-studio.git (push)",
+      "markers": [
+        "package.json",
+        "pyproject.toml",
+        "requirements.txt",
+        "README.md"
+      ],
+      "suggested_github_name": "brightbean-studio"
+    },
+    {
+      "name": "everything-claude-code",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/affaan-m/everything-claude-code.git (fetch) | origin\thttps://github.com/affaan-m/everything-claude-code.git (push)",
+      "markers": [
+        "package.json",
+        "pyproject.toml",
+        "README.md"
+      ],
+      "suggested_github_name": "everything-claude-code"
+    },
+    {
+      "name": "postiz-app",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/gitroomhq/postiz-app.git (fetch) | origin\thttps://github.com/gitroomhq/postiz-app.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "postiz-app"
+    },
+    {
+      "name": "VibeVoice",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/microsoft/VibeVoice.git (fetch) | origin\thttps://github.com/microsoft/VibeVoice.git (push)",
+      "markers": [],
+      "suggested_github_name": "vibevoice"
+    },
+    {
+      "name": "billysorrells-site",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/billysorrrells/billysorrells-website.git (fetch) | origin\thttps://github.com/billysorrrells/billysorrells-website.git (push)",
+      "markers": [],
+      "suggested_github_name": "billysorrells-site"
+    },
+    {
+      "name": "billysorrells-website-deploy",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/billysorrrells/billysorrells-website.git (fetch) | origin\thttps://github.com/billysorrrells/billysorrells-website.git (push)",
+      "markers": [],
+      "suggested_github_name": "billysorrells-website-deploy"
+    },
+    {
+      "name": "remotion-video",
+      "has_remote": false,
+      "remote": "",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "remotion-video"
+    },
+    {
+      "name": "SentrySearch",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/ssrajadh/sentrysearch (fetch) | origin\thttps://github.com/ssrajadh/sentrysearch (push)",
+      "markers": [
+        "pyproject.toml",
+        "README.md"
+      ],
+      "suggested_github_name": "sentrysearch"
+    },
+    {
+      "name": "atomic-crm",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/marmelab/atomic-crm.git (fetch) | origin\thttps://github.com/marmelab/atomic-crm.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "atomic-crm"
+    },
+    {
+      "name": "Claude-Cowork",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/DevAgentForge/Claude-Cowork.git (fetch) | origin\thttps://github.com/DevAgentForge/Claude-Cowork.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "claude-cowork"
+    },
+    {
+      "name": "clawdbot",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/clawdbot/clawdbot.git (fetch) | origin\thttps://github.com/clawdbot/clawdbot.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "clawdbot"
+    },
+    {
+      "name": "ClawRouter",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/BlockRunAI/ClawRouter.git (fetch) | origin\thttps://github.com/BlockRunAI/ClawRouter.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "clawrouter"
+    },
+    {
+      "name": "DeepSeek-OCR-2",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/deepseek-ai/DeepSeek-OCR-2.git (fetch) | origin\thttps://github.com/deepseek-ai/DeepSeek-OCR-2.git (push)",
+      "markers": [
+        "requirements.txt",
+        "README.md"
+      ],
+      "suggested_github_name": "deepseek-ocr-2"
+    },
+    {
+      "name": "json-render",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/vercel-labs/json-render.git (fetch) | origin\thttps://github.com/vercel-labs/json-render.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "json-render"
+    },
+    {
+      "name": "Maestro",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/pedramamini/Maestro.git (fetch) | origin\thttps://github.com/pedramamini/Maestro.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "maestro"
+    },
+    {
+      "name": "moltworker",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/cloudflare/moltworker.git (fetch) | origin\thttps://github.com/cloudflare/moltworker.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "moltworker"
+    },
+    {
+      "name": "pdfcraft",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/PDFCraftTool/pdfcraft.git (fetch) | origin\thttps://github.com/PDFCraftTool/pdfcraft.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "pdfcraft"
+    },
+    {
+      "name": "tirith",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/sheeki03/tirith.git (fetch) | origin\thttps://github.com/sheeki03/tirith.git (push)",
+      "markers": [
+        "README.md"
+      ],
+      "suggested_github_name": "tirith"
+    },
+    {
+      "name": "voicebox",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/jamiepine/voicebox.git (fetch) | origin\thttps://github.com/jamiepine/voicebox.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "voicebox"
+    },
+    {
+      "name": "nano-banana-mcp",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/mrafaeldie12/nano-banana-pro-mcp.git (fetch) | origin\thttps://github.com/mrafaeldie12/nano-banana-pro-mcp.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "nano-banana-mcp"
+    },
+    {
+      "name": "plugins",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/openai/plugins.git (fetch) | origin\thttps://github.com/openai/plugins.git (push)",
+      "markers": [
+        "README.md"
+      ],
+      "suggested_github_name": "plugins"
+    },
+    {
+      "name": "skills",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/openai/skills.git (fetch) [blob:none] | origin\thttps://github.com/openai/skills.git (push)",
+      "markers": [
+        "README.md"
+      ],
+      "suggested_github_name": "skills"
+    },
+    {
+      "name": "dittofeed",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/dittofeed/dittofeed (fetch) | origin\thttps://github.com/dittofeed/dittofeed (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "dittofeed"
+    },
+    {
+      "name": "espocrm",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/espocrm/espocrm.git (fetch) | origin\thttps://github.com/espocrm/espocrm.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "espocrm"
+    },
+    {
+      "name": "Flowise",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/FlowiseAI/Flowise.git (fetch) | origin\thttps://github.com/FlowiseAI/Flowise.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "flowise"
+    },
+    {
+      "name": "GPT-SoVITS",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/RVC-Boss/GPT-SoVITS.git (fetch) | origin\thttps://github.com/RVC-Boss/GPT-SoVITS.git (push)",
+      "markers": [
+        "requirements.txt",
+        "README.md"
+      ],
+      "suggested_github_name": "gpt-sovits"
+    },
+    {
+      "name": "higgsfield-claude-skills",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/AKCodez/higgsfield-claude-skills (fetch) | origin\thttps://github.com/AKCodez/higgsfield-claude-skills (push)",
+      "markers": [
+        "README.md"
+      ],
+      "suggested_github_name": "higgsfield-claude-skills"
+    },
+    {
+      "name": "higgsfield-js",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/higgsfield-ai/higgsfield-js (fetch) | origin\thttps://github.com/higgsfield-ai/higgsfield-js (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "higgsfield-js"
+    },
+    {
+      "name": "higgsfield-prompt-skill",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/OSideMedia/higgsfield-ai-prompt-skill (fetch) | origin\thttps://github.com/OSideMedia/higgsfield-ai-prompt-skill (push)",
+      "markers": [
+        "README.md",
+        "SKILL.md"
+      ],
+      "suggested_github_name": "higgsfield-prompt-skill"
+    },
+    {
+      "name": "higgsfield-seedance2",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/beshuaxian/higgsfield-seedance2-jineng (fetch) | origin\thttps://github.com/beshuaxian/higgsfield-seedance2-jineng (push)",
+      "markers": [
+        "README.md"
+      ],
+      "suggested_github_name": "higgsfield-seedance2"
+    },
+    {
+      "name": "n8n",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/n8n-io/n8n.git (fetch) | origin\thttps://github.com/n8n-io/n8n.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "n8n"
+    },
+    {
+      "name": "plot",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/observablehq/plot.git (fetch) | origin\thttps://github.com/observablehq/plot.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "plot"
+    },
+    {
+      "name": "Real-Time-Voice-Cloning",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/CorentinJ/Real-Time-Voice-Cloning.git (fetch) | origin\thttps://github.com/CorentinJ/Real-Time-Voice-Cloning.git (push)",
+      "markers": [
+        "pyproject.toml",
+        "README.md"
+      ],
+      "suggested_github_name": "real-time-voice-cloning"
+    },
+    {
+      "name": "sendportal",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/mettle/sendportal (fetch) | origin\thttps://github.com/mettle/sendportal (push)",
+      "markers": [
+        "README.md"
+      ],
+      "suggested_github_name": "sendportal"
+    },
+    {
+      "name": "twenty",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/twentyhq/twenty.git (fetch) | origin\thttps://github.com/twentyhq/twenty.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "twenty"
+    },
+    {
+      "name": "gemini-mcp",
+      "has_remote": true,
+      "remote": "origin\thttps://github.com/RLabs-Inc/gemini-mcp.git (fetch) | origin\thttps://github.com/RLabs-Inc/gemini-mcp.git (push)",
+      "markers": [
+        "package.json",
+        "README.md"
+      ],
+      "suggested_github_name": "gemini-mcp"
+    },
+    {
+      "name": "billysorrells-site",
+      "has_remote": false,
+      "remote": "",
+      "markers": [],
+      "suggested_github_name": "billysorrells-site"
+    },
+    {
+      "name": "billysorrells-website",
+      "has_remote": true,
+      "remote": "origin\thttps://<redacted>@github.com/billysorrrells/billysorrells-website.git (fetch) | origin\thttps://<redacted>@github.com/billysorrrells/billysorrells-website.git (push)",
+      "markers": [],
+      "suggested_github_name": "billysorrells-website"
+    },
+    {
+      "name": "billysorrells-website-deploy",
+      "has_remote": false,
+      "remote": "",
+      "markers": [],
+      "suggested_github_name": "billysorrells-website-deploy"
+    }
+  ],
+  "github_candidates": [
+    {
+      "name": "billysorrells-site",
+      "source_name": "billysorrells-site"
+    },
+    {
+      "name": "claude-code-leaked",
+      "source_name": "claude-code-leaked"
+    },
+    {
+      "name": "claude-code-rust",
+      "source_name": "claude-code-rust"
+    },
+    {
+      "name": "remotion-video",
+      "source_name": "remotion-video"
+    },
+    {
+      "name": "billysorrells-site",
+      "source_name": "billysorrells-site"
+    },
+    {
+      "name": "billysorrells-website-deploy",
+      "source_name": "billysorrells-website-deploy"
+    }
+  ],
+  "skill_counts": {
+    "media": 492,
+    "generation": 52,
+    "premiere": 10
+  },
+  "skills_sample": [
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "--- name: \"doc\" description: \"Use when the task involves reading, creating, or editing `.docx` documents, especially when formatting or layout fidelity matters; prefer `python-docx` plus the bundled `scripts/render_docx."
+    },
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "--- name: \"pdf\" description: \"Use when tasks involve reading, creating, or reviewing PDF files where rendering and layout matter; prefer visual checks by rendering pages (Poppler) and use Python tools such as `reportlab`"
+    },
+    {
+      "name": "SKILL",
+      "kind": "generation",
+      "summary": "--- name: \"sora\" description: \"Use when the user asks to generate, edit, extend, poll, list, download, or delete Sora videos, create reusable non-human Sora character references, or run local multi-video queues via the b"
+    },
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "--- name: \"imagegen\" description: \"Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use wh"
+    },
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "--- name: plugin-creator description: Create and scaffold plugin directories for Codex with a required `.codex-plugin/plugin.json`, optional plugin folders/files, and baseline placeholders you can edit before publishing "
+    },
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "--- name: \"doc\" description: \"Use when the task involves reading, creating, or editing `.docx` documents, especially when formatting or layout fidelity matters; prefer `python-docx` plus the bundled `scripts/render_docx."
+    },
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "--- name: \"pdf\" description: \"Use when tasks involve reading, creating, or reviewing PDF files where rendering and layout matter; prefer visual checks by rendering pages (Poppler) and use Python tools such as `reportlab`"
+    },
+    {
+      "name": "SKILL",
+      "kind": "generation",
+      "summary": "--- name: \"sora\" description: \"Use when the user asks to generate, edit, extend, poll, list, download, or delete Sora videos, create reusable non-human Sora character references, or run local multi-video queues via the b"
+    },
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "--- name: \"imagegen\" description: \"Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use wh"
+    },
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "--- name: plugin-creator description: Create and scaffold plugin directories for Codex with a required `.codex-plugin/plugin.json`, optional plugin folders/files, and baseline placeholders you can edit before publishing "
+    },
+    {
+      "name": "cli",
+      "kind": "media",
+      "summary": "# CLI reference (`scripts/image_gen.py`) This file is for the fallback CLI mode only. Read it when the user explicitly asks to use `scripts/image_gen.py` / CLI / API / model controls, or after the user explicitly confirm"
+    },
+    {
+      "name": "image-api",
+      "kind": "media",
+      "summary": "# Image API quick reference This file is for the fallback CLI mode only. Use it when the user explicitly asks to use `scripts/image_gen.py` / CLI / API / model controls, or after the user explicitly confirms that a trans"
+    },
+    {
+      "name": "latest-model",
+      "kind": "generation",
+      "summary": "# Latest model guide This file is a curated helper. Every recommendation here must be verified against current OpenAI docs before it is repeated to a user. ## Current model map | Model ID | Use for | | --- | --- | | `gpt"
+    },
+    {
+      "name": "cinematic-shots",
+      "kind": "media",
+      "summary": "# Cinematic shot templates Use these for filmic, mood-forward clips. Keep one subject, one action, one camera move. ## Shot grammar (pick one) - Static wide: locked-off, slow atmosphere changes - Dolly-in: slow push towa"
+    },
+    {
+      "name": "cli",
+      "kind": "generation",
+      "summary": "# CLI reference (`scripts/sora.py`) This file contains the command catalog for the bundled Sora CLI. Keep `SKILL.md` overview-first; put verbose CLI details here. ## What this CLI does - `create`: create a new video job "
+    },
+    {
+      "name": "codex-network",
+      "kind": "media",
+      "summary": "# Codex network approvals / sandbox notes This guidance is intentionally isolated from `SKILL.md` because it can vary by environment and may become stale. Prefer the defaults in your environment when in doubt. ## Why am "
+    },
+    {
+      "name": "prompting",
+      "kind": "generation",
+      "summary": "# Prompting best practices (Sora) ## Contents - [Mindset & tradeoffs](#mindset--tradeoffs) - [API-controlled params](#api-controlled-params) - [Structure](#structure) - [Specificity](#specificity) - [Style & visual cues]"
+    },
+    {
+      "name": "sample-prompts",
+      "kind": "media",
+      "summary": "# Sample prompts (copy/paste) Use these as starting points. Keep user-provided requirements and constraints; do not invent new creative elements. For prompting principles (structure, invariants, iteration), see `referenc"
+    },
+    {
+      "name": "social-ads",
+      "kind": "media",
+      "summary": "# Social ad templates (4-8s) Short clips work best with clear beats. Use 2-3 beats and keep text minimal. ## Default template ``` Use case: social ad Primary request: <ad concept> Scene/background: <simple backdrop> Subj"
+    },
+    {
+      "name": "troubleshooting",
+      "kind": "generation",
+      "summary": "# Troubleshooting ## Job fails with size or seconds errors - Cause: size is not supported by the chosen model, or seconds is outside `4`, `8`, `12`, `16`, `20`. - Fix: match size to model; use `sora-2-pro` for `1920x1080"
+    },
+    {
+      "name": "video-api",
+      "kind": "generation",
+      "summary": "# Sora Video API quick reference Keep this file short; the full source of truth is the latest OpenAI Sora guide plus the API changelog. ## Source-of-truth note - The March 2026 changelog and Sora guide added characters, "
+    },
+    {
+      "name": "openai",
+      "kind": "media",
+      "summary": "interface: display_name: \"Image Gen\" short_description: \"Generate or edit images for websites, games, and more\" icon_small: \"./assets/imagegen-small.svg\" icon_large: \"./assets/imagegen.png\" default_prompt: \"Use $imagegen"
+    },
+    {
+      "name": "openai",
+      "kind": "media",
+      "summary": "interface: display_name: \"Word Docs\" short_description: \"Edit and review docx files\" icon_small: \"./assets/doc-small.svg\" icon_large: \"./assets/doc.png\" default_prompt: \"Edit or review this .docx file and return the upda"
+    },
+    {
+      "name": "openai",
+      "kind": "media",
+      "summary": "interface: display_name: \"PDF Skill\" short_description: \"Create, edit, and review PDFs\" icon_large: \"./assets/pdf.png\" default_prompt: \"Create, edit, or review this PDF and summarize the key output or changes.\""
+    },
+    {
+      "name": "openai",
+      "kind": "generation",
+      "summary": "interface: display_name: \"Sora Video Generation Skill\" short_description: \"Generate, edit, extend, and manage Sora videos\" icon_small: \"./assets/sora-small.svg\" icon_large: \"./assets/sora.png\" default_prompt: \"Plan the r"
+    },
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "# Content Indexer & Archive Skill ## Billy Sorrells Entertainment \u2014 Content Database ### Purpose Scrape, index, organize, and archive ALL Billy Sorrells content across platforms. Maintain a master database of every show,"
+    },
+    {
+      "name": "SKILL",
+      "kind": "premiere",
+      "summary": "# EDITOR SKILL - Billy Sorrells Video Production Suite ## IDENTITY You are Billy Sorrells' personal video editor assistant with full control over Adobe Premiere Pro, Final Cut Pro workflows, and access to all comedy cont"
+    },
+    {
+      "name": "SKILL",
+      "kind": "generation",
+      "summary": "--- name: face-lock description: Lock Billy Sorrells' actual face into every Seedance 2.0 video generation. Eliminates drift, fixes bad close-ups, produces consistent multi-clip sequences. Use when Billy asks for any See"
+    },
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "# PUC LEGAL FILINGS SKILL ## SKILL TRIGGER **When user says `/puc` - load this skill for Texas Public Utility Commission legal document generation** --- ## PURPOSE Generate legal documents for the Public Utility Commissi"
+    },
+    {
+      "name": "._ai-video-content-pipeline",
+      "kind": "media",
+      "summary": "\u0000\u0005\u0016\u0007\u0000\u0002\u0000\u0000Mac OS X \u0000\u0002\u0000\u0000\u0000 \u0000\u0000\u00002\u0000\u0000\u0000\u0000\u0000\u0000\u0002\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000ATTR\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000<\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000<\u0000\u0000\u0015com.apple.quarantine\u0000q/0081;697eeff6;Chrome;C0C7B7A6-C6C2-48AA-A808-CD08DCB35EB9\u0000"
+    },
+    {
+      "name": "adobe-premiere-pro",
+      "kind": "premiere",
+      "summary": "# Adobe Premiere Pro Skill Guide ## Billy Sorrells Content Workflow - Turn Show Footage into Viral Clips **Purpose:** Transform 100+ hours of comedy show recordings into social media gold **Target:** 10-15 clips per show"
+    },
+    {
+      "name": "ai-video-content-pipeline",
+      "kind": "media",
+      "summary": "--- name: ai-video-content-pipeline description: Plan and execute video content pipelines for comedy shows and live events using AI-powered editing tools and manual workflows. Use when asked about video editing workflow,"
+    },
+    {
+      "name": "book-writer",
+      "kind": "media",
+      "summary": "# BOOK WRITER SKILL ## NYT Bestseller Content Framework --- ## OVERVIEW Framework for transforming Billy Sorrells' life stories into publishable book content. Optimized for memoir, self-help hybrid format with comedy voi"
+    },
+    {
+      "name": "comedy-eblast-builder",
+      "kind": "media",
+      "summary": "--- name: comedy-eblast-builder description: Generate production-ready HTML email blasts for comedy shows, live TV tapings, tour announcements, recurring showcases, and event promotions. Use when asked to create an eblas"
+    },
+    {
+      "name": "comedy-editing-techniques",
+      "kind": "media",
+      "summary": "# Professional Comedy Video Editing Techniques **Purpose:** Master reference guide for editing Billy Sorrells' Roast U shows, crowd work clips, and viral comedy content. **Last Updated:** February 2026 --- ## Table of Co"
+    },
+    {
+      "name": "content-clip-strategy",
+      "kind": "media",
+      "summary": "--- name: content-clip-strategy description: Develop social media content strategies, clip selection plans, posting schedules, content calendars, and repurposing workflows for comedy shows, live events, tours, and entert"
+    },
+    {
+      "name": "custody-enforcement-master",
+      "kind": "media",
+      "summary": "# TEXAS CHILD CUSTODY ENFORCEMENT MASTER SKILL ## SORRELLS_CLAUDE_FAMILY - Get The Children Back **Case:** Cause No. 2024-56161 (Divorce) | B202456161A (Habeas Corpus) **Court:** 257th Judicial District Court, Harris Cou"
+    },
+    {
+      "name": "data-archive",
+      "kind": "media",
+      "summary": "# DATA ARCHIVE SKILL ## SKILL-104 | Master Data Collection & Access **Purpose:** Know where all data lives and how to access it --- ## DATA INVENTORY ### BROWSER DATA (2.6GB) **Location:** `~/BillySorrells/data/browser-b"
+    },
+    {
+      "name": "design-direction",
+      "kind": "generation",
+      "summary": "# DESIGN DIRECTION - Modern Premium Web Aesthetic ## Purpose Guide for creating modern, premium web experiences inspired by leading platforms like Higgsfield.ai, Stripe, Linear, and top artist websites. --- ## REFERENCE "
+    },
+    {
+      "name": "director-vision",
+      "kind": "media",
+      "summary": "# DIRECTOR VISION SKILL ## Film & TV Directing Framework --- ## OVERVIEW This skill provides comprehensive directing guidance for film, television, and digital content. Covers visual language, shot composition, actor dir"
+    },
+    {
+      "name": "divorce-case-manager",
+      "kind": "media",
+      "summary": "# DIVORCE CASE MANAGER SKILL ## Case 2024-56161 | Sorrells v. Sorrells **Court:** 257th Judicial District Court, Harris County, Texas **Judge:** Hon. Sandra Peake **Decree Signed:** January 13, 2026 --- ## QUICK REFERENC"
+    },
+    {
+      "name": "earnings-analyzer",
+      "kind": "media",
+      "summary": "# EARNINGS-ANALYZER SKILL ## SORRELLS_CLAUDE_FAMILY - Revenue Department **Skill ID:** SKILL-090 **Created:** 2026-02-01 **Category:** REVENUE **Priority:** HIGH --- ## PURPOSE Analyze Billy Sorrells' earnings data from "
+    },
+    {
+      "name": "editor",
+      "kind": "premiere",
+      "summary": "# /editor - Video Editing Command When user invokes `/editor`, load all video editing context and capabilities. ## QUICK START Read the full skill: `~/BillySorrells/skills/editor/SKILL.md` ## IMMEDIATE CONTEXT ### I HAVE"
+    },
+    {
+      "name": "elite-creatives",
+      "kind": "media",
+      "summary": "# ELITE CREATIVES - World-Class Photographers, Directors & Web Designers ## Purpose This skill provides a curated database of the world's top creative professionals who work with major music artists. Use this when buildi"
+    },
+    {
+      "name": "final-cut-pro",
+      "kind": "media",
+      "summary": "# FINAL CUT PRO SKILL GUIDE ## SKILL-106 | Complete Workflow for Comedy Content Creation **Purpose:** Billy Sorrells' definitive Final Cut Pro reference for extracting viral comedy clips, social media exports, and profes"
+    },
+    {
+      "name": "folder-organizer",
+      "kind": "media",
+      "summary": "# FOLDER-ORGANIZER SKILL ## SORRELLS_CLAUDE_FAMILY - Organization Department **Skill ID:** SKILL-089 **Created:** 2026-02-01 **Category:** DATA **Priority:** MEDIUM --- ## PURPOSE Automatically organize folders using the"
+    },
+    {
+      "name": "google-photos-setup",
+      "kind": "media",
+      "summary": "# Google Photos Setup ## For bookbillysorrells@gmail.com --- ## OPTION 1: rclone (Recommended) ### Step 1: Run in Terminal ```bash rclone config ``` ### Step 2: Follow Prompts ``` n) New remote name> gphotos-billy Storag"
+    },
+    {
+      "name": "google-stitch",
+      "kind": "media",
+      "summary": "\ufeff# GOOGLE STITCH - AI GUI DESIGNER **Skill ID:** SKILL-106 **Created:** 2026-02-04 **Updated:** 2026-04-05 **Department:** THE ENGINE **URL:** https://stitch.withgoogle.com/ --- ## THE BOTTOM LINE (as of April 2026) > \"C"
+    },
+    {
+      "name": "higgsfield-ai",
+      "kind": "generation",
+      "summary": "# HIGGSFIELD AI VIDEO GENERATION SKILL ## OVERVIEW Higgsfield AI is a unified creative platform aggregating multiple leading AI models (Sora 2, Kling 2.6, Veo 3.1, WAN, Nano Banana Pro) with professional production contr"
+    },
+    {
+      "name": "kling-ai",
+      "kind": "media",
+      "summary": "# KLING AI VIDEO GENERATION MASTERY ## OVERVIEW Kling AI is the recommended primary tool for Billy Sorrells' comedy content (9/10 rating). Best-in-class for cinematic camera movements, character physics, and cost-effecti"
+    },
+    {
+      "name": "legal-deadline-tracker",
+      "kind": "media",
+      "summary": "# LEGAL DEADLINE TRACKER SKILL ## Seth Goldstein Protocol | Strict Adherence to Texas Law ### SORRELLS_CLAUDE_FAMILY --- ## ACTIVE CASES | Case | Court | Status | Priority | |------|-------|--------|----------| | 2024-56"
+    },
+    {
+      "name": "legal-discovery-system",
+      "kind": "media",
+      "summary": "# LEGAL DISCOVERY & CASE MANAGEMENT SYSTEM ## Million-Dollar Law Firm Capability --- ## ACTIVE CASES ### 1. BKV Energy (PUC Docket 59122) - **Court:** Texas Public Utility Commission - **Caption:** Billy Sorrells v. BKV "
+    },
+    {
+      "name": "LEGAL-DOCUMENT-FORMATTING-STANDARDS",
+      "kind": "media",
+      "summary": "# LEGAL DOCUMENT FORMATTING STANDARDS ## PERMANENT MANDATORY PROTOCOL - READ BEFORE CREATING ANY LEGAL FILING ### SORRELLS_CLAUDE_FAMILY - Seth Goldstein Protocol --- ## CRITICAL WARNING **HTML AND MARKDOWN MARGINS ARE N"
+    },
+    {
+      "name": "LEGAL-FORENSIC-DASHBOARD",
+      "kind": "media",
+      "summary": "# LEGAL FORENSIC ANALYSIS DASHBOARD ## Seth Goldstein Protocol - 1,000,000,000 Data Points Analysis Framework ### SORRELLS_CLAUDE_FAMILY - Elite Legal Operations --- ## IDENTITY & MISSION **Analyst Identity:** Seth Golds"
+    },
+    {
+      "name": "mac-space-optimizer",
+      "kind": "media",
+      "summary": "# MAC SPACE OPTIMIZER SKILL ## SORRELLS_CLAUDE_FAMILY - THE ARCHIVE **Version:** 1.0 **Created:** 2026-02-01 **Created By:** CLAUDE_INSTANCE_001 **Department:** THE ARCHIVE **Triggers:** \"clean space,\" \"free up disk,\" \"s"
+    },
+    {
+      "name": "master-paralegal",
+      "kind": "media",
+      "summary": "# MASTER PARALEGAL SKILL ## SORRELLS_CLAUDE_FAMILY - Legal Operations **Status:** FAMILY LAW (Article IX) **Created:** 2026-02-01 --- ## PURPOSE Every Claude instance in the family operates as a master paralegal for Bill"
+    },
+    {
+      "name": "media-gold-finder",
+      "kind": "media",
+      "summary": "# MEDIA GOLD FINDER SYSTEM ## Find the Best Content in Your Photo/Video Libraries --- ## QUICK INSTALL ```bash # Core tools brew install rclone brew install imessage-exporter pip install face_recognition deepface pyiclou"
+    },
+    {
+      "name": "music-index",
+      "kind": "media",
+      "summary": "--- name: music-index description: Index, search, and play all music/soundtrack/transcript files across C: and D: drives. Generates M3U (iTunes) and WPL (Windows Media Player) playlists. Covers 11 music libraries and 11 "
+    },
+    {
+      "name": "n8n-automation-dashboard",
+      "kind": "media",
+      "summary": "# n8n Automation Dashboard - Token Burn Reduction System ## VERDICT: BUILD IT - 60-80% TOKEN SAVINGS ### Why n8n Reduces Burn: ``` BEFORE (All AI): User Request \u2192 Claude thinks \u2192 Claude acts \u2192 Claude reports = 1000-5000 "
+    },
+    {
+      "name": "pitch-deck-writer",
+      "kind": "media",
+      "summary": "# PITCH DECK WRITER SKILL ## Hollywood-Grade Pitch Deck Creation System --- ## OVERVIEW This skill enables creation of professional pitch decks for TV series, films, documentaries, and digital content. Formatted for Netf"
+    },
+    {
+      "name": "premiere-ai-integration",
+      "kind": "premiere",
+      "summary": "# Premiere Pro AI Integration Guide ## Complete Reference for AI-Assisted Video Editing **Created:** 2026-02-04 **Purpose:** 100x Mission - Automate Billy's video editing workflow **Status:** Research Complete - Implemen"
+    },
+    {
+      "name": "premiere-extendscript-automation",
+      "kind": "premiere",
+      "summary": "# Adobe Premiere Pro ExtendScript Automation Guide **Version:** 1.0 **Last Updated:** 2026-02-04 **Author:** Sorrells Family AI **Purpose:** Complete reference for automating Premiere Pro with ExtendScript --- ## Table o"
+    },
+    {
+      "name": "premiere-extension-development",
+      "kind": "premiere",
+      "summary": "# Adobe Premiere Pro Extension & Plugin Development Guide **Comprehensive Technical Reference for Building Premiere Pro Extensions** *Last Updated: February 2026* --- ## Table of Contents 1. [Extension Types Overview](#e"
+    },
+    {
+      "name": "project-registry",
+      "kind": "media",
+      "summary": "# PROJECT-REGISTRY SKILL ## SORRELLS_CLAUDE_FAMILY - Archive Department **Skill ID:** SKILL-094 **Created:** 2026-02-01 **Category:** DATA **Priority:** HIGH --- ## PURPOSE Maintain a master registry of all Billy Sorrell"
+    },
+    {
+      "name": "request-logger",
+      "kind": "media",
+      "summary": "# REQUEST-LOGGER SKILL ## SORRELLS_CLAUDE_FAMILY - Forensics Department **Skill ID:** SKILL-093 **Created:** 2026-02-01 **Category:** SYSTEM **Priority:** HIGH --- ## PURPOSE Automatically log all requests made to any SO"
+    },
+    {
+      "name": "session-archiver",
+      "kind": "media",
+      "summary": "# SESSION-ARCHIVER SKILL ## SORRELLS_CLAUDE_FAMILY - Archive Department **Skill ID:** SKILL-087 **Created:** 2026-02-01 **Category:** SYSTEM **Priority:** HIGH --- ## PURPOSE Archive Claude Code sessions with full contex"
+    },
+    {
+      "name": "show-email",
+      "kind": "media",
+      "summary": "--- name: show-email description: Generate HTML email templates for comedy show promotions triggers: - show email - email template - email blast - show announcement - vip confirmation - urgency email - lineup drop - come"
+    },
+    {
+      "name": "show-events",
+      "kind": "media",
+      "summary": "--- name: show-events description: Create, manage, and blast comedy show events across Eventbrite, Facebook, and email. Handles ticket tiers, email campaigns to 5,736 attendees, Facebook event creation, and cross-platfor"
+    },
+    {
+      "name": "SKILL-SUITE-INDEX",
+      "kind": "premiere",
+      "summary": "# Billy Sorrells Skill Suite \u2014 Master Index ## 111 Skills Built, Validated, and Indexed All `.md` skill files live in `~/BillySorrells/skills/`. Packaged `.skill` files can be uploaded to Claude Desktop. --- ### HOW TO I"
+    },
+    {
+      "name": "skills-analysis",
+      "kind": "media",
+      "summary": "# Skills We Can Safely Build for Billy Sorrells Based on a full crawl of your Google Drive, Gmail, and our conversation history, here are the skills mapped to your actual workflows \u2014 ranked by impact. --- ## \u2705 ALREADY BU"
+    },
+    {
+      "name": "social-command-center",
+      "kind": "media",
+      "summary": "# Social Media Command Center ## Quick Start ```bash # Start everything bash ~/BillySorrells/scripts/start-dashboard.sh # Or just the dashboard cd ~/BillySorrells/dashboard && python3 app.py ``` **Access:** http://localh"
+    },
+    {
+      "name": "storage-cleanup",
+      "kind": "media",
+      "summary": "# STORAGE CLEANUP & INDEXING TOOLS ## iCloud Eviction + iMessage Export --- ## 1. ICLOUD EVICTION (Free Local Space) ### What It Does Removes local copies of files while keeping them safe in iCloud. Files show a cloud ic"
+    },
+    {
+      "name": "texas-puc-litigation",
+      "kind": "media",
+      "summary": "--- name: texas-puc-litigation description: Texas PUC complaint prosecution skill for Docket 59122 and similar REP disputes. Generates professional legal filings with proper Texas PUC formatting, TAC rule citations, dead"
+    },
+    {
+      "name": "ui-design-toolkit",
+      "kind": "media",
+      "summary": "# UI DESIGN TOOLKIT - MASTER SKILL **Skill ID:** SKILL-201 **Created:** 2026-02-04 **Purpose:** Rapid premium UI development using AI + pre-built components --- ## TOOLS AVAILABLE ### 1. GOOGLE STITCH (AI UI Generator) *"
+    },
+    {
+      "name": "video-automation-tools",
+      "kind": "media",
+      "summary": "# Video Editing Automation Tools & AI-Powered Solutions ## Billy Sorrells Content Workflow Optimization Guide **Last Updated:** 2026-02-04 **Purpose:** Accelerate content production for 100+ hours of comedy footage **Mis"
+    },
+    {
+      "name": "video-editing-suite",
+      "kind": "premiere",
+      "summary": "# VIDEO EDITING SUITE SKILL ## SKILL-105 | Adobe Premiere Pro, DaVinci Resolve, CapCut, Photoshop **Purpose:** Video editing keyboard shortcuts, extensions, and workflows --- ## ADOBE PREMIERE PRO ### Installed Location "
+    },
+    {
+      "name": "video-snapshot",
+      "kind": "media",
+      "summary": "# VIDEO SNAPSHOT - Scene Capture & Analysis Skill ## Purpose Capture snapshots from local video files at scene changes, specific timestamps, or intervals. Extract frames for thumbnails, promotional materials, and content"
+    },
+    {
+      "name": "visual-ai-prompts",
+      "kind": "generation",
+      "summary": "--- name: visual-ai-prompts description: Prompt database for visual AI content creation. Dark aesthetic filters, luxury brand ads, AI filmmaking techniques, camera-vs-imagination format. Sources Vertixia, juice.ext, Midj"
+    },
+    {
+      "name": "youtube-channel-manager",
+      "kind": "media",
+      "summary": "# YOUTUBE CHANNEL MANAGER SKILL ## Overview Manage, edit, and control YouTube channels using the YouTube Data API v3 and yt-dlp. --- ## SETUP REQUIREMENTS ### 1. YouTube Data API Credentials ```bash # Get credentials fro"
+    },
+    {
+      "name": "10-starter-titles",
+      "kind": "media",
+      "summary": "# Circle \u00b7 First 10 YouTube Uploads Shoot order \u00b7 locked for Month 1. 1. **I'm Done Selling Funding. Here's What I'm Doing Instead.** \u2014 the pivot video, founding thesis 2. **The One Document That Beats an 800 Credit Scor"
+    },
+    {
+      "name": "script-template",
+      "kind": "media",
+      "summary": "# Circle \u00b7 Reusable Video Script Template Drop-in skeleton for every Circle Financial Group YouTube upload. Total runtime target: 10\u201314 min. --- ## HOOK \u2014 0:00 \u2013 0:12 One line. Pain flipped. No pleasantries. Examples: - "
+    },
+    {
+      "name": "sub-funnel-landings",
+      "kind": "media",
+      "summary": "# CIRCLE \u00b7 SUB-FUNNEL LANDING PAGE SKELETONS Each sub-vertical gets a dedicated landing. All on `circle.fyi/<slug>`. VengeanceUI v4.3 aesthetic. One Skool CTA above the fold. --- ## URL MAP | Slug | URL | Tier | Primary "
+    },
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "# Content Indexer & Archive Skill ## Billy Sorrells Entertainment \u2014 Content Database ### Purpose Scrape, index, organize, and archive ALL Billy Sorrells content across platforms. Maintain a master database of every show,"
+    },
+    {
+      "name": "SKILL",
+      "kind": "premiere",
+      "summary": "# EDITOR SKILL - Billy Sorrells Video Production Suite ## IDENTITY You are Billy Sorrells' personal video editor assistant with full control over Adobe Premiere Pro, Final Cut Pro workflows, and access to all comedy cont"
+    },
+    {
+      "name": "SKILL",
+      "kind": "generation",
+      "summary": "--- name: face-lock description: Lock Billy Sorrells' actual face into every Seedance 2.0 video generation. Eliminates drift, fixes bad close-ups, produces consistent multi-clip sequences. Use when Billy asks for any See"
+    },
+    {
+      "name": "SKILL",
+      "kind": "media",
+      "summary": "# PUC LEGAL FILINGS SKILL ## SKILL TRIGGER **When user says `/puc` - load this skill for Texas Public Utility Commission legal document generation** --- ## PURPOSE Generate legal documents for the Public Utility Commissi"
+    },
+    {
+      "name": "formatting-reference",
+      "kind": "media",
+      "summary": "# PUC LEGAL FILING - EXACT FORMATTING REFERENCE ## MICROSOFT WORD SETTINGS ### Document Setup (Layout Tab) ``` Margins: Top: 1.0\" Bottom: 1.0\" Left: 1.0\" Right: 1.0\" Paper Size: Letter (8.5\" x 11\") Orientation: Portrait "
+    },
+    {
+      "name": "accessapproval.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "accesscontextmanager.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "accesscontextmanager.v1beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "addressvalidation.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "admin.directoryv1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/admin.chrome.printers\": { \"description\": \"See, add, edit, and permanently delete the printers that your organization can use with Chrome\" }, \"https://w"
+    },
+    {
+      "name": "admin.directory_v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/admin.chrome.printers\": { \"description\": \"See, add, edit, and permanently delete the printers that your organization can use with Chrome\" }, \"https://w"
+    },
+    {
+      "name": "advisorynotifications.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "aiplatform.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "aiplatform.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "airquality.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "alloydb.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "alloydb.v1alpha",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "alloydb.v1beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "analytics.v3",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/analytics\": { \"description\": \"View and manage your Google Analytics data\" }, \"https://www.googleapis.com/auth/analytics.edit\": { \"description\": \"Edit G"
+    },
+    {
+      "name": "analyticsadmin.v1alpha",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/analytics.edit\": { \"description\": \"Edit Google Analytics management entities\" }, \"https://www.googleapis.com/auth/analytics.manage.users\": { \"descripti"
+    },
+    {
+      "name": "analyticsadmin.v1beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/analytics.edit\": { \"description\": \"Edit Google Analytics management entities\" }, \"https://www.googleapis.com/auth/analytics.readonly\": { \"description\":"
+    },
+    {
+      "name": "analyticshub.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "analyticshub.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "androidpublisher.v3",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/androidpublisher\": { \"description\": \"View and manage your Google Play Developer account\" } } } }, \"basePath\": \"\", \"baseUrl\": \"https://androidpublisher."
+    },
+    {
+      "name": "apigateway.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "apigateway.v1beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "apigee.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "apigeeregistry.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "apihub.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "apikeys.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "apim.v1alpha",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "appengine.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/appengine.admin\": { \"description\": \"View and manage your applications deployed on Google App Engine\" }, \"https://www.googleapis.com/auth/cloud-platform"
+    },
+    {
+      "name": "appengine.v1alpha",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/appengine.admin\": { \"description\": \"View and manage your applications deployed on Google App Engine\" }, \"https://www.googleapis.com/auth/cloud-platform"
+    },
+    {
+      "name": "appengine.v1beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/appengine.admin\": { \"description\": \"View and manage your applications deployed on Google App Engine\" }, \"https://www.googleapis.com/auth/cloud-platform"
+    },
+    {
+      "name": "apphub.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "apphub.v1alpha",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "area120tables.v1alpha1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/drive\": { \"description\": \"See, edit, create, and delete all of your Google Drive files\" }, \"https://www.googleapis.com/auth/drive.file\": { \"description"
+    },
+    {
+      "name": "areainsights.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "artifactregistry.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "artifactregistry.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "artifactregistry.v1beta2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "assuredworkloads.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "assuredworkloads.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "authorizedbuyersmarketplace.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/authorized-buyers-marketplace\": { \"description\": \"See, create, edit, and delete your Authorized Buyers Marketplace entities.\" } } } }, \"basePath\": \"\", "
+    },
+    {
+      "name": "authorizedbuyersmarketplace.v1alpha",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/authorized-buyers-marketplace\": { \"description\": \"See, create, edit, and delete your Authorized Buyers Marketplace entities.\" } } } }, \"basePath\": \"\", "
+    },
+    {
+      "name": "authorizedbuyersmarketplace.v1beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/authorized-buyers-marketplace\": { \"description\": \"See, create, edit, and delete your Authorized Buyers Marketplace entities.\" } } } }, \"basePath\": \"\", "
+    },
+    {
+      "name": "backupdr.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "baremetalsolution.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "baremetalsolution.v1alpha1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "baremetalsolution.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "batch.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "beyondcorp.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "beyondcorp.v1alpha",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "biglake.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "bigquery.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "bigqueryconnection.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "bigqueryconnection.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "bigquerydatapolicy.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "bigquerydatapolicy.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "bigquerydatatransfer.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "bigqueryreservation.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "bigqueryreservation.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "bigtableadmin.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigtable.admin\": { \"description\": \"Administer your Cloud Bigtable tables and clusters\" }, \"https://www.googleapis.com/auth/bigtable.admin.cluster\": { \""
+    },
+    {
+      "name": "billingbudgets.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-billing\": { \"description\": \"View and manage your Google Cloud Platform billing accounts\" }, \"https://www.googleapis.com/auth/cloud-platform\": { \""
+    },
+    {
+      "name": "billingbudgets.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-billing\": { \"description\": \"View and manage your Google Cloud Platform billing accounts\" }, \"https://www.googleapis.com/auth/cloud-platform\": { \""
+    },
+    {
+      "name": "binaryauthorization.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "binaryauthorization.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "blockchainnodeengine.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "calendar.v3",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/calendar\": { \"description\": \"See, edit, share, and permanently delete all the calendars you can access using Google Calendar\" }, \"https://www.googleapi"
+    },
+    {
+      "name": "certificatemanager.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "chat.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/chat.admin.delete\": { \"description\": \"Delete conversations and spaces owned by your organization and remove access to associated files in Google Chat\" "
+    },
+    {
+      "name": "chromemanagement.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/chrome.management.appdetails.readonly\": { \"description\": \"See detailed information about apps installed on Chrome browsers and devices managed by your "
+    },
+    {
+      "name": "chromepolicy.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/chrome.management.policy\": { \"description\": \"See, edit, create or delete policies applied to ChromeOS and Chrome Browsers managed within your organizat"
+    },
+    {
+      "name": "chromewebstore.v1.1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/chromewebstore\": { \"description\": \"See, edit, update, or publish your Chrome Web Store extensions, themes, apps, and licences you have access to\" }, \"h"
+    },
+    {
+      "name": "chromewebstore.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/chromewebstore\": { \"description\": \"See, edit, update, or publish your Chrome Web Store extensions, themes, apps, and licences you have access to\" }, \"h"
+    },
+    {
+      "name": "classroom.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/classroom.addons.student\": { \"description\": \"See and update its own attachments to posts in Google Classroom\" }, \"https://www.googleapis.com/auth/class"
+    },
+    {
+      "name": "cloudasset.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudasset.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudasset.v1p1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudasset.v1p4beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudasset.v1p5beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudasset.v1p7beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudbilling.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-billing\": { \"description\": \"View and manage your Google Cloud Platform billing accounts\" }, \"https://www.googleapis.com/auth/cloud-billing.readon"
+    },
+    {
+      "name": "cloudbilling.v1beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-billing\": { \"description\": \"View and manage your Google Cloud Platform billing accounts\" }, \"https://www.googleapis.com/auth/cloud-billing.readon"
+    },
+    {
+      "name": "cloudbuild.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudbuild.v1alpha1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudbuild.v1alpha2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudbuild.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudbuild.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudcommerceprocurement.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudcontrolspartner.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudcontrolspartner.v1beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "clouddebugger.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "clouddeploy.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "clouderrorreporting.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudfunctions.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudfunctions.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudfunctions.v2alpha",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudfunctions.v2beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudidentity.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-identity.devices\": { \"description\": \"Private Service: https://www.googleapis.com/auth/cloud-identity.devices\" }, \"https://www.googleapis.com/auth"
+    },
+    {
+      "name": "cloudidentity.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-identity.devices\": { \"description\": \"Private Service: https://www.googleapis.com/auth/cloud-identity.devices\" }, \"https://www.googleapis.com/auth"
+    },
+    {
+      "name": "cloudiot.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "cloudkms.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "cloudlocationfinder.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudlocationfinder.v1alpha",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudprofiler.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "cloudresourcemanager.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "cloudresourcemanager.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "cloudresourcemanager.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "cloudresourcemanager.v2beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "cloudresourcemanager.v3",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "cloudscheduler.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudscheduler.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudshell.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudsupport.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudsupport.v2beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudtasks.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudtasks.v2beta2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudtasks.v2beta3",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "cloudtrace.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "cloudtrace.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "cloudtrace.v2beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "composer.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "composer.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "compute.alpha",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "compute.beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "compute.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "config.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "connectors.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "connectors.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "contactcenteraiplatform.v1alpha1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "contactcenterinsights.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "container.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "container.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "containeranalysis.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "containeranalysis.v1alpha1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "containeranalysis.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "contentwarehouse.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "datacatalog.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "datacatalog.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "dataflow.v1b3",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "dataform.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "dataform.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/bigquery\": { \"description\": \"View and manage your data in Google BigQuery and see the email address for your Google Account\" }, \"https://www.googleapis"
+    },
+    {
+      "name": "datafusion.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "datafusion.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "datalabeling.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "datalineage.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "datamanager.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/datamanager\": { \"description\": \"See, edit, create, import, or delete your customer data in Google Ads, Google Marketing Platform (Campaign Manager 360,"
+    },
+    {
+      "name": "datamigration.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "datamigration.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "datapipelines.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "dataplex.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "dataproc.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "dataproc.v1beta2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "datastore.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "datastore.v1beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "datastore.v1beta3",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "datastream.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "datastream.v1alpha1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "deploymentmanager.alpha",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "deploymentmanager.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "deploymentmanager.v2beta",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "developerconnect.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" } } } },"
+    },
+    {
+      "name": "dialogflow.v2",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "dialogflow.v2beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "dialogflow.v3",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "dialogflow.v3beta1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    },
+    {
+      "name": "discoveryengine.v1",
+      "kind": "media",
+      "summary": "{ \"auth\": { \"oauth2\": { \"scopes\": { \"https://www.googleapis.com/auth/cloud-platform\": { \"description\": \"See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.\" }, \"http"
+    }
+  ],
+  "motionvfx": {
+    "source_json": "MotionVFX-Download-Links.json",
+    "total_scraped": 122,
+    "total_local_zips": 60,
+    "downloaded_scraped": 56,
+    "counts_by_kind": {
+      "pack": 89,
+      "look": 14,
+      "music_video": 6,
+      "title": 23,
+      "social_template": 7,
+      "graphic": 7,
+      "transition": 23,
+      "logo": 4,
+      "lut": 9
+    },
+    "scraped_products": [
+      {
+        "title": "MotionVFX - mHi-tech DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mhi-tech-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 12799517
+      },
+      {
+        "title": "MotionVFX - mScience FCP",
+        "page_url": "https://freevideoeffect.com/motionvfx-mscience-fcp/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 332180931
+      },
+      {
+        "title": "MotionVFX - mWedding 2 DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mwedding-2-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 15124516
+      },
+      {
+        "title": "MotionVFX - mKeynote DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mkeynote-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 2104793
+      },
+      {
+        "title": "MotionVFX - mRestyle 2 DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mrestyle-2-dvr/",
+        "host": "google_drive",
+        "kind": "look",
+        "downloaded": true,
+        "size_bytes": 15186773
+      },
+      {
+        "title": "MotionVFX - mRetrovision",
+        "page_url": "https://freevideoeffect.com/motionvfx-mretrovision/",
+        "host": "google_drive",
+        "kind": "look",
+        "downloaded": true,
+        "size_bytes": 332427384
+      },
+      {
+        "title": "MotionVFX - mStyle Cinematic DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mstyle-cinematic-dvr/",
+        "host": "google_drive",
+        "kind": "look",
+        "downloaded": true,
+        "size_bytes": 7158001
+      },
+      {
+        "title": "MotionVFX - mChannel Clean DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mchannel-clean-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 2339761
+      },
+      {
+        "title": "MotionVFX - mMusic Video DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mmusic-video-dvr/",
+        "host": "google_drive",
+        "kind": "music_video",
+        "downloaded": true,
+        "size_bytes": 372678338
+      },
+      {
+        "title": "MotionVFX - mMovements DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mmovements-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 310804
+      },
+      {
+        "title": "MotionVFX - mTitle Cinematic DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-cinematic-dvr/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": true,
+        "size_bytes": 245791
+      },
+      {
+        "title": "MotionVFX - mReels DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mreels-dvr/",
+        "host": "google_drive",
+        "kind": "social_template",
+        "downloaded": true,
+        "size_bytes": 86300942
+      },
+      {
+        "title": "MotionVFX- mWorkspace",
+        "page_url": "https://freevideoeffect.com/motionvfx-mworkspace/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 16237342
+      },
+      {
+        "title": "MotionVFX - mKBHD DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mkbhd-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 9935959
+      },
+      {
+        "title": "MotionVFX - mCallouts Simple 2 DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mcallouts-simple-2-dvr/",
+        "host": "google_drive",
+        "kind": "graphic",
+        "downloaded": true,
+        "size_bytes": 649204
+      },
+      {
+        "title": "MotionVFX - mReel",
+        "page_url": "https://freevideoeffect.com/motionvfx-mreel/",
+        "host": "google_drive",
+        "kind": "social_template",
+        "downloaded": true,
+        "size_bytes": 86300942
+      },
+      {
+        "title": "MotionVFX - mChannel Modern DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mchannel-modern-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 1688305
+      },
+      {
+        "title": "MotionVFX - mIntro 2 DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mintro-2-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 952052
+      },
+      {
+        "title": "MotionVFX - mMeasurements DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mmeasurements-dvr/",
+        "host": "google_drive",
+        "kind": "graphic",
+        "downloaded": true,
+        "size_bytes": 193181
+      },
+      {
+        "title": "MotionVFX - mCollage DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mcollage-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 157636899
+      },
+      {
+        "title": "MotionVFX - mTuber 2",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtuber-2/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 8750493
+      },
+      {
+        "title": "MotionVFX - mTransition Movie DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-movie-dvr/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": true,
+        "size_bytes": 11143721
+      },
+      {
+        "title": "MotionVFX - mLogo Channel DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mlogo-channel-dvr/",
+        "host": "google_drive",
+        "kind": "logo",
+        "downloaded": true,
+        "size_bytes": 1300622
+      },
+      {
+        "title": "MotionVFX - mTransition Film Roll DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-film-roll-dvr/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": true,
+        "size_bytes": 2527306
+      },
+      {
+        "title": "MotionVFX - mTransition Fade DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-fade-dvr/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": true,
+        "size_bytes": 426541
+      },
+      {
+        "title": "MotionVFX - mTuber 2 DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtuber-2-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 1264335
+      },
+      {
+        "title": "MotionVFX - mTitle Hype DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-hype-dvr/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": true,
+        "size_bytes": 4380020
+      },
+      {
+        "title": "MotionVFX - mTutorial DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtutorial-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 1715096
+      },
+      {
+        "title": "MotionVFX - mWedding DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mwedding-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 52089353
+      },
+      {
+        "title": "MotionVFX - mTitle Restyle for DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-restyle-for-dvr/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mStyle VCR for DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mstyle-vcr-for-dvr/",
+        "host": "google_drive",
+        "kind": "look",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mJourney DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mjourney-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 12014801
+      },
+      {
+        "title": "MotionVFX- mSurvival",
+        "page_url": "https://freevideoeffect.com/motionvfx-msurvival/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 586863887
+      },
+      {
+        "title": "MotionVFX - mJourney",
+        "page_url": "https://freevideoeffect.com/motionvfx-mjourney/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 62515193
+      },
+      {
+        "title": "MotionVFX - mTuber 3 DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtuber-3-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 55487256
+      },
+      {
+        "title": "MotionVFX - mDrama DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mdrama-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 74465247
+      },
+      {
+        "title": "MotionVFX - mStyle Newspaper DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mstyle-newspaper-dvr/",
+        "host": "google_drive",
+        "kind": "look",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mStyle Glitch",
+        "page_url": "https://freevideoeffect.com/motionvfx-mstyle-glitch/",
+        "host": "google_drive",
+        "kind": "look",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX \u2013 mDocumentary FCP",
+        "page_url": "https://freevideoeffect.com/motionvfx-mdocumentary-fcp/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mDocumentary DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mdocumentary-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mWedding 2",
+        "page_url": "https://freevideoeffect.com/motionvfx-mwedding-2/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mLowers Universal",
+        "page_url": "https://freevideoeffect.com/motionvfx-mlowers-universal/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mNews",
+        "page_url": "https://freevideoeffect.com/motionvfx-mnews/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mWedding",
+        "page_url": "https://freevideoeffect.com/motionvfx-mwedding/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mCollage Paper Rip",
+        "page_url": "https://freevideoeffect.com/motionvfx-mcollage-paper-rip/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mStorytelling",
+        "page_url": "https://freevideoeffect.com/motionvfx-mstorytelling/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX \u2013 mMusic Video 2 with YCImaging - Davinci Resolve",
+        "page_url": "https://freevideoeffect.com/motionvfx-mmusic-video-2-with-ycimaging-davinci-resolve/",
+        "host": "google_drive",
+        "kind": "music_video",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mEssentials",
+        "page_url": "https://freevideoeffect.com/motionvfx-messentials/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mStoryboard",
+        "page_url": "https://freevideoeffect.com/motionvfx-mstoryboard/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mTransition Zoom",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-zoom/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mStyle Cinematic",
+        "page_url": "https://freevideoeffect.com/motionvfx-mstyle-cinematic/",
+        "host": "google_drive",
+        "kind": "look",
+        "downloaded": true,
+        "size_bytes": 23911783
+      },
+      {
+        "title": "MotionVFX - mTitle Cyberpunk",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-cyberpunk/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mGrid",
+        "page_url": "https://freevideoeffect.com/motionvfx-mgrid/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 5009060
+      },
+      {
+        "title": "MotionVFX - mTitle Halloween",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-halloween/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": true,
+        "size_bytes": 4341403
+      },
+      {
+        "title": "MotionVFX - mStories 2",
+        "page_url": "https://freevideoeffect.com/motionvfx-mstories-2/",
+        "host": "google_drive",
+        "kind": "social_template",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX \u2013 mTag",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtag/",
+        "host": "google_drive",
+        "kind": "graphic",
+        "downloaded": true,
+        "size_bytes": 9920355
+      },
+      {
+        "title": "MotionVFX - mTuber 3",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtuber-3/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX \u2013 mCuisine",
+        "page_url": "https://freevideoeffect.com/motionvfx-mcuisine/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mReal Estate DVR",
+        "page_url": "https://freevideoeffect.com/motionvfx-mreal-estate-dvr/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 2124535
+      },
+      {
+        "title": "MotionVFX \u2013 m16mm for FCPX",
+        "page_url": "https://freevideoeffect.com/motionvfx-m16mm-for-fcpx/",
+        "host": "",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mShorts",
+        "page_url": "https://freevideoeffect.com/motionvfx-mshorts/",
+        "host": "google_drive",
+        "kind": "social_template",
+        "downloaded": true,
+        "size_bytes": 23041868
+      },
+      {
+        "title": "MotionVFX - mMovements",
+        "page_url": "https://freevideoeffect.com/motionvfx-mmovements/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mEvent",
+        "page_url": "https://freevideoeffect.com/motionvfx-mevent/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mTutorial",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtutorial/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mTitle 3D Christmas",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-3d-christmas/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mLogo POP",
+        "page_url": "https://freevideoeffect.com/motionvfx-mlogo-pop/",
+        "host": "google_drive",
+        "kind": "logo",
+        "downloaded": true,
+        "size_bytes": 6467769
+      },
+      {
+        "title": "MotionVFX - mTransition Film Roll",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-film-roll/",
+        "host": "",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mKeynote with iJustine",
+        "page_url": "https://freevideoeffect.com/motionvfx-mkeynote-with-ijustine/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mLowers Mega Pack",
+        "page_url": "https://freevideoeffect.com/motionvfx-mlowers-mega-pack/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mTransition Tear",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-tear/",
+        "host": "",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mTransition Datamosh",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-datamosh/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mVideowall",
+        "page_url": "https://freevideoeffect.com/motionvfx-mvideowall/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - m16mm DVR - Davinci Resolve",
+        "page_url": "https://freevideoeffect.com/motionvfx-m16mm-dvr-davinci-resolve/",
+        "host": "",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mFilm Matte",
+        "page_url": "https://freevideoeffect.com/motionvfx-mfilm-matte/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mTitle Film",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-film/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mCollage",
+        "page_url": "https://freevideoeffect.com/motionvfx-mcollage/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mMotion Blur",
+        "page_url": "https://freevideoeffect.com/motionvfx-mmotion-blur/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 241216
+      },
+      {
+        "title": "MotionVFX - mTransition Paper Rip",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-paper-rip/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX \u2013 mLowers Bar",
+        "page_url": "https://freevideoeffect.com/motionvfx-mlowers-bar/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mMusic Video 2 with YCImaging",
+        "page_url": "https://freevideoeffect.com/motionvfx-mmusic-video-2-with-ycimaging/",
+        "host": "google_drive",
+        "kind": "music_video",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mDoodle",
+        "page_url": "https://freevideoeffect.com/motionvfx-mdoodle/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mRevealer",
+        "page_url": "https://freevideoeffect.com/motionvfx-mrevealer/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 10661200
+      },
+      {
+        "title": "MotionVFX - mBadges Holiday",
+        "page_url": "https://freevideoeffect.com/motionvfx-mbadges-holiday/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 3359946
+      },
+      {
+        "title": "MotionVFX - mChannel Clean for Final Cut Pro",
+        "page_url": "https://freevideoeffect.com/motionvfx-mchannel-clean-for-final-cut-pro/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mTransition Shine FCPX Plugin",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-shine-fcpx-plugin/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mPrism for Final Cut Pro - Updated",
+        "page_url": "https://freevideoeffect.com/motionvfx-mprism-for-final-cut-pro/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 1176315543
+      },
+      {
+        "title": "MotionVFX mIntro 2",
+        "page_url": "https://freevideoeffect.com/motionvfx-mintro-2/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mTitle Cinematic 2",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-cinematic-2/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mTitle Hype FCPX Plugin",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-hype-fcpx-plugin/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mTitle Abstract FCPX Plugin",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-abstract-fcpx-plugin/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": true,
+        "size_bytes": 12475871
+      },
+      {
+        "title": "MotionVFX - mCounter",
+        "page_url": "https://freevideoeffect.com/motionvfx-mcounter/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 995631
+      },
+      {
+        "title": "MotionVFX mTransition Light 2 FCPX Plugin",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-light-2-fcpx-plugin/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mRestyle",
+        "page_url": "https://freevideoeffect.com/motionvfx-mrestyle/",
+        "host": "google_drive",
+        "kind": "look",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mParallax",
+        "page_url": "https://freevideoeffect.com/motionvfx-mparallax/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mTransition Noise",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-noise/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mTransition Scrub",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-scrub/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": true,
+        "size_bytes": 15796996
+      },
+      {
+        "title": "MotionVFX mMovie Lights",
+        "page_url": "https://freevideoeffect.com/motionvfx-mmovie-lights/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mTransition Distortion",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-distortion/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mTransition Film Burn FCPX Plugin",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-film-burn-fcpx-plugin/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mTitle Glitch For Final Cut Pro",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-glitch-for-final-cut-pro/",
+        "host": "workupload",
+        "kind": "title",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mTransition Kinetic",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-kinetic/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mVCR FCPX Plugin",
+        "page_url": "https://freevideoeffect.com/motionvfx-mvcr-fcpx-plugin/",
+        "host": "google_drive",
+        "kind": "look",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mFitness",
+        "page_url": "https://freevideoeffect.com/motionvfx-mfitness/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 4422918
+      },
+      {
+        "title": "MotionVFX - mMusic Video",
+        "page_url": "https://freevideoeffect.com/motionvfx-mmusic-video/",
+        "host": "google_drive",
+        "kind": "music_video",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - Ultimate Channel Toolbox Designed with MKBHD",
+        "page_url": "https://freevideoeffect.com/motionvfx-ultimate-channel-toolbox-designed-with-mkbhd/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mBehavior",
+        "page_url": "https://freevideoeffect.com/motionvfx-mbehavior/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX Light Diffuse Effects - FCPX",
+        "page_url": "https://freevideoeffect.com/motionvfx-light-diffuse-effects-fcpx/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX mLUT Film Wedding",
+        "page_url": "https://freevideoeffect.com/motionvfx-mlut-film-wedding/",
+        "host": "google_drive",
+        "kind": "lut",
+        "downloaded": true,
+        "size_bytes": 11041901
+      },
+      {
+        "title": "MotionVFX mLUT Cinematic Pack",
+        "page_url": "https://freevideoeffect.com/motionvfx-mlut-cinematic-pack/",
+        "host": "google_drive",
+        "kind": "lut",
+        "downloaded": true,
+        "size_bytes": 4386555
+      },
+      {
+        "title": "MotionVFX MLUT BLOCKBUSTER",
+        "page_url": "https://freevideoeffect.com/motionvfx-mlut-blockbuster/",
+        "host": "google_drive",
+        "kind": "lut",
+        "downloaded": true,
+        "size_bytes": 4291383
+      },
+      {
+        "title": "MotionVFX - mLUT Film 3",
+        "page_url": "https://freevideoeffect.com/motionvfx-mlut-film-3/",
+        "host": "google_drive",
+        "kind": "lut",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX \u2013 mLut Film 2",
+        "page_url": "https://freevideoeffect.com/motionvfx-mlut-film-2/",
+        "host": "google_drive",
+        "kind": "lut",
+        "downloaded": true,
+        "size_bytes": 18171263
+      },
+      {
+        "title": "motionVFX - mTransition Zoom 2",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-zoom-2/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": true,
+        "size_bytes": 9816782
+      },
+      {
+        "title": "motionVFX - mTransition Shade",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-shade/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "motionVFX - mTransition Quake",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtransition-quake/",
+        "host": "google_drive",
+        "kind": "transition",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "motionVFX - mTitle Cinematic Final Cut Pro X Plugin",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitle-cinematic-final-cut-pro-x-plugin/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mGlitter",
+        "page_url": "https://freevideoeffect.com/motionvfx-mglitter/",
+        "host": "workupload",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX - mWater: 75 organic 2K water elements (H.264 version )",
+        "page_url": "https://freevideoeffect.com/motionvfx-mwater-75-organic-2k-water-elements-h-264-version/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "motionVFX - mRevealer Glitch for Final Cut Pro",
+        "page_url": "https://freevideoeffect.com/motionvfx-mrevealer-glitch-for-final-cut-pro/",
+        "host": "workupload",
+        "kind": "pack",
+        "downloaded": true,
+        "size_bytes": 10661200
+      },
+      {
+        "title": "MotionVFX - mTitles Max",
+        "page_url": "https://freevideoeffect.com/motionvfx-mtitles-max/",
+        "host": "google_drive",
+        "kind": "title",
+        "downloaded": true,
+        "size_bytes": 23322041
+      },
+      {
+        "title": "MotionVFX - mForm",
+        "page_url": "https://freevideoeffect.com/motionvfx-mform/",
+        "host": "google_drive",
+        "kind": "pack",
+        "downloaded": false,
+        "size_bytes": 0
+      },
+      {
+        "title": "MotionVFX: mCallouts simple 2",
+        "page_url": "https://freevideoeffect.com/motionvfx-mcallouts-simple-2/",
+        "host": "google_drive",
+        "kind": "graphic",
+        "downloaded": false,
+        "size_bytes": 0
+      }
+    ],
+    "local_files": [
+      {
+        "name": "mBadges Holiday.zip",
+        "size_bytes": 3359946,
+        "kind": "pack"
+      },
+      {
+        "name": "mCallouts Simple 2 DVR.zip",
+        "size_bytes": 649204,
+        "kind": "graphic"
+      },
+      {
+        "name": "mChannel Clean DVR.zip",
+        "size_bytes": 2339761,
+        "kind": "pack"
+      },
+      {
+        "name": "mChannel Modern DVR.zip",
+        "size_bytes": 1688305,
+        "kind": "pack"
+      },
+      {
+        "name": "mCollage DVR.zip",
+        "size_bytes": 157636899,
+        "kind": "pack"
+      },
+      {
+        "name": "mCounter.zip",
+        "size_bytes": 995631,
+        "kind": "pack"
+      },
+      {
+        "name": "mDrama DVR.zip",
+        "size_bytes": 74465247,
+        "kind": "pack"
+      },
+      {
+        "name": "mFitness.zip",
+        "size_bytes": 4422918,
+        "kind": "pack"
+      },
+      {
+        "name": "mGrid.zip",
+        "size_bytes": 5009060,
+        "kind": "pack"
+      },
+      {
+        "name": "mHi-tech DVR.zip",
+        "size_bytes": 12799517,
+        "kind": "pack"
+      },
+      {
+        "name": "mIntro 2 DVR.zip",
+        "size_bytes": 952052,
+        "kind": "pack"
+      },
+      {
+        "name": "mJourney DVR.zip",
+        "size_bytes": 12014801,
+        "kind": "pack"
+      },
+      {
+        "name": "mJourney.zip",
+        "size_bytes": 62515193,
+        "kind": "pack"
+      },
+      {
+        "name": "mKBHD DVR.zip",
+        "size_bytes": 9935959,
+        "kind": "pack"
+      },
+      {
+        "name": "mKeynote DVR.zip",
+        "size_bytes": 2104793,
+        "kind": "pack"
+      },
+      {
+        "name": "mLogo Channel DVR.zip",
+        "size_bytes": 1300622,
+        "kind": "logo"
+      },
+      {
+        "name": "mLogo POP.zip",
+        "size_bytes": 6467769,
+        "kind": "logo"
+      },
+      {
+        "name": "mLUT Blockbuster.zip",
+        "size_bytes": 4291383,
+        "kind": "lut"
+      },
+      {
+        "name": "mLUT Cinematic Pack.zip",
+        "size_bytes": 4386555,
+        "kind": "lut"
+      },
+      {
+        "name": "mLUT Film 2.zip",
+        "size_bytes": 18171263,
+        "kind": "lut"
+      },
+      {
+        "name": "mLUT Film Wedding.zip",
+        "size_bytes": 11041901,
+        "kind": "lut"
+      },
+      {
+        "name": "mMeasurements DVR.zip",
+        "size_bytes": 193181,
+        "kind": "graphic"
+      },
+      {
+        "name": "mMotion Blur.zip",
+        "size_bytes": 241216,
+        "kind": "pack"
+      },
+      {
+        "name": "mMovements DVR.zip",
+        "size_bytes": 310804,
+        "kind": "pack"
+      },
+      {
+        "name": "mMusic Video 2 YCImaging DVR.zip",
+        "size_bytes": 16569167,
+        "kind": "music_video"
+      },
+      {
+        "name": "mMusic Video DVR.zip",
+        "size_bytes": 372678338,
+        "kind": "music_video"
+      },
+      {
+        "name": "mPrism.zip",
+        "size_bytes": 1176315543,
+        "kind": "pack"
+      },
+      {
+        "name": "mReal Estate DVR.zip",
+        "size_bytes": 2124535,
+        "kind": "pack"
+      },
+      {
+        "name": "mReel.zip",
+        "size_bytes": 86300942,
+        "kind": "social_template"
+      },
+      {
+        "name": "mReels DVR.zip",
+        "size_bytes": 2138581,
+        "kind": "social_template"
+      },
+      {
+        "name": "mRestyle 2 DVR.zip",
+        "size_bytes": 15186773,
+        "kind": "look"
+      },
+      {
+        "name": "mRetrovision.zip",
+        "size_bytes": 332427384,
+        "kind": "look"
+      },
+      {
+        "name": "mRevealer.zip",
+        "size_bytes": 10661200,
+        "kind": "pack"
+      },
+      {
+        "name": "mScience FCP.zip",
+        "size_bytes": 332180931,
+        "kind": "pack"
+      },
+      {
+        "name": "mShorts.zip",
+        "size_bytes": 23041868,
+        "kind": "social_template"
+      },
+      {
+        "name": "mStyle Cinematic DVR.zip",
+        "size_bytes": 7158001,
+        "kind": "look"
+      },
+      {
+        "name": "mStyle Cinematic.zip",
+        "size_bytes": 23911783,
+        "kind": "look"
+      },
+      {
+        "name": "mStyle VCR DVR.zip",
+        "size_bytes": 8322560,
+        "kind": "look"
+      },
+      {
+        "name": "mSurvival.zip",
+        "size_bytes": 586863887,
+        "kind": "pack"
+      },
+      {
+        "name": "mTag.zip",
+        "size_bytes": 9920355,
+        "kind": "graphic"
+      },
+      {
+        "name": "mTitle Abstract.zip",
+        "size_bytes": 12475871,
+        "kind": "title"
+      },
+      {
+        "name": "mTitle Cinematic DVR.zip",
+        "size_bytes": 245791,
+        "kind": "title"
+      },
+      {
+        "name": "mTitle Cinematic FCPX.zip",
+        "size_bytes": 1494056,
+        "kind": "title"
+      },
+      {
+        "name": "mTitle Halloween.zip",
+        "size_bytes": 4341403,
+        "kind": "title"
+      },
+      {
+        "name": "mTitle Hype DVR.zip",
+        "size_bytes": 4380020,
+        "kind": "title"
+      },
+      {
+        "name": "mTitle Restyle DVR.zip",
+        "size_bytes": 130433582,
+        "kind": "title"
+      },
+      {
+        "name": "mTitles Max.zip",
+        "size_bytes": 23322041,
+        "kind": "title"
+      },
+      {
+        "name": "mTransition Fade DVR.zip",
+        "size_bytes": 426541,
+        "kind": "transition"
+      },
+      {
+        "name": "mTransition Film Roll DVR.zip",
+        "size_bytes": 2527306,
+        "kind": "transition"
+      },
+      {
+        "name": "mTransition Movie DVR.zip",
+        "size_bytes": 11143721,
+        "kind": "transition"
+      },
+      {
+        "name": "mTransition Scrub.zip",
+        "size_bytes": 15796996,
+        "kind": "transition"
+      },
+      {
+        "name": "mTransition Zoom 2.zip",
+        "size_bytes": 9816782,
+        "kind": "transition"
+      },
+      {
+        "name": "mTuber 2 DVR.zip",
+        "size_bytes": 1264335,
+        "kind": "pack"
+      },
+      {
+        "name": "mTuber 2.zip",
+        "size_bytes": 8750493,
+        "kind": "pack"
+      },
+      {
+        "name": "mTuber 3 DVR.zip",
+        "size_bytes": 55487256,
+        "kind": "pack"
+      },
+      {
+        "name": "mTutorial DVR.zip",
+        "size_bytes": 1715096,
+        "kind": "pack"
+      },
+      {
+        "name": "mWedding 2 DVR.zip",
+        "size_bytes": 15124516,
+        "kind": "pack"
+      },
+      {
+        "name": "mWedding DVR.zip",
+        "size_bytes": 52089353,
+        "kind": "pack"
+      },
+      {
+        "name": "mWorkspace.zip",
+        "size_bytes": 16237342,
+        "kind": "pack"
+      },
+      {
+        "name": "Ultimate Channel MKBHD.zip",
+        "size_bytes": 11782494,
+        "kind": "pack"
+      }
+    ]
+  },
+  "agent_manifest": {
+    "name": "PPG Production Dashboard Agent API",
+    "version": "1.0",
+    "base_url": "http://127.0.0.1:5223",
+    "purpose": "Search indexed local media, inspect assets, build edit plans, and export Premiere-ready XML/EDL/CSV/JSX.",
+    "safety": {
+      "local_only": true,
+      "writes": "Only render jobs and generated exports write files; source assets are not modified.",
+      "premiere_control": "Current path is interchange/control package. Direct live Premiere manipulation should use the Premiere MCP/CEP bridge."
+    },
+    "tools": [
+      {
+        "name": "get_context",
+        "method": "GET",
+        "path": "/api/agent/context"
+      },
+      {
+        "name": "search_assets",
+        "method": "GET",
+        "path": "/api/agent/search?q=&kind=&orientation=&classification=&frame_size=&limit=50"
+      },
+      {
+        "name": "get_asset",
+        "method": "GET",
+        "path": "/api/agent/asset?id=ASSET_ID"
+      },
+      {
+        "name": "recommend_assets",
+        "method": "GET",
+        "path": "/api/agent/recommend?intent=community+bus+tour&limit=40"
+      },
+      {
+        "name": "get_timelines",
+        "method": "GET",
+        "path": "/api/timelines"
+      },
+      {
+        "name": "export_edl",
+        "method": "GET",
+        "path": "/api/premiere/edl?seq=master"
+      },
+      {
+        "name": "export_xml",
+        "method": "GET",
+        "path": "/api/premiere/xml?seq=master"
+      },
+      {
+        "name": "export_marker_csv",
+        "method": "GET",
+        "path": "/api/premiere/csv?seq=master"
+      },
+      {
+        "name": "get_premiere_package",
+        "method": "GET",
+        "path": "/api/agent/premiere-package"
+      },
+      {
+        "name": "list_motionvfx_assets",
+        "method": "GET",
+        "path": "/api/motionvfx"
+      },
+      {
+        "name": "scan_local_skills",
+        "method": "GET",
+        "path": "/api/skills"
+      },
+      {
+        "name": "premiere_first_readiness",
+        "method": "GET",
+        "path": "/api/post-supervisor/readiness"
+      },
+      {
+        "name": "export_custom_timeline_xml",
+        "method": "POST",
+        "path": "/api/agent/timeline/export"
+      },
+      {
+        "name": "queue_render",
+        "method": "POST",
+        "path": "/api/render"
+      },
+      {
+        "name": "check_render_jobs",
+        "method": "GET",
+        "path": "/api/render/jobs"
+      }
+    ]
+  },
+  "security_note": "Credential/auth/session files are intentionally excluded from this public data bundle. The local audit counted them but did not read or publish them."
+}
