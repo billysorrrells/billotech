@@ -1,0 +1,59 @@
+# Billy Sorrells — BilloTech
+
+> Official site of Billy Sorrells: comedian, actor, writer and producer (Houston). BilloTech is the technology arm of Billy Sorrells Entertainment (BSE): one operating system, Billo OS, running production, capture, ticketing and on-demand crew deployment. Several tools are free, and AI agents can connect to a free public MCP server.
+
+## Connect an agent (free, read-only, no sign-in)
+
+- MCP endpoint: https://billysorrells.com/mcp (Streamable HTTP; POST JSON-RPC; JSON responses; GET returns the server card)
+- Claude Code: `claude mcp add --transport http billotech https://billysorrells.com/mcp`
+- mcp.json: `{"mcpServers":{"billotech":{"url":"https://billysorrells.com/mcp"}}}`
+- stdio-only clients: `npx mcp-remote https://billysorrells.com/mcp`
+- Tools: billotech_overview, get_product, get_schematic, get_setup_guide, dispatch_plan_rescue, dispatch_route, billy_tour_dates
+- Browsing and calculating need no account. To create and save work, call create_account once (free) and pass the returned api_key to save_document / list_documents / get_document / update_document / delete_document.
+- The server never sends messages, publishes or charges money.
+
+## Free tools
+
+- [Billo Dispatch](https://billysorrells.com/billotech/dispatch/): rescue dispatch console for delivery fleets, field crews and venue staff; runs in the browser.
+- [Billo Draft](https://billysorrells.com/billotech/apps/draft/): screenwriting with Final Draft (.fdx) and Fountain in and out. Agents save scripts with save_document app=draft.
+- [Script Analysis](https://billysorrells.com/billotech/apps/analysis/): breakdown, cast, locations, stripboard, coverage. Agents call analyze_script.
+- [Billo Budget](https://billysorrells.com/billotech/apps/budget/): production budgets with a live top sheet.
+- [Billo Direct](https://billysorrells.com/billotech/apps/direct/): prompt-to-motion-film studio — kinetic type, 3D fly-ins and tunnels, counters, lineups, VS splits, photo push-ins, end cards; editable timeline; MP4 export with music. Agents: MCP tool direct_film (brief or full spec → validated film + link that opens it), or save as app "direct". Links also work as /billotech/apps/direct/?prompt=YOUR+BRIEF.
+- [Billo Mail](https://billysorrells.com/billotech/apps/mail/): keyboard-first inbox for Gmail (your own Google OAuth client ID), Outlook (your own Azure app ID), any IMAP mailbox via the local engine (python3 billo_mail.py serve, 127.0.0.1:8768), or offline .mbox/.eml import — attachments, split inbox, snooze, undo-send, send later, snippets, plain-English rules, one-click bulk unsubscribe, cold-pitch filter, Reply Zero, analytics, tracker blocking. Mail stays in the browser; agents save settings as app "mail" and check rules with the MCP tool mail_rules.
+- [Billo Desk](https://billysorrells.com/billotech/apps/desk/): support desk for any site — one-line chat widget with image/PDF attachments and a private continue link, shared team inbox (invites, assign, Mine view, notes, tags, snooze, saved replies, push alerts), a help center that answers first and lists unanswered questions, bug reports turned into ready GitHub issues. Agents answer customers with MCP tools desk_inbox / desk_thread / desk_reply / desk_article and the owner's BilloTech key.
+- [Billo Voice](https://billysorrells.com/billotech/apps/voice/): voice studio — text to speech in 28 voices plus blends, multi-voice scripts (NAME: line; imports Billo Draft / Fountain / FDX), [pause 1s] tags, WAV/M4A + SRT/VTT, Whisper transcription with word timing, dubbing that separates stems first so only the voice is replaced (local engine), 23 languages + voice cloning via engine/billo_voice.py. Runs in the browser; nothing is uploaded. Save projects as app "voice"; MCP tool voice_link.
+- [Billo Laugh](https://billysorrells.com/billotech/apps/laugh/): stand-up laughter sweetener — finds the real laughs, lifts them under the voice, grades the set, ranks clips, exports NLE markers. Save sets as app "laugh".
+- [Billo studio apps](https://billysorrells.com/billotech/#toolkit): Billo Photo, Light, Vector, Layout, Cut, Motion, Sound, Write, Grid, Deck, PDF, Frame and CAD in the browser.
+- [Wireless Audio Hub](https://billo-audio-hub.netlify.app): mics, phones and cameras into one stream with live levels; guide and source.
+- [Free hub](https://billysorrells.com/billotech/free/): what's free, setup steps, and a live demo of the agent endpoint.
+
+## BilloTech
+
+- [BilloTech overview](https://billysorrells.com/billotech/): product honeycomb, Billo OS schematic, where every piece lives, Dispatch build plan.
+- [Billo Binder](https://billo-binder.netlify.app): production OS (script room, coverage, stripboard, call sheets, budgets, payroll). Free for HBCU schools of communication.
+- [Legends Family Network](https://legends-family-network.netlify.app): parent-engagement platform for athletes' families.
+
+## Billy Sorrells
+
+- [Home](https://billysorrells.com/): bio, credits, videos, tour.
+- [Tickets](https://billysorrells.com/tickets/) and [tour data](https://billysorrells.com/shows.json)
+- [Videos](https://billysorrells.com/videos/)
+- Booking: bookbillysorrells@gmail.com · Representation: Innovative Artists
+
+## BilloTech plans (updated 29 Nov 2026)
+
+- Free: every BilloTech tool in the browser, full quality, no watermark; free account (a key, no password) adds cloud save.
+- Pro: $8 a month through Square (card, Apple Pay, Google Pay). Long renders on our machines, AI credits monthly, hosted relays, commercial license. Join: https://billysorrells.com/billotech/pro/
+- Enterprise and Schools (free with a verified school email): https://billysorrells.com/billotech/pro/
+- Pricing in Markdown: https://billysorrells.com/billotech/pricing.md
+
+## Billo Director
+
+- [Billo Director](https://billysorrells.com/billotech/director/): type a video idea, get beats, a timed shot list, a finished render prompt for every 15-second take and the credit cost, free in the browser (Rust → WebAssembly). 16 doorways: short film, trailer, stand-up act-out, show promo, music video, micro-drama and more. Share links: /billotech/director/?idea=YOUR+IDEA&door=film-trailer
+
+## New on BilloTech (10 Dec 2026)
+
+- [Pro Se · The Baby Daddy Kit](https://billysorrells.com/prose/): free step-by-step kit for Harris County, Texas parents who agree on custody and child support: screener, official TexasLawHelp forms, agreement worksheet, attorney review bench. Legal information, not legal advice.
+- [Promo Studio](https://billysorrells.com/billotech/promo/): show promos and music videos for Houston comedians, artists, venues and businesses; free hook kit, packages from $29.
+- [Tool Agents](https://billysorrells.com/billotech/agents/): every BilloTech tool with its pitch, how to get it, and a ready promo post.
+- [BilloTech Read](https://billysorrells.com/billotech/read/): write-ups on each tool. RSS: https://billysorrells.com/billotech/read/feed.xml
