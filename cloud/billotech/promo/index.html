@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/billotech/apps/app.css"><link rel="stylesheet" href="/billotech/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"BilloTech AI Promo Studio","url":"https://billysorrells.com/billotech/promo/","founder":{"@type":"Person","name":"Billy Sorrells","url":"https://billysorrells.com"},"areaServed":[{"@type":"City","name":"Houston"},{"@type":"State","name":"Texas"}],"makesOffer":[
-{"@type":"Offer","name":"Starter Reel","price":"250","priceCurrency":"USD"},{"@type":"Offer","name":"Show Promo Kit","price":"400","priceCurrency":"USD"},{"@type":"Offer","name":"Monthly","price":"750","priceCurrency":"USD"},{"@type":"Offer","name":"Event Launch","price":"1500","priceCurrency":"USD"},
+{"@type":"Offer","name":"Free Hooks","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Hook Kit","price":"29","priceCurrency":"USD"},{"@type":"Offer","name":"Music Video Plan","price":"49","priceCurrency":"USD"},{"@type":"Offer","name":"Quick Reel","price":"99","priceCurrency":"USD"},{"@type":"Offer","name":"Monthly Lite","price":"299","priceCurrency":"USD"},{"@type":"Offer","name":"Starter Reel","price":"250","priceCurrency":"USD"},{"@type":"Offer","name":"Show Promo Kit","price":"400","priceCurrency":"USD"},{"@type":"Offer","name":"Monthly","price":"750","priceCurrency":"USD"},{"@type":"Offer","name":"Event Launch","price":"1500","priceCurrency":"USD"},
 {"@type":"Offer","name":"Music Visualizer","price":"300","priceCurrency":"USD"},{"@type":"Offer","name":"Lyric Video","price":"350","priceCurrency":"USD"},{"@type":"Offer","name":"AI Music Video","price":"1200","priceCurrency":"USD"}]}
 </script>
 <style>
@@ -95,17 +95,25 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
     <h1>Your ad.<br><em>Written &amp; directed</em><br>by a comedian.</h1>
     <p class="lede">AI promo videos and music videos for Houston businesses, comedians and artists. Billy Sorrells writes the hook, directs the shots on Higgsfield and cuts it so it lands. Delivered in 48 hours.</p>
     <div class="chips"><span class="chip">Wild 'N Out</span><span class="chip">Roast Me · All Def</span><span class="chip">BET</span><span class="chip">TBS Funniest Wins</span><span class="chip">Did You Miss Me Podcast</span><span class="chip">20+ years in comedy</span></div>
-    <p style="margin-top:26px;display:flex;gap:8px;flex-wrap:wrap"><a class="b pri" href="#book">Book a promo</a><a class="b pur" href="#music">Make a music video</a><a class="b" href="#reel">Watch the reel</a></p>
+    <p style="margin-top:26px;display:flex;gap:8px;flex-wrap:wrap"><a class="b pri" href="#book">Book a promo</a><a class="b" href="#free">Free hooks</a><a class="b pur" href="#music">Make a music video</a><a class="b" href="#reel">Watch the reel</a></p>
   </section>
 
   <section class="sec" id="reel"><div class="kick">The reel</div><h2 class="h2">Funny sells</h2><div class="reel" id="reelBox"></div></section>
 
-  <section class="sec" id="packages"><div class="kick">Promo packages</div><h2 class="h2">For businesses &amp; comics</h2>
-    <p class="lede">Founding rates for Houston. Pay by PayPal or Zelle.</p><div class="grid" id="promoGrid"></div></section>
+  <section class="sec" id="packages"><div class="kick">Pricing</div><h2 class="h2">Every budget. One studio.</h2>
+    <p class="lede">Start free, grab a $29 kit you run yourself, or hand it all to Billy. Instant tiers are fully automated — pay and your kit appears on this page.</p><div id="ladder"></div></section>
+
+  <section class="sec" id="free"><div class="kick">Free · instant</div><h2 class="h2">Get 3 hooks right now</h2>
+    <p class="lede">Tell us about your spot and get three scroll-stopping hooks, a caption and hashtags — no card.</p>
+    <form class="form" id="freeForm"><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div class="row2"><label>Business / show / artist<input name="biz" required></label><label>Email<input name="email" type="email" required></label></div>
+      <div class="row2"><label>Type<select name="type" class="typeSel"></select></label><label>Your offer (optional)<input name="offer" placeholder="2-for-1 hookah Thursdays"></label></div>
+      <button class="b pri" type="submit" style="justify-content:center;padding:13px">Generate my hooks</button><p class="msg" id="freeMsg"></p></form>
+    <div id="freeOut"></div></section>
 
   <section class="sec" id="music"><div class="kick">Music video creator</div><h2 class="h2">Your song. A real video.</h2>
     <p class="lede">Houston artists: send the track, pick a treatment, and get a video cut to your BPM and shot across the city — Third Ward to the skyline. Real performance footage where it counts, AI cinematography everywhere else.</p>
-    <div class="grid" id="mvGrid"></div></section>
+    <div class="grid" id="mvGrid"></div><p class="msg" style="margin-top:12px">Just need the plan? The $49 Music Video Plan builds the whole shot list and AI prompts from your BPM — instantly.</p></section>
 
   <section class="sec" id="trends"><div class="kick">Houston, right now</div><h2 class="h2">Ride the moment</h2>
     <p class="lede">The calendar that moves Houston feeds. Book a promo built around what the city is already talking about.</p><div class="trend" id="trendPub"></div></section>
@@ -123,8 +131,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
       <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="row2"><label>Your name<input name="name" required></label><label id="bizL">Business / show<input name="biz" required></label></div>
       <div class="row2"><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone" type="tel"></label></div>
-      <div class="row2"><label>Package<select name="pkg" id="pkgSel"></select></label><label>Needed by<input name="due" type="date"></label></div>
+      <div class="row2"><label>Package<select name="pkg" id="pkgSel" onchange="syncFields()"></select></label><label>Needed by<input name="due" type="date"></label></div>
       <div class="row2 mvOnly" hidden><label>Song link (SoundCloud, Drive, Dropbox)<input name="song" placeholder="https://"></label><label>BPM (if you know it)<input name="bpm" inputmode="numeric"></label></div>
+      <div class="row2 mvOnly" hidden><label>Song length (m:ss)<input name="len" placeholder="3:00"></label><label>Song title<input name="songTitle"></label></div>
+      <div class="row2 bizOnly"><label>Business type<select name="type" class="typeSel"></select></label><label>Your offer / special<input name="offer" placeholder="2-for-1 Thursdays"></label></div>
       <label id="whatL">What are we promoting? (event, product, special, show date)<textarea name="what" required></textarea></label>
       <div class="row2"><label>Vibe<select name="vibe"><option>Funny &amp; loud</option><option>Smooth &amp; luxe</option><option>Hype / nightlife</option><option>Cinematic / dramatic</option><option>Real &amp; local</option><option>Dark / moody</option></select></label><label>City<input name="city" value="Houston"></label></div>
       <label>Photos / logo / footage link<input name="assets" placeholder="https://"></label>
@@ -232,13 +242,19 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <script>
 const API="https://hnzekejoaamsnmtqtwie.supabase.co/functions/v1/billo-studio";
 const PKGS=[
- {id:"starter",kind:"order",name:"Starter Reel",price:250,per:"",items:["1 AI promo Reel, 15–30s","Comedian-written hook","Vertical + widescreen, captioned","48h delivery · 1 revision"]},
- {id:"show",kind:"order",name:"Show Promo Kit",price:400,per:"",items:["Trailer + story version","On-sale end card","Ticket-link CTA","Built for comics & promoters"]},
- {id:"monthly",kind:"order",name:"Monthly",price:750,per:"/mo",items:["4 Reels every month","Posting calendar","Priority 48h turnaround","Cancel anytime"],hot:1},
- {id:"event",kind:"order",name:"Event Launch",price:1500,per:"",items:["Full promo kit","Countdown + on-sale cuts","Hype recap reel","Night-of content plan"]},
- {id:"visualizer",kind:"music-video",name:"Music Visualizer",price:300,per:"",items:["Full-song looping visual","Cut to your BPM","Spotify Canvas + IG cuts","48–72h"]},
- {id:"lyric",kind:"music-video",name:"Lyric Video",price:350,per:"",items:["Kinetic lyrics over scenes","Houston locations","YouTube + vertical","72h"]},
- {id:"mv",kind:"music-video",name:"AI Music Video",price:1200,per:"",items:["Full treatment + shot plan","Your real performance + AI cinematography","Houston locations, your car, your look","Director's cut + 3 vertical teasers"],hot:1}];
+ {id:"free",lane:"instant",kind:"lead",name:"Free Hooks",price:0,per:"",items:["3 scroll-stopping hooks for your business","Caption + Houston hashtags","Instant — no card"],cta:"Get my hooks",href:"#free"},
+ {id:"hookkit",lane:"instant",kind:"kit",name:"Hook Kit",price:29,per:"",items:["10 hooks written for your spot","15s + 30s scripts and a shot list","AI video prompts ready to paste","14-day posting plan","Delivered instantly after checkout"],hot:1},
+ {id:"mvplan",lane:"instant",kind:"kit",name:"Music Video Plan",price:49,per:"",mv:1,items:["Full shot plan cut to your BPM","Every take as an AI video prompt","Houston locations by section","Delivered instantly after checkout"]},
+ {id:"quick",lane:"dfy",kind:"order",name:"Quick Reel",price:99,per:"",items:["1 Reel from your photos/clips","Proven template + your hook","Captioned, vertical","24–48h"]},
+ {id:"starter",lane:"dfy",kind:"order",name:"Starter Reel",price:250,per:"",items:["1 custom AI promo Reel, 15–30s","Hook written by Billy","Vertical + widescreen","48h · 1 revision"],hot:1},
+ {id:"visualizer",lane:"dfy",kind:"music-video",name:"Music Visualizer",price:300,per:"",mv:1,items:["Full-song looping visual","Cut to your BPM","Spotify Canvas + IG cuts","48–72h"]},
+ {id:"lyric",lane:"dfy",kind:"music-video",name:"Lyric Video",price:350,per:"",mv:1,items:["Kinetic lyrics over Houston scenes","YouTube + vertical","72h"]},
+ {id:"show",lane:"dfy",kind:"order",name:"Show Promo Kit",price:400,per:"",items:["Trailer + story version","On-sale end card","Built for comics & promoters"]},
+ {id:"lite",lane:"growth",kind:"order",name:"Monthly Lite",price:299,per:"/mo",items:["2 Reels every month","Hooks + captions done for you","Cancel anytime"]},
+ {id:"monthly",lane:"growth",kind:"order",name:"Monthly",price:750,per:"/mo",items:["4 Reels every month","Posting calendar","Priority 48h turnaround"],hot:1},
+ {id:"mv",lane:"growth",kind:"music-video",name:"AI Music Video",price:1200,per:"",mv:1,items:["Treatment + shot plan","Your real performance + AI cinematography","Director's cut + 3 teasers"]},
+ {id:"event",lane:"growth",kind:"order",name:"Event Launch",price:1500,per:"",items:["Full promo kit","Countdown + on-sale cuts","Hype recap reel"]}];
+const LANES=[["instant","Instant · automated","Do it yourself — delivered the second you pay"],["dfy","Done for you","Billy writes it, Higgsfield renders it, you post it"],["growth","Growth","Every month, or the big launch"]];
 const STAGES=[["prospect","Prospects"],["dm-sent","DM sent"],["replied","Replied"],["new","New order"],["paid","Paid"],["brief","Brief"],["rendering","Rendering"],["delivered","Delivered"],["monthly","Monthly"]];
 const HOU=[
  ["Jan","MLK Day weekend, New Year resets, gyms + detox brunch"],["Feb","Black History Month, Valentine's, RodeoHouston season kicks off (late Feb)"],
@@ -264,33 +280,47 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null
 async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"content-type":"application/json",...(KEY?{"x-studio-key":KEY}:{}),...(opt.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||("HTTP "+r.status));return j}
 
 /* ---------------- public ---------------- */
-function card(p){return `<div class="card ${p.hot?"hot":""} ${p.kind==="music-video"?"mvc":""}"><h3>${p.name}</h3><div class="price">${money(p.price)}<small>${p.per}</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul><a class="b ${p.kind==="music-video"?"pur":"pri"}" href="#book" onclick="pick('${p.id}')" style="justify-content:center">Choose</a></div>`}
+function card(p){const free=!p.price;return `<div class="card ${p.hot?"hot":""} ${p.mv?"mvc":""}"><h3>${p.name}</h3><div class="price">${free?"Free":money(p.price)}<small>${p.per}</small></div>${p.lane==="instant"?`<span class="tag" style="color:var(--teal);border-color:var(--teal);width:max-content">Automated</span>`:""}<ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul><a class="b ${p.mv?"pur":"pri"}" href="${p.href||"#book"}" onclick="${p.href?"":`pick('${p.id}')`}" style="justify-content:center">${p.cta||"Choose"}</a></div>`}
+const TYPEOPTS=[["lounge","Lounge / bar / nightlife"],["restaurant","Restaurant / food"],["barber","Barbershop"],["salon","Salon / beauty"],["boutique","Boutique / brand"],["realtor","Realtor"],["comic","Comedian / show"],["artist","Music artist"],["fitness","Gym / trainer"],["auto","Car detailing / auto"],["other","Other"]];
 function renderPublic(){
  $("yr").textContent=new Date().getFullYear();
- $("promoGrid").innerHTML=PKGS.filter(p=>p.kind==="order").map(card).join("");
- $("mvGrid").innerHTML=PKGS.filter(p=>p.kind==="music-video").map(card).join("");
+ $("ladder").innerHTML=LANES.map(([l,n,d])=>`<div style="margin-top:30px"><div class="kick" style="color:${l==="instant"?"var(--teal)":l==="growth"?"var(--pur)":"var(--tx)"}">${n}</div><p class="msg" style="margin:4px 0 0">${d}</p><div class="grid" style="margin-top:12px">${PKGS.filter(p=>p.lane===l).map(card).join("")}</div></div>`).join("");
+ $("mvGrid").innerHTML=PKGS.filter(p=>p.mv&&p.price>99).map(card).join("");
+ document.querySelectorAll(".typeSel").forEach(sel=>{if(!sel.options.length)sel.innerHTML=TYPEOPTS.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")});
  const m=new Date().getMonth();$("trendPub").innerHTML=[0,1,2].map(i=>HOU[(m+i)%12]).map((h,i)=>`<div class="${i===0?"now":""}"><b>${h[0]}</b><span>${h[1]}</span></div>`).join("");
  $("reelBox").innerHTML=CFG.reel?`<video src="${esc(CFG.reel)}" controls playsinline preload="metadata"></video>`:`<div><h3 style="color:var(--teal)">Reel dropping soon</h3><p class="msg">See the latest cuts on the <a href="https://billo-render-wall.netlify.app" target="_blank" rel="noopener">Render Wall</a>.</p></div>`;
- setKind(KIND,true)}
-function setKind(k,keep){KIND=k;$("tPromo").classList.toggle("on",k==="promo");$("tMv").classList.toggle("on",k==="mv");
- document.querySelectorAll(".mvOnly").forEach(e=>e.hidden=k!=="mv");
- $("bizL").firstChild.textContent=k==="mv"?"Artist name":"Business / show";
- $("whatL").firstChild.textContent=k==="mv"?"Song title + the idea (story, vibe, where in Houston)":"What are we promoting? (event, product, special, show date)";
- const v=$("pkgSel").value;$("pkgSel").innerHTML=PKGS.filter(p=>(k==="mv")===(p.kind==="music-video")).map(p=>`<option value="${p.id}">${p.name} — ${money(p.price)}${p.per}</option>`).join("");
- if(keep&&[...$("pkgSel").options].some(o=>o.value===v))$("pkgSel").value=v}
-function pick(id){setKind(pkg(id).kind==="music-video"?"mv":"promo");$("pkgSel").value=id}
+ fillPkgSel()}
+function fillPkgSel(){const v=$("pkgSel").value;$("pkgSel").innerHTML=LANES.map(([l,n])=>`<optgroup label="${n}">${PKGS.filter(p=>p.lane===l&&p.price).map(p=>`<option value="${p.id}">${p.name} — ${money(p.price)}${p.per}</option>`).join("")}</optgroup>`).join("");if(v)$("pkgSel").value=v;else $("pkgSel").value="starter";syncFields()}
+function syncFields(){const p=pkg($("pkgSel").value);const mv=!!p.mv;KIND=mv?"mv":"promo";$("tPromo").classList.toggle("on",!mv);$("tMv").classList.toggle("on",mv);
+ document.querySelectorAll(".mvOnly").forEach(e=>e.hidden=!mv);document.querySelectorAll(".bizOnly").forEach(e=>e.hidden=mv);
+ $("bizL").firstChild.textContent=mv?"Artist name":"Business / show";
+ $("whatL").firstChild.textContent=mv?"Song title + the idea (story, vibe, where in Houston)":"What are we promoting? (event, product, special, show date)";
+ $("subBtn").textContent=p.lane==="instant"?`Continue to checkout — ${money(p.price)}`:`Book it — ${money(p.price)}${p.per}`}
+function setKind(k){const p=pkg($("pkgSel").value);if(k==="mv"&&!p.mv)$("pkgSel").value="mv";if(k==="promo"&&p.mv)$("pkgSel").value="starter";syncFields()}
+function pick(id){$("pkgSel").value=id;syncFields()}
 $("orderForm").onsubmit=async e=>{
- e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(KIND==="mv"){f.artist=f.biz}
- const p=pkg(f.pkg);$("subBtn").disabled=true;$("formMsg").className="msg";$("formMsg").textContent="Sending…";
- let code="";try{const r=await api("/order",{method:"POST",body:JSON.stringify(f)});code=r.id}catch(err){$("formMsg").className="msg bad";$("formMsg").textContent=err.message+" — opening email instead.";}
- $("subBtn").disabled=false;const em=CFG.email||"billysorrells@gmail.com";
- const body=`ORDER ${code||"(email)"}\n${p.name} ${money(p.price)}${p.per}\nName: ${f.name}\n${KIND==="mv"?"Artist":"Business"}: ${f.biz}\nEmail: ${f.email}\nPhone: ${f.phone}\nDue: ${f.due}\nSong: ${f.song||"—"} BPM: ${f.bpm||"—"}\nVibe: ${f.vibe}\nAssets: ${f.assets||"—"}\n\n${f.what}`;
- const mail=`mailto:${em}?subject=${encodeURIComponent("Studio order "+(code||"")+" — "+f.biz)}&body=${encodeURIComponent(body)}`;
- if(!code){location.href=mail;return}
- $("formMsg").className="msg ok";$("formMsg").textContent="Order received.";
+ e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const p=pkg(f.pkg);if(p.mv){f.artist=f.biz;if(f.songTitle)f.what=(f.songTitle+" — "+(f.what||"")).trim()}
+ $("subBtn").disabled=true;$("formMsg").className="msg";$("formMsg").textContent="Saving your order…";
+ let r=null;try{r=await api("/order",{method:"POST",body:JSON.stringify(f)})}catch(err){$("formMsg").className="msg bad";$("formMsg").textContent=err.message}
+ $("subBtn").disabled=false;if(!r)return;
+ const pend=JSON.parse(ls("bt_pending")||"[]");pend.push({code:r.id,pkg:p.id,t:Date.now()});ls("bt_pending",JSON.stringify(pend.slice(-10)));
+ $("formMsg").className="msg ok";$("formMsg").textContent="Order "+r.id+" saved.";
  const pp=CFG.paypal?CFG.paypal.replace(/\/$/,"")+"/"+p.price:"";
- $("payBox").hidden=false;$("payBox").innerHTML=`<div class="kick">Order ${code}</div><h3 style="margin-top:6px">Lock your slot — ${money(p.price)}</h3><p class="msg">Put <b style="color:var(--tx)">${code}</b> in the payment note. Your 48-hour clock starts when payment lands; Billy confirms by email.</p><p style="display:flex;gap:8px;flex-wrap:wrap">${pp?`<a class="b pri" href="${esc(pp)}" target="_blank" rel="noopener">Pay with PayPal</a>`:""}<span class="b">Zelle · ${esc(CFG.zelle||"(323) 385-9734")}</span><a class="b" href="${mail}">Email Billy a copy</a></p>`;
- $("payBox").scrollIntoView({behavior:"smooth"});e.target.reset();e.target.city.value="Houston"};
+ $("payBox").hidden=false;$("payBox").innerHTML=`<div class="kick">Order ${r.id}</div><h3 style="margin-top:6px">${esc(p.name)} — ${money(p.price)}${p.per}</h3><p class="msg">${p.lane==="instant"?"Pay with card, Apple Pay or Google Pay and your kit appears on this page the moment you're done.":"Pay to lock your slot. Your 48-hour clock starts when payment lands."}</p><p style="display:flex;gap:8px;flex-wrap:wrap">${r.checkout?`<a class="b pri" href="${esc(r.checkout)}">Pay ${money(p.price)} securely</a>`:""}${p.lane!=="instant"?`<span class="b">Zelle · ${esc(CFG.zelle||"(323) 385-9734")} · note ${r.id}</span>${pp?`<a class="b" href="${esc(pp)}" target="_blank" rel="noopener">PayPal</a>`:""}`:""}</p>`;
+ $("payBox").scrollIntoView({behavior:"smooth"});e.target.reset();e.target.city.value="Houston";fillPkgSel()};
+$("freeForm").onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));$("freeMsg").textContent="Writing your hooks…";
+ try{const r=await api("/free",{method:"POST",body:JSON.stringify(f)});$("freeMsg").textContent="";$("freeOut").innerHTML=kitHTML(r.kit,"Your free hooks")+`<p style="margin-top:14px"><a class="b pri" href="#book" onclick="pick('hookkit')">Get all 10 + scripts + AI prompts — $29</a></p>`}catch(err){$("freeMsg").className="msg bad";$("freeMsg").textContent=err.message}};
+function kitText(k){if(!k)return"";if(k.plan&&k.takes)return k.plan;return["HOOKS",...k.hooks.map((h,i)=>`${i+1}. ${h}`),"","CAPTION",k.caption,"","HASHTAGS",k.tags,k.s15?"\n"+k.s15:"",k.s30?"\n"+k.s30:"",k.shots?"\nSHOT LIST\n"+k.shots:"",k.prompts?"\nAI VIDEO PROMPTS\n"+k.prompts:"",k.plan?"\n14-DAY POSTING PLAN\n"+k.plan:""].join("\n")}
+function kitHTML(k,title){const t=kitText(k);window._kit=t;return `<div class="pay"><div class="kick">${esc(title)}</div><div class="out" style="margin-top:10px;max-height:60vh;overflow:auto">${esc(t)}</div><p style="display:flex;gap:6px;margin-top:10px"><button class="b sm" onclick="navigator.clipboard&&navigator.clipboard.writeText(window._kit);toast('Copied')">Copy all</button><button class="b sm" onclick="dl('billotech-kit.txt',window._kit,'text/plain')">Download</button></p></div>`}
+async function claimReturn(){const q=new URLSearchParams(location.search);const pk=q.get("paid");if(!pk)return;const pend=JSON.parse(ls("bt_pending")||"[]").filter(x=>x.pkg===pk).sort((a,b)=>b.t-a.t);
+ const box=$("payBox");box.hidden=false;document.getElementById("book").scrollIntoView();
+ if(!pend.length){box.innerHTML=`<div class="kick">Payment received</div><h3>Thank you!</h3><p class="msg">We couldn't find your order on this device. Email ${esc(CFG.email||"billysorrells@gmail.com")} with your receipt and we'll get you set.</p>`;return}
+ box.innerHTML=`<div class="kick">Confirming payment…</div>`;
+ try{const r=await api("/claim",{method:"POST",body:JSON.stringify({code:pend[0].code,pkg:pk,orderId:q.get("orderId")||q.get("transactionId")||q.get("referenceId")||""})});
+  ls("bt_pending",JSON.stringify(JSON.parse(ls("bt_pending")||"[]").filter(x=>x.code!==pend[0].code)));
+  box.innerHTML=r.kit?`<div class="kick">Paid · ${esc(pend[0].code)}</div><h3>Your ${esc(r.package)} is ready</h3><p class="msg">Saved to your order — copy or download it now.</p>`+kitHTML(r.kit,r.package):`<div class="kick">Paid · ${esc(pend[0].code)}</div><h3>You're locked in.</h3><p class="msg">${esc(r.package)} is in Billy's queue. Your 48-hour clock is running; you'll get an email when your cut is ready. Send photos/logo/footage to ${esc(CFG.email||"billysorrells@gmail.com")} with ${esc(pend[0].code)} in the subject.</p>`;
+  history.replaceState(null,"",location.pathname)}
+ catch(err){box.innerHTML=`<div class="kick">Almost there</div><h3>${esc(err.message)}</h3><button class="b pri" onclick="claimReturn()">Try again</button>`}}
 
 /* ---------------- routing ---------------- */
 function go(v){const c=v==="console";$("public").hidden=c;$("console").hidden=!c;$("conBtn").classList.toggle("pri",c);
@@ -322,7 +352,7 @@ function renderConsole(){
 function tick(i,v){const ck=JSON.parse(ls("bt_studio_checks")||"{}");ck[i]=v;ls("bt_studio_checks",JSON.stringify(ck))}
 function renderBoard(){const q=($("qFilter").value||"").toLowerCase(),k=$("qKind").value;
  const rows=ROWS.filter(r=>(!q||JSON.stringify([r.org,r.name,r.kind,r.phone,r.email]).toLowerCase().includes(q))&&(!k||(k==="pros"?["prospect","dm-sent","replied"].includes(r.status):r.kind===k)));
- $("board").innerHTML=STAGES.map(([s,n])=>{const js=rows.filter(r=>r.status===s);return `<div class="col"><h4>${n}<span>${js.length}</span></h4>${js.slice(0,150).map(r=>{const i=STAGES.findIndex(x=>x[0]===s);return `<div class="job ${r.kind==="music-video"?"mv":r.kind==="order"?"order":""}"><b>${esc(label(r))}</b><span class="m">${esc(pkg(D(r).pkg).name)} · ${money(r.est_value)}${paid(r)?` · <span style="color:var(--teal)">paid ${money(paid(r))}</span>`:""}</span>${D(r).code?`<span class="m">${esc(D(r).code)} · ${esc(r.email||"")}</span>`:""}${r.phone?`<span class="m">${esc(r.phone)}</span>`:""}${D(r).what?`<span class="m">${esc(D(r).what).slice(0,90)}</span>`:""}<div class="acts">${i>0?`<button onclick="move('${r.id}',-1)">←</button>`:""}${i<STAGES.length-1?`<button onclick="move('${r.id}',1)">→</button>`:""}<button onclick="markPaid('${r.id}')">$</button><button onclick="dmFor('${r.id}')">DM</button><button onclick="note('${r.id}')">Note</button><button onclick="setStage('${r.id}','lost')">✕</button></div></div>`}).join("")}${js.length>150?`<p class="msg">+${js.length-150} more — filter to see</p>`:""}</div>`}).join("")}
+ $("board").innerHTML=STAGES.map(([s,n])=>{const js=rows.filter(r=>r.status===s);return `<div class="col"><h4>${n}<span>${js.length}</span></h4>${js.slice(0,150).map(r=>{const i=STAGES.findIndex(x=>x[0]===s);return `<div class="job ${r.kind==="music-video"?"mv":r.kind==="order"?"order":""}"><b>${esc(label(r))}</b><span class="m">${esc(pkg(D(r).pkg).name)} · ${money(r.est_value)}${paid(r)?` · <span style="color:var(--teal)">paid ${money(paid(r))}</span>`:""}</span>${D(r).code?`<span class="m">${esc(D(r).code)} · ${esc(r.email||"")}${D(r).claimed_at?(D(r).verified?" · <span style=\"color:var(--teal)\">Square ✓</span>":" · <span style=\"color:var(--warn)\">check Square</span>"):""}</span>`:""}${r.phone?`<span class="m">${esc(r.phone)}</span>`:""}${D(r).what?`<span class="m">${esc(D(r).what).slice(0,90)}</span>`:""}<div class="acts">${i>0?`<button onclick="move('${r.id}',-1)">←</button>`:""}${i<STAGES.length-1?`<button onclick="move('${r.id}',1)">→</button>`:""}<button onclick="markPaid('${r.id}')">$</button><button onclick="dmFor('${r.id}')">DM</button><button onclick="note('${r.id}')">Note</button><button onclick="setStage('${r.id}','lost')">✕</button></div></div>`}).join("")}${js.length>150?`<p class="msg">+${js.length-150} more — filter to see</p>`:""}</div>`}).join("")}
 async function patch(id,body){try{const r=await api("/lead?id="+id,{method:"PATCH",body:JSON.stringify(body)});const x=ROWS.find(z=>z.id===id);Object.assign(x,{status:r.row.status,est_value:r.row.est_value,detail:r.row.detail});renderConsole();return true}catch(e){toast(e.message);return false}}
 function move(id,d){const r=ROWS.find(x=>x.id===id);const i=STAGES.findIndex(x=>x[0]===r.status);const n=STAGES[Math.max(0,Math.min(STAGES.length-1,i+d))][0];const b={status:n};if(n==="paid"&&!paid(r))b.detail={paid:+r.est_value||0,paid_at:new Date().toISOString()};patch(id,b)}
 function setStage(id,s){patch(id,{status:s});toast("→ "+s)}
@@ -408,7 +438,7 @@ function mvSave(){const id=$("mJob").value;if(!id||!MVPLAN)return toast("Pick a 
 function renderTrends(){const m=new Date().getMonth();$("trendCon").innerHTML=HOU.map((h,i)=>`<div class="${i===m?"now":""}"><b>${h[0]}</b><span>${h[1]}</span></div>`).join("");$("hooks").innerHTML=HOOKS.map(h=>`<div class="check" style="justify-content:space-between"><span>${esc(h)}</span><button class="b sm" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.parentNode.firstChild.textContent);toast('Copied')">Copy</button></div>`).join("");$("tags").textContent=TAGS}
 
 /* ---------------- money ---------------- */
-function calcCost(){const p=pkg($("cPkg").value),sec=+$("cSec").value,t=+$("cTakes").value,r=+$("cRate").value,bk=+$("cBack").value/100;const n={starter:1,show:3,monthly:4,event:6,visualizer:2,lyric:4,mv:8}[p.id];const g=sec*t*r*n,net=g*(1-bk),pr=p.price-net;
+function calcCost(){const p=pkg($("cPkg").value),sec=+$("cSec").value,t=+$("cTakes").value,r=+$("cRate").value,bk=+$("cBack").value/100;const n={free:0,hookkit:0,mvplan:0,quick:1,lite:2,starter:1,show:3,monthly:4,event:6,visualizer:2,lyric:4,mv:8}[p.id]??1;const g=sec*t*r*n,net=g*(1-bk),pr=p.price-net;
  $("cOut").textContent=`${p.name}: ${n} render${n>1?"s":""}\nRender seconds: ${sec} × ${t} takes × ${n} = ${sec*t*n}s\nRender cost: ${money(g)}${bk?` → after cashback ${money(net)}`:""}\nPrice: ${money(p.price)}\nGross profit: ${money(pr)} (${Math.round(pr/p.price*100)}% margin)`}
 function makeDelivery(){const r=ROWS.find(x=>x.id===$("dJob").value);if(!r)return;const l=$("dLink").value||"[link]";const mv=r.kind==="music-video";
  $("dOut").textContent=`${(r.name||"").split(" ")[0]||"Hey"}! Your ${mv?"video":"promo"} for ${label(r)} is ready:\n${l}\n\nYou've got ${mv?"the director's cut plus vertical teasers":"vertical (Reels/TikTok/Stories) and widescreen"}. One revision is included — tell me what to tweak.\n\nTwo quick things:\n1) If you love it, a one-line review I can post would mean a lot.\n2) ${mv?"Want teasers every week until release? I'll run your rollout for $750/mo.":"Most clients move to Monthly: 4 fresh Reels every month for $750 so your page never goes quiet. Want me to lock you in?"}\n\n— Billy`;
@@ -421,7 +451,7 @@ function exportJSON(){dl(`promo-studio-${new Date().toISOString().slice(0,10)}.j
 function exportCSV(){const h=["status","kind","org","name","email","phone","city","est_value","paid","pkg","code","website","source","created_at"];dl("promo-studio-pipeline.csv",[h.join(",")].concat(ROWS.map(r=>h.map(k=>{const v=k in r?r[k]:D(r)[k];return `"${String(v??"").replace(/"/g,'""')}"`}).join(","))).join("\n"),"text/csv")}
 
 /* ---------------- boot ---------------- */
-(async()=>{renderCats();renderLocs();renderTrends();try{CFG=(await api("/config")).config||{}}catch(e){CFG={}}renderPublic();if(location.hash==="#console")go("console")})();
+(async()=>{renderCats();renderLocs();renderTrends();try{CFG=(await api("/config")).config||{}}catch(e){CFG={}}renderPublic();claimReturn();if(location.hash==="#console")go("console")})();
 </script>
 </body>
 </html>
