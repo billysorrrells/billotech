@@ -7,3 +7,7 @@ Forensic file on one song. Live: https://billysorrells.com/billotech/apps/record
 - Hourly capture: cron `record-tracker-deezer-hourly` runs `music.rt_capture_deezer()` for every Deezer id in `rt_tracks.ids`.
 - Page: `src/page.template.html` + `__DATA__` baked from the RPC (fallback when Billo OS is unreachable). Deploy with `os.publish_site_files('billysorrells.com', ...)`.
 - First track: Mike Mayjor "No Chill" (ISRC USXQS2332440), slug `mike-mayjor-no-chill`.
+
+## v2 (11 Dec 2026)
+- `music.rt_watch` + `music.rt_capture_all()` (cron `record-tracker-capture-hourly`): YouTube views + likes, Spotify plays + monthly listeners, Deezer rank, read hourly from public pages. Spotify counts are only in the server HTML for tracks in the artist's popular list; others are read on demand with Firecrawl (Composio).
+- Page adds: verdict cards, lift map (every release by date), engagement check (views vs likes), money check (rate/RPM/spend knobs), action board (copy-ready asks), store links, Spotify neighbors, live watch status.
