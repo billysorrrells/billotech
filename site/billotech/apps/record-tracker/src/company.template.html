@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BSE Distribution · Company Build · BilloTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--rack:#17171b;--panel:#1e1e23;--line:#2c2c33;--ink:#ece9e2;--dim:#8f8c85;--amber:#f2a93b;--green:#5fd38a;--red:#ef5b5b;--blue:#6fb3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif}
+a{color:var(--amber)}.mono{font-family:'JetBrains Mono',monospace}
+header{padding:22px 20px 10px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;justify-content:space-between}
+.brand{font-family:'Mrs Saint Delafield',cursive;color:var(--amber);font-size:34px;line-height:1}
+h1{margin:2px 0 0;font-weight:900;font-size:26px;text-transform:uppercase}
+nav a{margin-left:14px;font:600 12px 'JetBrains Mono';text-decoration:none;letter-spacing:.08em}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.rack{background:var(--rack);border:1px solid var(--line);border-radius:10px;margin:18px 0;padding:16px 18px;position:relative}
+.rack h2{margin:0 0 4px;font:800 13px 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.sub{color:var(--dim);margin:0 0 12px;font-size:14px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+@media(max-width:820px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.k{font:600 11px 'JetBrains Mono';color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.v{font-weight:900;font-size:26px}.n{color:var(--dim);font-size:13px}
+.meter{height:8px;background:#111;border-radius:4px;overflow:hidden;border:1px solid var(--line);margin-top:6px}.meter i{display:block;height:100%;background:var(--amber)}
+.big{font-size:18px;font-weight:600;line-height:1.45}
+.phase{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.phase h3{margin:0 0 2px;font:900 16px Archivo;text-transform:uppercase}
+.req{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:10px 0;border-top:1px dashed var(--line);cursor:pointer}
+.req:first-of-type{border-top:0}
+.req .dotst{width:12px;height:12px;border-radius:50%;margin-top:5px}
+.d-done{background:var(--green)}.d-check{background:var(--blue)}.d-todo{background:#55555e}.d-blocked{background:var(--red);box-shadow:0 0 8px var(--red)}
+.req b{font-size:15px}.req .meta{color:var(--dim);font-size:13px}
+.req .more{display:none;grid-column:2/4;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px}
+.req.open .more{display:block}
+
+.st{align-self:start;font:800 11px 'JetBrains Mono';padding:3px 7px;border-radius:4px;text-transform:uppercase;white-space:nowrap}
+.s-done{background:#1f3b2a;color:var(--green)}.s-check{background:#1d2c40;color:var(--blue)}.s-todo{background:#2b2b31}.s-blocked{background:#45201f;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font:600 11px 'JetBrains Mono';color:var(--dim);letter-spacing:.08em;text-transform:uppercase;border-top:0}
+.chip{display:inline-block;font:600 11px 'JetBrains Mono';border:1px solid var(--line);border-radius:4px;padding:2px 6px;color:var(--dim)}
+.filters button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:600 12px 'JetBrains Mono';cursor:pointer;margin:0 6px 8px 0}
+.filters button.on{border-color:var(--amber);color:var(--amber)}
+.book{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.lesson{padding:8px 0;border-top:1px solid var(--line)}.lesson .n{font-size:12px}
+.live{font:600 12px 'JetBrains Mono';color:var(--dim)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 8px var(--green)}
+@media(max-width:640px){nav a{margin-left:8px}.hide-m{display:none}h1{font-size:22px}}
+</style></head><body>
+<header><div><div class="brand">BilloTech</div><h1>BSE Distribution · Company Build</h1><div class="live"><span class="dot"></span><span id="gen">loading…</span></div></div>
+<nav><a href="../">DISTRIBUTION DESK</a><a href="../../">TRACKER</a><a href="#phases">STEPS</a><a href="#docs">DOCUMENTS</a><a href="#library">LIBRARY</a></nav></header>
+<main>
+
+<section class="rack"><h2>Why we don't wait</h2>
+<p class="big">BSE can deliver its own music under its own name <b>this week</b>. Stores only take music from licensed providers, so Phase 0 rents a label-grade delivery backend under the BSE name while we collect the IDs that make us independent. Direct deals with Spotify, Apple and Merlin come in Phase 3, once the catalog and track record are big enough to qualify.</p>
+<div class="grid g4" id="kpis" style="margin-top:12px"></div>
+</section>
+
+<section class="rack" id="phases"><h2>The build, step by step</h2>
+<p class="sub">Live from Billo OS. Tap a step for the why, the exact how, who issues it and what it costs. Red means it's stopping money now.</p>
+<div class="filters" id="filters"></div>
+<div id="phaseList"></div>
+</section>
+
+<section class="rack"><h2>Store map — now vs direct</h2>
+<p class="sub">Where each store gets BSE music today, and what it takes to deal with it directly.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Store</th><th>Route now</th><th class="hide-m">Direct path</th><th>Bar to go direct</th></tr></thead><tbody id="dsps"></tbody></table></div>
+</section>
+
+<section class="rack" id="docs"><h2>Every document the company needs</h2>
+<p class="sub">Templates live on the Distribution Desk. Drafts go to Seth Goldstein before anyone signs. Official forms link to the issuer.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Document</th><th class="hide-m">Purpose</th><th>When</th><th>Signs</th><th>Type</th></tr></thead><tbody id="docsRows"></tbody></table></div>
+</section>
+
+<section class="rack"><h2>Release pipeline</h2>
+<p class="sub">Every BSE release moves through these stages in Billo OS (music.dco_releases): paperwork → metadata → assets → QC → delivered → live → registered → pushing.</p>
+<div class="grid g4" id="pipe"></div>
+</section>
+
+<section class="rack" id="library"><h2>Study library</h2>
+<p class="sub">Distribution and label-business books on the Internet Archive. "Borrow" titles open with a free archive.org account (one at a time). Two public-domain government reports were read in full and their lessons logged below. A daily job adds new titles.</p>
+<div class="filters" id="libf"></div><div id="books"></div>
+</section>
+
+<section class="rack"><h2>What the system has learned</h2>
+<p class="sub">Each lesson changes a step above. New lessons are logged as the work goes.</p>
+<div id="lessons"></div>
+</section>
+
+<section class="rack"><h2>Automation</h2>
+<p class="sub">Billo OS job <span class="mono">distribution-company-daily</span> runs every day at 5:23 am Houston time. It checks every issuer link and pulls new Internet Archive titles, and this page reads the result live.</p>
+<div id="runs"></div>
+</section>
+
+<p class="sub mono" style="font-size:12px">Sources: Spotify provider support, Spotify artificial streaming, Apple iTunes Partner, Merlin, US ISRC agency, GS1 US, YouTube Help, IRS 1099 instructions, U.S. Copyright Office, Internet Archive. Data: Billo OS <span class="mono">public.distribution_company()</span>.</p>
+</main>
+<script>
+const BAKED=__CO__;
+const SB='https://hnzekejoaamsnmtqtwie.supabase.co',KEY='sb_publishable_51ybFNizblfWMqL_qdekcg_kZT7nXHy';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PH=['Phase 0 · Today — deliver under the BSE name','Phase 1 · Operate as a distributor','Phase 2 · Collect every stream of money','Phase 3 · Direct deals'];
+let D=BAKED,filt='all',lib='core';
+function R(){
+  document.getElementById('gen').textContent='Billo OS · updated '+new Date(D.generated_at).toLocaleString();
+  const rq=D.requirements||[],c=s=>rq.filter(r=>r.status==s).length,p=D.paperwork||{};
+  document.getElementById('kpis').innerHTML=[['Steps done',c('done')+' / '+rq.length,c('done')/rq.length],['Blocked now',c('blocked'),0],['Songs in catalog',p.songs,1],['Ready to release',(p.ready||0)+' / '+p.songs,(p.ready||0)/(p.songs||1)]].map(([k,v,f])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="meter"><i style="width:${Math.round(f*100)}%"></i></div></div>`).join('');
+  document.getElementById('filters').innerHTML=['all','blocked','check','todo','done'].map(s=>`<button class="${s==filt?'on':''}" data-f="${s}">${s.toUpperCase()} ${s=='all'?rq.length:c(s)}</button>`).join('');
+  document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;R()});
+  document.getElementById('phaseList').innerHTML=[0,1,2,3].map(ph=>{const rows=rq.filter(r=>r.phase==ph&&(filt=='all'||r.status==filt));if(!rows.length)return'';
+    return `<div class="phase"><h3>${PH[ph]}</h3>`+rows.map(r=>`<div class="req" data-id="${r.id}"><span class="dotst d-${r.status}"></span><div><b>${esc(r.item)}</b><div class="meta">${esc(r.area)} · ${esc(r.owner||'')} · ${esc(r.cost||'')}</div></div><span class="st s-${r.status}">${r.status}</span>
+    <div class="more"><b>Why:</b> ${esc(r.why)}<br><b>How:</b> ${esc(r.how)}<br><b>Issuer:</b> ${esc(r.issuer||'—')}${r.depends_on&&r.depends_on.length?`<br><b>Needs first:</b> ${r.depends_on.map(esc).join(', ')}`:''}${r.source_url?`<br><a href="${esc(r.source_url)}" target="_blank" rel="noopener">Open issuer page</a> <span class="chip">link ${r.link_status||'—'}</span>`:''}</div></div>`).join('')+'</div>'}).join('');
+  document.querySelectorAll('.req').forEach(e=>e.onclick=()=>e.classList.toggle('open'));
+  document.getElementById('dsps').innerHTML=(D.dsps||[]).map(d=>`<tr><td><b>${esc(d.dsp)}</b></td><td>${esc(d.route_now)}</td><td class="hide-m">${esc(d.direct_path)}</td><td>${esc(d.direct_bar)}</td></tr>`).join('');
+  const kind={template_on_page:'Template',draft_for_seth:'Draft · Seth',official_form:'Official form',filing:'Filing',policy:'Policy'};
+  document.getElementById('docsRows').innerHTML=(D.documents||[]).map(d=>`<tr><td>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.doc)}</a>`:`<b>${esc(d.doc)}</b>`}</td><td class="hide-m">${esc(d.purpose)}</td><td>${esc(d.when_needed)}</td><td>${esc(d.signs)}</td><td><span class="chip">${kind[d.kind]||d.kind}</span></td></tr>`).join('');
+  const stages=['paperwork','metadata','assets','qc','delivered','live','registered','pushing'],rel=D.releases||[];
+  document.getElementById('pipe').innerHTML=stages.map(s=>`<div class="tile"><div class="k">${s}</div><div class="v">${rel.filter(r=>r.stage==s).length}</div><div class="n">${s=='paperwork'?(p.songs-(p.split_signed||0))+' songs missing split sheets':''}</div></div>`).join('');
+  const L=D.library||[];
+  document.getElementById('libf').innerHTML=['core','useful','new'].map(s=>`<button class="${s==lib?'on':''}" data-l="${s}">${s.toUpperCase()} ${s=='new'?L.filter(b=>b.is_new).length:L.filter(b=>b.relevance==s).length}</button>`).join('')+`<span class="chip">${D.library_count} titles indexed</span>`;
+  document.querySelectorAll('#libf button').forEach(b=>b.onclick=()=>{lib=b.dataset.l;R()});
+  document.getElementById('books').innerHTML=L.filter(b=>lib=='new'?b.is_new:b.relevance==lib).map(b=>`<div class="book"><div><a href="https://archive.org/details/${esc(b.ia_id)}" target="_blank" rel="noopener"><b>${esc(b.title)}</b></a><div class="n">${esc(b.creator||'')}${b.year?' · '+esc(b.year):''}${b.note?' — '+esc(b.note):''}</div></div><span class="chip">${b.access=='borrow'?'BORROW':'OPEN'}</span></div>`).join('')||'<p class="sub">Nothing new yet.</p>';
+  document.getElementById('lessons').innerHTML=(D.learnings||[]).map(l=>`<div class="lesson">${esc(l.lesson)}<div class="n">${esc(l.source||'')} → ${esc(l.applied_to||'')}</div></div>`).join('');
+  document.getElementById('runs').innerHTML=(D.runs||[]).map(r=>`<div class="lesson mono" style="font-size:13px">${new Date(r.at).toLocaleString()} · ${r.links_checked} links checked · ${r.links_bad} blocked/broken · ${r.ia_new} new titles</div>`).join('');
+}
+R();
+fetch(SB+'/rest/v1/rpc/distribution_company',{method:'POST',headers:{apikey:KEY,'content-type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.requirements){D=j;R()}}).catch(()=>{});
+</script></body></html>
