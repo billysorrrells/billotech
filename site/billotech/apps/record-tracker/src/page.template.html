@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billo Record Tracker — No Chill · BilloTech</title>
+<meta name="description" content="BilloTech Record Tracker: a forensic file on one song. Every measured number, where it came from, how sure it is, and where the push shows up.">
+<meta name="theme-color" content="#0c0b0a">
+<meta property="og:title" content="Billo Record Tracker — BilloTech">
+<meta property="og:description" content="Track one record from release day to now: views, ranks, placements, and the moment the push started.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;600;800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0b0a'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f2a93b' stroke-width='2'/%3E%3Cpath d='M16 16 L22 9' stroke='%23f2a93b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   BILLO RECORD TRACKER — rack unit, same chassis as Madicin One
+   Meter bridge on top, control modules, then the evidence.
+   Every instrument says where its number came from.
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --bg:#0c0b0a;--face:#1a1815;--face2:#24211d;--edge:#3a352e;
+  --ink:#efe6d4;--dim:#a89f8e;--acc:#f2a93b;--acc-ink:#150f05;--led:#ff5a2a;
+  --ring:#2b2722;--screen:#080706;--screen-ink:#f7d9a0;--screen-dim:#948a7a;
+  --ok:#7fe3a8;--warn:#f2c14b;--bad:#ff7a4d;--off:#4a3f33;
+  --gA:#7fe3a8;--gB:#f2c14b;--gC:#c79bff;
+  --shadow:0 30px 60px #000c,inset 0 1px #fff2,0 0 0 2px #000,0 0 0 4px var(--edge);
+  --r:10px;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#2a2013 0,#0c0b0a 60%);color:var(--ink);
+  font:15px/1.55 Archivo,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+:where(button,select,a,[tabindex]):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:18px max(3vw,12px) 40px}
+.chassis{display:grid;grid-template-columns:18px minmax(0,1fr) 18px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.cheek{background:repeating-linear-gradient(90deg,#3b2a18 0 3px,#2f2213 3px 7px),#2f2213}
+.inner{background:linear-gradient(#0000,#0006),repeating-linear-gradient(0deg,#ffffff03 0 2px,#0000 2px 4px),var(--face);padding:16px}
+/* screws */
+.inner{position:relative}
+.screw{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8c8273,#3a342c 70%);box-shadow:inset 0 0 0 1px #0008}
+.screw::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:2px;background:#1b1814;transform:rotate(35deg)}
+.s1{top:8px;left:8px}.s2{top:8px;right:8px}.s3{bottom:8px;left:8px}.s4{bottom:8px;right:8px}
+
+/* header */
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:end;margin:6px 8px 16px}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.sig{font:400 clamp(44px,6.4vw,68px)/.9 "Mrs Saint Delafield",cursive;color:var(--acc);transform:rotate(-4deg);display:inline-block;
+  text-shadow:0 2px 0 #0006,0 0 18px color-mix(in srgb,var(--acc) 34%,transparent)}
+.plate{font:800 clamp(15px,2vw,22px)/1 Archivo,sans-serif;font-stretch:118%;letter-spacing:.28em;border:2px solid currentColor;padding:6px 10px 5px;border-radius:5px}
+.tag{flex:1 1 100%;color:var(--dim);font-size:13.5px;margin:2px 0 0}
+.nameplate{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chip{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--screen);border:1px solid var(--edge);
+  color:var(--screen-ink);border-radius:6px;padding:8px 10px;white-space:nowrap}
+.chip b{color:var(--acc)}
+.track{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 8px 14px;padding:12px 14px;border:1px solid var(--acc);border-radius:var(--r);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 12%,transparent),transparent);box-shadow:inset 0 1px #fff1}
+.track h1{margin:0;font:800 clamp(24px,3.4vw,40px)/1 Archivo;font-stretch:115%;letter-spacing:-.01em}
+.track .by{font:600 13px/1 var(--mono);letter-spacing:.2em;color:var(--acc);text-transform:uppercase}
+.track .meta{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.live{display:inline-flex;align-items:center;gap:7px}
+.led{width:9px;height:9px;border-radius:50%;background:var(--off);flex:0 0 auto;transition:.2s}
+.led.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.led.warn{background:var(--warn);box-shadow:0 0 10px var(--warn)}
+.led.bad{background:var(--led);box-shadow:0 0 12px var(--led)}
+
+/* panels */
+.panel,.mod,.scr{background:var(--face2);border:1px solid var(--edge);border-radius:var(--r)}
+.scr{background:var(--screen);position:relative;overflow:hidden;box-shadow:inset 0 0 30px #000,inset 0 1px #ffffff0d}
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,#0000 1px 3px)}
+.lbl{font:700 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--screen-dim)}
+.sec{font:800 12px/1 Archivo;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.bridge{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:10px;margin-bottom:10px}
+.bridge .scr{padding:12px;min-height:190px;display:flex;flex-direction:column;gap:8px}
+.big{font:800 clamp(34px,4vw,52px)/1 var(--mono);color:var(--screen-ink);letter-spacing:-.02em;text-shadow:0 0 14px #f7d9a055}
+.sub{font:500 12px/1.45 var(--mono);color:var(--screen-dim)}
+.sub b{color:var(--screen-ink)}
+.vu{position:relative;flex:1;min-height:110px}
+.vu canvas,.plot canvas,.peers canvas{position:absolute;inset:0;width:100%;height:100%}
+.sig-list{display:grid;gap:7px;margin:2px 0 0;padding:0;list-style:none}
+.sig-list li{display:grid;grid-template-columns:12px minmax(0,1fr) minmax(0,1.1fr);gap:9px;align-items:center;font:500 12px/1.25 var(--mono);color:var(--screen-ink)}
+.sig-list li span:last-child{color:var(--screen-dim);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:right}
+
+/* trace */
+.trace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;margin-bottom:10px;align-items:stretch}
+.plot{position:relative;min-height:380px;height:100%}
+.plot .tip{position:absolute;pointer-events:none;background:#000d;border:1px solid var(--acc);border-radius:8px;padding:8px 10px;
+  font:500 12px/1.45 var(--mono);color:var(--screen-ink);max-width:280px;opacity:0;transition:opacity .1s;z-index:3}
+.plot-head{position:absolute;left:12px;top:10px;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font:500 11px/1 var(--mono);color:var(--screen-dim)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+/* knobs */
+.mods{display:grid;grid-template-rows:auto;gap:10px}
+.mod{padding:12px;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--acc)}
+.mod h3{margin:0;font:800 11px/1 Archivo;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.knobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 6px}
+.kn{display:grid;justify-items:center;gap:6px;text-align:center}
+.knob{width:66px;height:66px;touch-action:none;cursor:ns-resize;border-radius:50%}
+.kn .name{font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.kn .val{font:700 12px/1 var(--mono);color:var(--screen-ink);background:var(--screen);border:1px solid var(--edge);border-radius:5px;padding:5px 7px;min-width:78px}
+button{font:700 12px/1 Archivo;letter-spacing:.06em;color:var(--acc-ink);background:linear-gradient(#ffc56b,var(--acc));border:0;border-radius:7px;
+  padding:0 12px;min-height:38px;cursor:pointer;box-shadow:0 2px 0 #7a4f10,inset 0 1px #fff7}
+button.ghost{background:var(--screen);color:var(--screen-ink);border:1px solid var(--edge);box-shadow:none}
+button:active{transform:translateY(1px)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.console{font:500 11.5px/1.5 var(--mono);color:var(--screen-ink);padding:10px;min-height:78px;max-height:120px;overflow:auto}
+
+/* lower */
+.lower{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.panel{padding:14px}
+.peers{position:relative;height:420px}
+.events{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.events li{display:grid;grid-template-columns:104px 14px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--edge)}
+.events li:last-child{border:0}
+.events time{font:600 11.5px/1.35 var(--mono);color:var(--screen-ink)}
+.events .dot{width:10px;height:10px;border-radius:50%;margin-top:3px;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.events .k-release .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.events .k-snapshot .dot{background:var(--screen-ink);box-shadow:none}
+.events .k-video .dot{background:var(--led);box-shadow:0 0 8px var(--led)}
+.events b{display:block;font-weight:700;font-size:14px}
+.events p{margin:3px 0 0;color:var(--dim);font-size:13px}
+.g{font:800 9.5px/1 var(--mono);letter-spacing:.14em;padding:3px 5px;border-radius:4px;border:1px solid;margin-left:6px;vertical-align:2px}
+.gA{color:var(--gA);border-color:var(--gA)}.gB{color:var(--gB);border-color:var(--gB)}.gC{color:var(--gC);border-color:var(--gC)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font:700 10px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+td .st{display:inline-flex;align-items:center;gap:7px;font:700 11px/1 var(--mono);letter-spacing:.06em;white-space:nowrap}
+.tbl{overflow-x:auto}
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.method .panel h4{margin:0 0 6px;font:800 14px/1.2 Archivo;font-stretch:110%}
+.method .panel p,.method .panel li{color:var(--dim);font-size:13.5px}
+.method ol{margin:0;padding-left:18px}
+.formula{font:600 12.5px/1.6 var(--mono);color:var(--screen-ink);background:var(--screen);border:1px solid var(--edge);border-radius:8px;padding:10px;margin:8px 0;overflow-x:auto}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 8px 0;font:500 11.5px/1.5 var(--mono);color:var(--dim)}
+.note{color:var(--dim);font-size:13px;margin:6px 0 0}
+@media (max-width:1100px){.bridge{grid-template-columns:repeat(2,minmax(0,1fr))}.trace{grid-template-columns:minmax(0,1fr)}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.method{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.lower{grid-template-columns:minmax(0,1fr)}.bridge{grid-template-columns:minmax(0,1fr)}.mods{grid-template-columns:minmax(0,1fr)}
+  .head{grid-template-columns:minmax(0,1fr)}.nameplate{justify-content:flex-start}.chassis{grid-template-columns:8px minmax(0,1fr) 8px}.inner{padding:12px 10px}
+  .plot{height:340px;min-height:340px}.events li{grid-template-columns:86px 12px minmax(0,1fr)}.track .meta{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="chassis">
+<div class="cheek"></div>
+<div class="inner">
+  <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
+
+  <header class="head">
+    <div class="brand">
+      <span class="sig">Billo</span><span class="plate">RECORD TRACKER</span>
+      <p class="tag">One song, one forensic file. Every number shows where it came from, when it was read, and how sure we are.</p>
+    </div>
+    <div class="nameplate">
+      <span class="chip live"><span class="led" id="ledOS"></span>BILLO OS · <b id="osState">…</b></span>
+      <span class="chip live"><span class="led" id="ledDZ"></span>DEEZER · <b id="dzState">…</b></span>
+      <span class="chip">BILLOTECH · v1.0</span>
+    </div>
+  </header>
+
+  <section class="track" aria-label="Tracked record">
+    <div>
+      <div class="by" id="tArtist">MIKE MAYJOR</div>
+      <h1 id="tTitle">No Chill</h1>
+    </div>
+    <div class="meta" id="tMeta"></div>
+  </section>
+
+  <!-- ===== METER BRIDGE ===== -->
+  <section class="bridge" aria-label="Meter bridge">
+    <div class="scr">
+      <span class="lbl">YouTube · official video views</span>
+      <div class="big" id="mViews">—</div>
+      <div class="sub" id="mViewsSub"></div>
+      <div class="sub" id="mViewsAt"></div>
+    </div>
+    <div class="scr">
+      <span class="lbl">Outlier meter · vs his own channel</span>
+      <div class="vu"><canvas id="vu" role="img" aria-label="Needle meter showing how far No Chill sits above the channel baseline"></canvas></div>
+      <div class="sub" id="vuSub"></div>
+    </div>
+    <div class="scr">
+      <span class="lbl">Deezer · popularity score (higher = more played)</span>
+      <div class="big" id="mDz">—</div>
+      <div class="sub" id="mDzSub"></div>
+    </div>
+    <div class="scr">
+      <span class="lbl">Push detector · how each kind of push would show</span>
+      <ul class="sig-list" id="signals"></ul>
+    </div>
+  </section>
+
+  <!-- ===== TRACE + CONTROLS ===== -->
+  <section class="trace">
+    <div class="scr plot" id="plotBox">
+      <div class="plot-head">
+        <span class="lbl">The trace · every captured number on one clock</span>
+        <div class="legend">
+          <span><i style="background:#f7d9a0"></i>Video views</span>
+          <span><i style="background:#7fe3a8"></i>Channel subs</span>
+          <span><i style="background:#ff5a2a;opacity:.5"></i>Push window</span>
+        </div>
+      </div>
+      <canvas id="plot" role="img" aria-label="Timeline of No Chill numbers from 2021 to today, log scale"></canvas>
+      <div class="tip" id="tip"></div>
+    </div>
+
+    <div class="mods">
+      <div class="mod">
+        <h3>View <span class="led on" aria-hidden="true"></span></h3>
+        <div class="knobs">
+          <div class="kn"><svg class="knob" id="kZoom" tabindex="0" role="slider" aria-label="Time window"></svg><span class="name">Window</span><span class="val" id="vZoom"></span></div>
+          <div class="kn"><svg class="knob" id="kScale" tabindex="0" role="slider" aria-label="Scale"></svg><span class="name">Scale</span><span class="val" id="vScale"></span></div>
+        </div>
+      </div>
+      <div class="mod">
+        <h3>Analysis <span class="led on" aria-hidden="true"></span></h3>
+        <div class="knobs">
+          <div class="kn"><svg class="knob" id="kBase" tabindex="0" role="slider" aria-label="Baseline percentile"></svg><span class="name">Baseline</span><span class="val" id="vBase"></span></div>
+          <div class="kn"><svg class="knob" id="kGrade" tabindex="0" role="slider" aria-label="Evidence grade filter"></svg><span class="name">Evidence</span><span class="val" id="vGrade"></span></div>
+        </div>
+      </div>
+      <div class="mod">
+        <h3>Capture <span class="led" id="ledCap" aria-hidden="true"></span></h3>
+        <div class="btns"><button id="btnDz" type="button">Read Deezer now</button><button class="ghost" id="btnOS" type="button">Reload from Billo OS</button></div>
+        <div class="scr console" id="console" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PEERS + EVENTS ===== -->
+  <section class="lower">
+    <div class="panel">
+      <p class="sec">Baseline rack · every video on his channel</p>
+      <div class="scr peers"><canvas id="peers" role="img" aria-label="Bar chart of all 21 videos on Mike Mayjor's channel by views"></canvas></div>
+      <p class="note">Log scale. The amber line is the baseline the Analysis knob picks. No Chill is the red bar.</p>
+    </div>
+    <div class="panel">
+      <p class="sec">Event log · down to the minute where the record allows</p>
+      <ul class="events" id="events"></ul>
+    </div>
+  </section>
+
+  <!-- ===== COVERAGE ===== -->
+  <section class="panel" style="margin-bottom:10px">
+    <p class="sec">Coverage map · what is captured, what is missing, how to get it</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Category</th><th>What it tells you</th><th>Status</th><th>How it gets filled</th></tr></thead>
+      <tbody id="coverage"></tbody>
+    </table></div>
+  </section>
+
+  <!-- ===== METHOD ===== -->
+  <section class="method">
+    <div class="panel">
+      <h4>1 · Evidence grades</h4>
+      <p><span class="g gA">A</span> Read straight from the platform (API, page or artist export) at a stamped time.</p>
+      <p><span class="g gB">B</span> Read from an archived copy of the platform page. The time is the archive's capture time.</p>
+      <p><span class="g gC">C</span> Worked out from other facts. Never used alone to name a cause.</p>
+    </div>
+    <div class="panel">
+      <h4>2 · Outlier test</h4>
+      <p>Each video is compared with the rest of the same channel, on a log scale, because view counts grow by multiples.</p>
+      <div class="formula" id="formula">z = (log₁₀ V − mean log₁₀ peers) ÷ sd log₁₀ peers</div>
+      <p>A z above 2 means the video reached far past what this artist normally reaches. That gap has to come from somewhere: paid ads, a playlist, a repost, or a real breakout.</p>
+    </div>
+    <div class="panel">
+      <h4>3 · Pinning the push</h4>
+      <ol>
+        <li>Fix the floor: the last capture before growth (152 views on 9 Feb 2023).</li>
+        <li>Fix the ceiling: today's capture.</li>
+        <li>Close the window with daily points: YouTube Studio, Spotify for Artists, or archived captures.</li>
+        <li>Read the traffic source for the jump day. "YouTube advertising" means paid. "Browse features" or "Suggested" means the algorithm picked it up. "External" points at a repost or blog.</li>
+        <li>Match the jump day to the event log: payment, post, show, interview.</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Data: Billo OS · music.rt_* tables · Deezer re-read every hour · <span id="gen"></span></span>
+    <span><a href="/billotech/">BilloTech</a> · Billy Sorrells Entertainment</span>
+  </div>
+</div>
+<div class="cheek"></div>
+</div>
+</div>
+
+<script>
+const BAKED = __DATA__;
+const SB = "https://hnzekejoaamsnmtqtwie.supabase.co/rest/v1/rpc/record_tracker";
+const KEY = "sb_publishable_51ybFNizblfWMqL_qdekcg_kZT7nXHy";
+const SLUG = "mike-mayjor-no-chill";
+let D = BAKED;
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString("en-US");
+const day = iso => new Date(iso).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
+const stamp = iso => { const d=new Date(iso); return d.toLocaleString("en-US",{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"UTC",hour12:false})+" UTC"; };
+const log = msg => { const c=$("console"); const t=new Date().toISOString().slice(11,19); c.insertAdjacentHTML("afterbegin",`<div>[${t}] ${msg}</div>`); };
+
+/* ---------- state from knobs ---------- */
+const S = { zoom:0, scale:0, base:1, grade:1 };
+const ZOOMS = [
+  {name:"ALL", from:"2021-10-01", to:null},
+  {name:"2023", from:"2022-12-15", to:"2024-01-01"},
+  {name:"LAUNCH 90D", from:"2023-01-20", to:"2023-04-30"},
+  {name:"NOW", from:"2025-06-01", to:null}];
+const SCALES = ["LOG","LINEAR"];
+const BASES = [{n:"P25",q:.25},{n:"MEDIAN",q:.5},{n:"P75",q:.75},{n:"P90",q:.9}];
+const GRADES = [{n:"A ONLY",ok:["A"]},{n:"A + B",ok:["A","B"]},{n:"ALL",ok:["A","B","C"]}];
+
+/* ---------- derived numbers ---------- */
+function snaps(platform, object, metric){ return D.snapshots.filter(s=>s.platform===platform && (!object||s.object===object) && (!metric||s.metric===metric)); }
+function quantile(a,q){ const s=[...a].sort((x,y)=>x-y); const p=(s.length-1)*q, lo=Math.floor(p), hi=Math.ceil(p); return s[lo]+(s[hi]-s[lo])*(p-lo); }
+function model(){
+  const vid = snaps("youtube","video tnxmWK17yhg","views").sort((a,b)=>new Date(a.at)-new Date(b.at));
+  const first = vid[0], last = vid[vid.length-1];
+  const peers = D.snapshots.filter(s=>s.platform==="youtube" && s.object.startsWith("peer ") && s.metric==="views");
+  const pv = peers.map(p=>+p.value);
+  const lg = pv.map(v=>Math.log10(v)); const mu = lg.reduce((a,b)=>a+b,0)/lg.length;
+  const sd = Math.sqrt(lg.reduce((a,b)=>a+(b-mu)**2,0)/(lg.length-1));
+  const base = quantile(pv, BASES[S.base].q);
+  const z = (Math.log10(+last.value)-mu)/sd;
+  const days = (new Date(last.at)-new Date(first.at))/864e5;
+  const rank = 1+pv.filter(v=>v>+last.value).length;
+  return {vid, first, last, peers, pv, mu, sd, base, z, days, rank, mult: +last.value/base, excess: +last.value-base};
+}
+
+/* ---------- header + bridge ---------- */
+function renderHeader(){
+  const t = D.track;
+  $("tTitle").textContent = t.title; $("tArtist").textContent = t.artist;
+  const lines = t.label_lines||[];
+  $("tMeta").innerHTML = [
+    `ISRC <b>${t.isrc}</b>`, `OUT <b>${day(t.release_date)}</b>`, `WRITER <b>${t.writer}</b>`,
+    `DIST <b>SoSouth</b>`, `RELEASES <b>${lines.length}</b>`].map(x=>`<span class="chip">${x}</span>`).join("");
+  $("gen").textContent = "read " + stamp(D.generated_at);
+}
+function renderBridge(){
+  const m = model();
+  $("mViews").textContent = fmt(m.last.value);
+  $("mViewsSub").innerHTML = `From <b>${fmt(m.first.value)}</b> on ${day(m.first.at)} → <b>×${Math.round(m.last.value/m.first.value)}</b> in ${Math.round(m.days)} days, about <b>${fmt(Math.round((m.last.value-m.first.value)/m.days))}</b> a day on average.`;
+  $("mViewsAt").innerHTML = `Read ${stamp(m.last.at)} <span class="g g${m.last.grade}">${m.last.grade}</span>`;
+  $("vuSub").innerHTML = `<b>${m.mult.toFixed(1)}×</b> the ${BASES[S.base].n.toLowerCase()} video (${fmt(Math.round(m.base))}). z = <b>${m.z.toFixed(2)}</b>. Rank <b>#${m.rank}</b> of ${m.pv.length+1}. Unexplained: <b>${fmt(Math.round(m.excess))}</b> views.`;
+  $("formula").innerHTML = `z = (log₁₀ ${fmt(m.last.value)} − ${m.mu.toFixed(3)}) ÷ ${m.sd.toFixed(3)} = <b style="color:var(--acc)">${m.z.toFixed(2)}</b>`;
+  drawVU(m);
+  const dz = snaps("deezer",null,"rank").filter(s=>s.object.startsWith("track ")).sort((a,b)=>new Date(b.at)-new Date(a.at));
+  const ep = dz.find(s=>s.object==="track 2226548867"), single = dz.find(s=>s.object==="track 2122964557");
+  if(single){ $("mDz").textContent = fmt(single.value);
+    const peers = snaps("deezer",null,"rank").filter(s=>s.object.startsWith("peer "));
+    const all = [...peers.map(p=>({n:p.object.slice(5),v:+p.value})), {n:"No Chill (EP copy)",v:ep?+ep.value:0},{n:"No Chill (single)",v:+single.value}].sort((a,b)=>b.v-a.v);
+    $("mDzSub").innerHTML = `Single copy, read ${stamp(single.at)}. EP copy: <b>${ep?fmt(ep.value):"—"}</b>.<br>His scored tracks, high to low: ${all.map(x=>`${x.n} <b>${fmt(x.v)}</b>`).join(" · ")}.<br>His other tracks read exactly 100,000, which looks like Deezer's no-score default, so they are left out.`;
+  }
+  renderSignals(m);
+}
+function renderSignals(m){
+  const S2 = [
+    {n:"Outlier on YouTube", st: m.z>2?"bad":"warn", v: m.z>2?`z ${m.z.toFixed(1)} · confirmed`:"watch"},
+    {n:"Paid YouTube ads", st:"warn", v:"suspect · need traffic source"},
+    {n:"Playlist pitching", st:"off", v:"no playlist data yet"},
+    {n:"Fake / bot streams", st:"off", v:"needs saves + listeners"},
+    {n:"Radio promo", st:"off", v:"no spin data"},
+    {n:"Influencer / TikTok", st:"off", v:"not captured"},
+    {n:"Organic city heat", st:"off", v:"needs Shazam by city"}];
+  $("signals").innerHTML = S2.map(s=>`<li><span class="led ${s.st==="off"?"":s.st}"></span><span>${s.n}</span><span>${s.v}</span></li>`).join("");
+}
+
+/* ---------- needle meter ---------- */
+function fit(c){ const r=c.getBoundingClientRect(), d=devicePixelRatio||1; c.width=r.width*d; c.height=r.height*d; const x=c.getContext("2d"); x.setTransform(d,0,0,d,0,0); return [x,r.width,r.height]; }
+function drawVU(m){
+  const [x,w,h]=fit($("vu")); x.clearRect(0,0,w,h);
+  const cx=w/2, cy=h*0.98, R=Math.min(w*0.46,h*0.9);
+  const a0=Math.PI*1.15, a1=Math.PI*1.85;
+  const ang = z => a0+(a1-a0)*Math.max(0,Math.min(1,(z+1)/5)); // scale -1..4
+  x.lineWidth=2; x.strokeStyle="#3a352e"; x.beginPath(); x.arc(cx,cy,R,a0,a1); x.stroke();
+  x.lineWidth=7; x.strokeStyle="#ff5a2a66"; x.beginPath(); x.arc(cx,cy,R-6,ang(2),a1); x.stroke();
+  x.font="600 10px JetBrains Mono, monospace"; x.fillStyle="#948a7a"; x.textAlign="center";
+  for(let z=-1; z<=4; z++){ const a=ang(z); x.strokeStyle=z>=2?"#ff7a4d":"#948a7a"; x.lineWidth=1.5;
+    x.beginPath(); x.moveTo(cx+Math.cos(a)*(R-14),cy+Math.sin(a)*(R-14)); x.lineTo(cx+Math.cos(a)*(R-2),cy+Math.sin(a)*(R-2)); x.stroke();
+    x.fillText((z>0?"+":"")+z+"σ", cx+Math.cos(a)*(R-26), cy+Math.sin(a)*(R-26)+3); }
+  x.fillStyle="#f7d9a0"; x.font="700 10px JetBrains Mono, monospace"; x.fillText("NORMAL", cx+Math.cos(ang(0))*(R*0.55), cy+Math.sin(ang(0))*(R*0.55)); x.fillStyle="#ff7a4d"; x.fillText("PUSHED", cx+Math.cos(ang(3))*(R*0.55), cy+Math.sin(ang(3))*(R*0.55));
+  const a=ang(m.z); x.strokeStyle="#ff5a2a"; x.lineWidth=2.5; x.shadowColor="#ff5a2a"; x.shadowBlur=10;
+  x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+Math.cos(a)*(R-4),cy+Math.sin(a)*(R-4)); x.stroke(); x.shadowBlur=0;
+  x.fillStyle="#2b2722"; x.beginPath(); x.arc(cx,cy,9,0,Math.PI*2); x.fill();
+}
+
+/* ---------- the trace ---------- */
+let hits=[];
+function drawPlot(){
+  const c=$("plot"); const [x,w,h]=fit(c); x.clearRect(0,0,w,h); hits=[];
+  const Z=ZOOMS[S.zoom]; const t0=+new Date(Z.from), t1=+new Date(Z.to||new Date(Date.now()+20*864e5));
+  const L=w<600?44:58,R=18,T=w<600?82:46,B=42, pw=w-L-R, ph=h-T-B;
+  const okG = GRADES[S.grade].ok, lg=S.scale===0;
+  const ymin=lg?10:0, ymax=lg?200000:100000;
+  const X=t=>L+(t-t0)/(t1-t0)*pw;
+  const Y=v=> lg ? T+ph-(Math.log10(Math.max(v,ymin))-Math.log10(ymin))/(Math.log10(ymax)-Math.log10(ymin))*ph : T+ph-(v-ymin)/(ymax-ymin)*ph;
+  // grid
+  x.font="500 10px JetBrains Mono, monospace"; x.textAlign="right"; x.fillStyle="#948a7a"; x.strokeStyle="#ffffff10"; x.lineWidth=1;
+  const ticks = lg?[10,100,1000,10000,100000]:[0,25000,50000,75000,100000];
+  ticks.forEach(v=>{const y=Y(v); x.beginPath(); x.moveTo(L,y); x.lineTo(w-R,y); x.stroke(); x.fillText(v>=1000?(v/1000)+"K":v, L-8, y+3);});
+  x.textAlign="center";
+  const span=(t1-t0)/864e5; const step = span>900?"year":span>200?"quarter":"month";
+  let d=new Date(t0); d.setUTCDate(1); d.setUTCHours(0,0,0,0);
+  while(+d<=t1){ const m=d.getUTCMonth(); const show = step==="year"? m===0 : step==="quarter"? m%3===0 : true;
+    if(show && +d>=t0){ const px=X(+d); x.strokeStyle="#ffffff0c"; x.beginPath(); x.moveTo(px,T); x.lineTo(px,T+ph); x.stroke();
+      x.fillText(step==="year"? d.getUTCFullYear() : d.toLocaleDateString("en-US",{month:"short",year:"2-digit",timeZone:"UTC"}), px, h-B+18); }
+    d.setUTCMonth(m+1); }
+  // push window
+  const m=model(); const pa=X(+new Date(m.first.at)), pb=X(+new Date(m.last.at));
+  const g=x.createLinearGradient(pa,0,pb,0); g.addColorStop(0,"#ff5a2a40"); g.addColorStop(1,"#ff5a2a10");
+  x.fillStyle=g; x.fillRect(Math.max(L,pa),T,Math.min(pb,w-R)-Math.max(L,pa),ph);
+  x.save(); x.beginPath(); x.rect(L,T,pw,ph); x.clip();
+  for(let i=-ph;i<pw;i+=12){ x.strokeStyle="#ff5a2a14"; x.beginPath(); x.moveTo(Math.max(pa,L)+i,T+ph); x.lineTo(Math.max(pa,L)+i+ph,T); x.stroke(); }
+  x.restore();
+  if(pa<w-R && pb>L){ x.fillStyle="#ff9a6a"; x.textAlign="left"; x.font="700 11px JetBrains Mono, monospace";
+    const lx=Math.max(pa+8,L+8); x.fillText("PUSH WINDOW · 152 → "+fmt(m.last.value), lx, T+ph-30);
+    x.font="500 10px JetBrains Mono, monospace"; x.fillStyle="#c98a6a"; x.fillText(w<600?"Daily points pin the day.":"No daily points inside yet. Studio export pins the day.", lx, T+ph-16); }
+  // events
+  D.events.filter(e=>okG.includes(e.grade)).forEach(e=>{ const t=+new Date(e.at); if(t<t0||t>t1) return; const px=X(t);
+    const col = e.kind==="release"?"#7fe3a8": e.kind==="video"?"#ff5a2a": e.kind==="snapshot"?"#f7d9a0":"#c79bff";
+    x.strokeStyle=col+"88"; x.setLineDash([3,4]); x.beginPath(); x.moveTo(px,T+ph); x.lineTo(px,T+40); x.stroke(); x.setLineDash([]);
+    x.fillStyle=col; x.beginPath(); x.moveTo(px,T+ph+1); x.lineTo(px-5,T+ph+9); x.lineTo(px+5,T+ph+9); x.closePath(); x.fill();
+    hits.push({x:px,y:T+ph+5,r:9,html:`<b>${e.title}</b><br>${stamp(e.at).replace(e.precision==="minute"?"":/ \d\d:\d\d UTC/,"")} · ${e.kind} <span class="g g${e.grade}">${e.grade}</span><br><span style="color:#948a7a">${e.detail||""}</span>`}); });
+  // series
+  const series = [
+    {pts: snaps("youtube","video tnxmWK17yhg","views"), col:"#f7d9a0", name:"Video views"},
+    {pts: snaps("youtube","channel MIKE MAYJOR","subscribers"), col:"#7fe3a8", name:"Channel subscribers"}];
+  series.forEach(s=>{ const p=s.pts.filter(q=>okG.includes(q.grade)).sort((a,b)=>new Date(a.at)-new Date(b.at));
+    x.strokeStyle=s.col; x.lineWidth=2; x.setLineDash([6,5]); x.beginPath();
+    p.forEach((q,i)=>{ const px=X(+new Date(q.at)), py=Y(+q.value); i?x.lineTo(px,py):x.moveTo(px,py); }); x.stroke(); x.setLineDash([]);
+    p.forEach(q=>{ const px=X(+new Date(q.at)), py=Y(+q.value); if(px<L-2||px>w-R+2) return;
+      x.fillStyle=s.col; x.shadowColor=s.col; x.shadowBlur=12; x.beginPath(); x.arc(px,py,5.5,0,Math.PI*2); x.fill(); x.shadowBlur=0;
+      x.fillStyle="#efe6d4"; x.font="700 11px JetBrains Mono, monospace"; x.textAlign= px>w-140?"right":"left";
+      x.fillText(fmt(q.value), px+(px>w-140?-10:10), py-9);
+      hits.push({x:px,y:py,r:10,html:`<b>${s.name}: ${fmt(q.value)}</b><br>${stamp(q.at)} · ${q.method} <span class="g g${q.grade}">${q.grade}</span><br><a style="color:#f2a93b">${q.url?new URL(q.url).hostname:""}</a>`}); }); });
+  // baseline line (channel subs vs views) — baseline band
+  const by=Y(m.base); if(by>T && by<T+ph){ x.strokeStyle="#f2a93b88"; x.setLineDash([2,4]); x.beginPath(); x.moveTo(L,by); x.lineTo(w-R,by); x.stroke(); x.setLineDash([]);
+    x.fillStyle="#f2a93b"; x.textAlign="left"; x.font="600 10px JetBrains Mono, monospace"; x.fillText("channel "+BASES[S.base].n.toLowerCase()+" · "+fmt(Math.round(m.base)), L+6, by-5); }
+}
+function tipMove(ev){
+  const r=$("plot").getBoundingClientRect(), mx=ev.clientX-r.left, my=ev.clientY-r.top; const tip=$("tip");
+  const h=hits.find(p=>Math.hypot(p.x-mx,p.y-my)<p.r);
+  if(!h){ tip.style.opacity=0; return; }
+  tip.innerHTML=h.html; tip.style.opacity=1;
+  tip.style.left=Math.min(mx+14, r.width-290)+"px"; tip.style.top=Math.max(8,my-70)+"px";
+}
+
+/* ---------- peers ---------- */
+function drawPeers(){
+  const [x,w,h]=fit($("peers")); x.clearRect(0,0,w,h);
+  const m=model();
+  const rows=[...m.peers.map(p=>({n:p.object.slice(5),v:+p.value})),{n:"No Chill [Official Video]",v:+m.last.value,me:1}].sort((a,b)=>b.v-a.v);
+  const L=Math.min(210,w*0.46), R=60, T=10, rh=(h-T-10)/rows.length;
+  const lx=v=>L+(Math.log10(Math.max(v,10))-1)/(5-1)*(w-L-R);
+  x.font="500 11px JetBrains Mono, monospace";
+  rows.forEach((r,i)=>{ const y=T+i*rh;
+    x.fillStyle=r.me?"#ff5a2a":"#f2a93b55"; if(r.me){x.shadowColor="#ff5a2a";x.shadowBlur=12;}
+    x.fillRect(L,y+rh*0.18,lx(r.v)-L,rh*0.64); x.shadowBlur=0;
+    x.textAlign="right"; x.fillStyle=r.me?"#ff9a6a":"#a89f8e"; x.fillText(r.n.length>28?r.n.slice(0,27)+"…":r.n, L-8, y+rh*0.66);
+    x.textAlign="left"; x.fillStyle=r.me?"#ffd7c2":"#efe6d4"; x.fillText(fmt(r.v), lx(r.v)+6, y+rh*0.66); });
+  const bx=lx(m.base); x.strokeStyle="#f2a93b"; x.setLineDash([3,3]); x.beginPath(); x.moveTo(bx,T); x.lineTo(bx,h-10); x.stroke(); x.setLineDash([]);
+}
+
+/* ---------- events + coverage ---------- */
+function renderEvents(){
+  const ok=GRADES[S.grade].ok;
+  $("events").innerHTML = D.events.filter(e=>ok.includes(e.grade)).map(e=>`<li class="k-${e.kind}">
+    <time datetime="${e.at}">${e.precision==="minute"?stamp(e.at):e.precision==="month"?new Date(e.at).toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"})+" (approx.)":day(e.at)}</time>
+    <span class="dot"></span>
+    <div><b>${e.title}<span class="g g${e.grade}">${e.grade}</span></b><p>${e.detail||""}${e.url?` <a href="${e.url}" target="_blank" rel="noopener">source</a>`:""}</p></div></li>`).join("");
+}
+const COVER = [
+  ["Release map (ISRC, UPC, label line)","Which versions exist and who put them out","ok","Captured: Deezer + Apple catalog. Single and EP share one ISRC."],
+  ["YouTube views","Reach of the official video","ok","Captured: archive Feb 2023 + today. Daily points come from YouTube Studio."],
+  ["YouTube traffic source","Paid ads vs algorithm vs outside links. The single best push clue.","bad","Only in YouTube Studio for the channel owner (export CSV, Advanced mode)."],
+  ["Engagement ratio","Likes + comments per view. Very low ratios often mean ad-bought views.","warn","Comments: 7 at 3 days. Today's count to be read on the page."],
+  ["Spotify streams","Total plays of the recording","bad","Spotify for Artists export (artist team), or a paid archive like Chartmetric/Soundcharts."],
+  ["Spotify popularity (0–100)","Hidden score from recent plays. Moves before totals.","bad","Paid archive history, or hourly reads from now on."],
+  ["Stream source","Artist page vs editorial vs algorithmic vs listener playlists","bad","Spotify for Artists → Song → Source of streams."],
+  ["Save rate · skip rate · streams per listener","Whether listeners kept it. Low saves with high streams is a red flag.","bad","Spotify for Artists only."],
+  ["Playlist adds and drops","Who placed it, when, and the follower reach of each list","bad","Paid archive (playlist history), or curator outreach logs from the team."],
+  ["Deezer score","Relative popularity on Deezer","ok","Captured now and re-read every hour into Billo OS."],
+  ["Shazam by city","Real demand. Where people asked 'what is this song?'","bad","Shazam for Artists / Apple Music for Artists."],
+  ["TikTok sound uses","Videos made with the sound, and which creators","bad","TikTok sound page; paid archive for history."],
+  ["Radio spins and audience","Airplay and how many people it reached","bad","Mediabase / BDS (Luminate), or the promo invoice."],
+  ["Money trail","What was paid, to whom, on what day ($4,800 cited)","bad","SoSouth invoice or statement; payment receipts."]];
+function renderCoverage(){
+  const lab={ok:["on","Captured"],warn:["warn","Partial"],bad:["","Missing"]};
+  $("coverage").innerHTML = COVER.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="st"><span class="led ${lab[r[2]][0]}"></span>${lab[r[2]][1]}</span></td><td>${r[3]}</td></tr>`).join("");
+}
+
+/* ---------- knobs (SVG, drag / wheel / keys) ---------- */
+function knob(id, steps, key, onChange){
+  const el=$(id); const n=steps.length;
+  el.setAttribute("viewBox","0 0 66 66"); el.setAttribute("aria-valuemin",0); el.setAttribute("aria-valuemax",n-1);
+  const a0=-135, a1=135;
+  let ticks=""; for(let i=0;i<n;i++){ const a=(a0+(a1-a0)*i/(n-1)-90)*Math.PI/180; ticks+=`<line x1="${33+Math.cos(a)*29}" y1="${33+Math.sin(a)*29}" x2="${33+Math.cos(a)*32}" y2="${33+Math.sin(a)*32}" stroke="#948a7a" stroke-width="1.6"/>`; }
+  el.innerHTML=`<defs><radialGradient id="g${id}" cx="40%" cy="32%"><stop offset="0" stop-color="#5a5248"/><stop offset=".55" stop-color="#2b2722"/><stop offset="1" stop-color="#12100e"/></radialGradient></defs>
+    ${ticks}<circle cx="33" cy="33" r="26" fill="#0b0a08" stroke="#3a352e"/><circle cx="33" cy="33" r="22" fill="url(#g${id})" stroke="#000" stroke-width="1"/>
+    <g class="ptr"><line x1="33" y1="33" x2="33" y2="14" stroke="#f2a93b" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="14" r="2" fill="#ffd38a"/></g>`;
+  const set=v=>{ v=Math.max(0,Math.min(n-1,v)); S[key]=v; const a=a0+(a1-a0)*v/(n-1);
+    el.querySelector(".ptr").setAttribute("transform",`rotate(${a} 33 33)`); el.setAttribute("aria-valuenow",v); el.setAttribute("aria-valuetext",steps[v]);
+    $("v"+id.slice(1)).textContent=steps[v]; onChange&&onChange(); };
+  let y0=null, v0=0;
+  el.addEventListener("pointerdown",e=>{y0=e.clientY; v0=S[key]; el.setPointerCapture(e.pointerId);});
+  el.addEventListener("pointermove",e=>{ if(y0===null) return; const d=Math.round((y0-e.clientY)/28); if(v0+d!==S[key]) set(v0+d); });
+  el.addEventListener("pointerup",()=>{y0=null;});
+  el.addEventListener("wheel",e=>{e.preventDefault(); set(S[key]+(e.deltaY<0?1:-1));},{passive:false});
+  el.addEventListener("keydown",e=>{ if(["ArrowUp","ArrowRight"].includes(e.key)){e.preventDefault();set(S[key]+1);} if(["ArrowDown","ArrowLeft"].includes(e.key)){e.preventDefault();set(S[key]-1);} });
+  const def=S[key]; el.addEventListener("dblclick",()=>set(def));
+  set(S[key]);
+}
+
+/* ---------- live reads ---------- */
+async function loadOS(){
+  try{ const r=await fetch(SB,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({p_slug:SLUG})});
+    if(!r.ok) throw new Error(r.status); const j=await r.json(); if(!j||!j.track) throw new Error("empty");
+    D=j; $("ledOS").className="led on"; $("osState").textContent="LIVE"; log(`Billo OS: ${j.snapshots.length} numbers, ${j.events.length} events.`); renderAll();
+  }catch(e){ $("ledOS").className="led warn"; $("osState").textContent="BAKED"; log("Billo OS unreachable, showing the copy baked into this page."); }
+}
+function readDeezer(){
+  $("ledCap").className="led warn"; $("ledDZ").className="led warn"; $("dzState").textContent="READING";
+  const ids=(D.track.ids&&D.track.ids.deezer)||["2122964557"]; let done=0;
+  ids.forEach(id=>{ const cb="dz_"+id+"_"+Date.now(); const s=document.createElement("script");
+    window[cb]=j=>{ delete window[cb]; s.remove(); done++;
+      if(j && j.rank!=null){ const at=new Date().toISOString();
+        D.snapshots.push({platform:"deezer",object:"track "+id,metric:"rank",value:j.rank,at,method:"api",grade:"A",url:"https://api.deezer.com/track/"+id});
+        log(`Deezer track ${id}: score ${fmt(j.rank)} · ${j.title}${j.release_date?" · out "+j.release_date:""}`); }
+      if(done===ids.length){ $("ledCap").className="led on"; $("ledDZ").className="led on"; $("dzState").textContent="LIVE"; renderBridge(); } };
+    s.src=`https://api.deezer.com/track/${id}?output=jsonp&callback=${cb}`;
+    s.onerror=()=>{ done++; $("ledDZ").className="led bad"; $("dzState").textContent="BLOCKED"; log("Deezer read failed from this browser."); };
+    document.head.appendChild(s); });
+}
+
+function renderAll(){ renderHeader(); renderBridge(); drawPlot(); drawPeers(); renderEvents(); }
+renderCoverage();
+knob("kZoom", ZOOMS.map(z=>z.name), "zoom", ()=>drawPlot());
+knob("kScale", SCALES, "scale", ()=>drawPlot());
+knob("kBase", BASES.map(b=>b.n), "base", ()=>{renderBridge(); drawPlot(); drawPeers();});
+knob("kGrade", GRADES.map(g=>g.n), "grade", ()=>{drawPlot(); renderEvents();});
+renderAll();
+$("plot").addEventListener("pointermove",tipMove); $("plot").addEventListener("pointerleave",()=>$("tip").style.opacity=0);
+$("btnDz").addEventListener("click",readDeezer); $("btnOS").addEventListener("click",loadOS);
+let rz; addEventListener("resize",()=>{clearTimeout(rz); rz=setTimeout(renderAll,120);});
+document.fonts && document.fonts.ready.then(renderAll);
+loadOS(); readDeezer();
+</script>
+</body>
+</html>

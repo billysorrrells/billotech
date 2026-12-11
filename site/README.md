@@ -6,3 +6,4 @@ Pages built to drop into billysorrells.com at the same path.
 - `billotech/apps/soul/` — Billo Soul (Motown vocal engine, Eric Rashad Music). Staging: https://billo-tune.netlify.app (fb94d33a-c359-4aa0-b45f-e0df2c1e3406). This copy carries the gain-staging fix (no more hard clipping). Artist photos left out.
 - `billotech/apps/madicin/` — Madicin One, Eric Rashad Edition channel strip. Staging: https://madicin-one.netlify.app (0775ff3e-f2eb-4631-a370-2248da1b7335). Knob cap now drawn in code (knob.webp was never uploaded).
 - `billotech/apps/post-supervisor/` — Billo Post Supervisor (Premiere-first AI post). Staging: https://vfx-command-center-billy.netlify.app (b1f8853f-e55f-45aa-85a4-d77f22b32a02).
+- `billotech/apps/record-tracker/` — Billo Record Tracker (forensic single-song tracker, VST rack look). Live on billysorrells.com. Data in Billo OS music.rt_*.
