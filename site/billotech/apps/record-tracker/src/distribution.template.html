@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distribution Desk · BilloTech Record Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--rack:#17171b;--panel:#1e1e23;--line:#2c2c33;--ink:#ece9e2;--dim:#8f8c85;--amber:#f2a93b;--green:#5fd38a;--red:#ef5b5b;--blue:#6fb3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif}
+a{color:var(--amber)}.mono{font-family:'JetBrains Mono',monospace}
+header{padding:22px 20px 10px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;justify-content:space-between}
+.brand{font-family:'Mrs Saint Delafield',cursive;color:var(--amber);font-size:34px;line-height:1}
+h1{margin:2px 0 0;font-weight:900;letter-spacing:.02em;font-size:26px;text-transform:uppercase}
+nav a{margin-left:14px;font:600 12px 'JetBrains Mono';text-decoration:none;letter-spacing:.08em}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.rack{background:var(--rack);border:1px solid var(--line);border-radius:10px;margin:18px 0;padding:16px 18px;position:relative}
+.rack h2{margin:0 0 4px;font:800 13px 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.rack .sub{color:var(--dim);margin:0 0 12px;font-size:14px}
+.screws:before,.screws:after{content:"";position:absolute;top:8px;width:8px;height:8px;border-radius:50%;background:#444;box-shadow:inset 0 0 0 2px #2a2a2a}.screws:before{left:8px}.screws:after{right:8px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.tile .k{font:600 11px 'JetBrains Mono';color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.tile .v{font-weight:900;font-size:26px;margin-top:2px}.tile .n{color:var(--dim);font-size:13px}
+.verdict{font-size:19px;font-weight:600;line-height:1.45;margin:4px 0 10px}
+.find{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.find .t{font:600 11px 'JetBrains Mono';color:var(--amber);text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
+.find .e{color:var(--dim);font-size:13px}
+.grade{font:800 12px 'JetBrains Mono';text-align:center;border-radius:4px;padding:3px 0}
+.gA{background:#1f3b2a;color:var(--green)}.gB{background:#1d2c40;color:var(--blue)}.gC{background:#3a2c14;color:var(--amber)}
+.tl{position:relative;height:120px;margin:8px 0 4px}
+.tl svg{width:100%;height:120px}
+.chain{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}
+.chain .step{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.chain .step b{display:block;font-size:14px}.chain .step span{color:var(--dim);font-size:13px}
+.arrow{align-self:center;color:var(--amber);font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font:600 11px 'JetBrains Mono';color:var(--dim);letter-spacing:.08em;text-transform:uppercase;border-top:0}
+.st{font:800 11px 'JetBrains Mono';padding:3px 7px;border-radius:4px;white-space:nowrap;text-transform:uppercase}
+.s-done{background:#1f3b2a;color:var(--green)}.s-check{background:#1d2c40;color:var(--blue)}.s-todo{background:#2b2b31;color:var(--ink)}.s-blocked{background:#45201f;color:var(--red)}
+.filters button,.btn{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:600 12px 'JetBrains Mono';cursor:pointer;margin:0 6px 8px 0}
+.filters button.on,.btn:hover{border-color:var(--amber);color:var(--amber)}
+.meter{height:10px;background:#111;border-radius:5px;overflow:hidden;border:1px solid var(--line)}.meter i{display:block;height:100%;background:var(--amber)}
+.tpl{display:none;background:#f6f3ec;color:#111;border-radius:8px;padding:28px 30px;margin-top:10px;font:15px/1.55 Georgia,serif}
+.tpl.on{display:block}.tpl h3{font:900 20px Archivo;margin:0 0 4px;text-transform:uppercase}.tpl .note{font:12px 'JetBrains Mono';color:#7a5200;margin-bottom:14px}
+.tpl .blank{display:inline-block;min-width:180px;border-bottom:1px solid #111}
+.tpl table td,.tpl table th{border-top:1px solid #bbb;color:#111}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}.sig div{border-top:1px solid #111;padding-top:4px;font-size:13px}
+.live{font:600 12px 'JetBrains Mono';color:var(--dim)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 8px var(--green)}
+ol.play li{margin:0 0 8px}
+@media(max-width:640px){th:first-child,td:first-child{display:none}.find{grid-template-columns:1fr 40px}.find .t{grid-column:1/-1}nav a{margin-left:8px}.tpl{padding:18px 14px;overflow-x:auto}.tpl .blank{min-width:110px}.sig{grid-template-columns:1fr}.chain .arrow{display:none}h1{font-size:22px}}
+@media print{body{background:#fff}header,nav,.rack:not(.printme),.filters,.btn{display:none!important}.rack.printme{border:0;background:#fff;padding:0}.tpl{display:none}.tpl.on{display:block;padding:0}}
+</style></head>
+<body>
+<header><div><div class="brand">BilloTech</div><h1>Distribution Desk</h1><div class="live"><span class="dot"></span><span id="gen">loading…</span></div></div>
+<nav><a href="../">TRACKER</a><a href="../board/">COMMAND BOARD</a><a href="#setup">SETUP</a><a href="#papers">PAPERWORK</a></nav></header>
+<main>
+
+<section class="rack screws"><h2>01 · Push autopsy — "No Chill" by Mike Mayjor</h2>
+<p class="sub">How the $4,800 push worked, when it was switched on, and what it bought. Grade A = read off the platform, B = archived copy, C = worked out from the numbers.</p>
+<p class="verdict">It was a <b>two-lane paid campaign</b>: a Spotify playlist network covering the <b>whole Hot Boy EP</b>, plus <b>YouTube video ads</b> on one video. It was switched on <b>after Feb 9, 2023</b>, ran until about <b>Aug 4, 2023</b>, and stopped when the next release came out without support. The plays were real but the listeners didn't stay.</p>
+<div class="tl"><svg id="tl" viewBox="0 0 1000 120" preserveAspectRatio="none"></svg></div>
+<div id="findings"></div>
+</section>
+
+<section class="rack screws"><h2>02 · Today's live run</h2>
+<p class="sub">Billo OS captures these every hour. Today the record is flat. Nothing is pushing it now.</p>
+<div class="grid g4">
+<div class="tile"><div class="k">YouTube views</div><div class="v">89,611</div><div class="n">+0 today · 2,301 likes</div></div>
+<div class="tile"><div class="k">Spotify plays</div><div class="v">219,898</div><div class="n">+0 today</div></div>
+<div class="tile"><div class="k">Monthly listeners</div><div class="v">417</div><div class="n">down from the 2023 lift</div></div>
+<div class="tile"><div class="k">Older videos</div><div class="v">+&lt;1%</div><div class="n">Sirius, Out My Body ticking up slowly</div></div>
+</div></section>
+
+<section class="rack screws"><h2>03 · How the big networks move a record</h2>
+<p class="sub">Every record goes through the same chain. The difference between a $4,800 bump and a career is which links you own.</p>
+<div class="chain">
+<div class="step"><b>Song</b><span>Writers + publisher. Paid by BMI (performance) and The MLC (mechanicals).</span></div><div class="arrow">→</div>
+<div class="step"><b>Master</b><span>The recording. Owned by the label (BSE LLC). Paid by distributor + SoundExchange.</span></div><div class="arrow">→</div>
+<div class="step"><b>Distributor</b><span>Delivers to stores with ISRC/UPC, collects store money, pays you.</span></div><div class="arrow">→</div>
+<div class="step"><b>Stores</b><span>Spotify, Apple, YouTube, Amazon, TikTok, Audiomack…</span></div><div class="arrow">→</div>
+<div class="step"><b>Push</b><span>Editorial pitch, curators, ads, radio, shows, features.</span></div>
+</div>
+<div class="grid g4" style="margin-top:14px">
+<div class="tile"><div class="k">Tier 1 · DIY aggregator</div><p>DistroKid, CD Baby, TuneCore. Anyone uploads; you keep 100% or pay per release. No marketing.</p></div>
+<div class="tile"><div class="k">Tier 2 · Regional label services</div><p>SoSouth in Houston: distribution plus admin and clearance services, with roots in Houston rap going back to 2005 iTunes delivery. This is where Mike's push was bought.</p></div>
+<div class="tile"><div class="k">Tier 3 · Indie label + major-owned distributor</div><p>The Rap-A-Lot model: a Houston label keeps its masters and moves through a major's distribution arm, getting reach without giving up ownership.</p></div>
+<div class="tile"><div class="k">Tier 4 · Direct to stores</div><p>Your own DDEX feed to Spotify and other stores. Needs a DDEX Party ID and a catalog big enough for stores to sign you. That's the end goal, not the start.</p></div>
+</div>
+<p class="sub" style="margin-top:12px"><b>Local winners:</b> Rap-A-Lot (masters kept, major pipe rented), Swishahouse (a sound and a DJ network first, distribution second), and SoSouth (became the store that delivers Houston rap). In all three, the label owned a lane locally before it paid for reach.</p>
+</section>
+
+<section class="rack screws" id="setup"><h2>04 · Your setup — Mutants / BSE LLC</h2>
+<p class="sub">Live from Billo OS. Fix the red items first: they're stopping money right now.</p>
+<div class="grid g3" id="paperMeters" style="margin-bottom:12px"></div>
+<div class="filters" id="filters"></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Layer</th><th>Step</th><th>Who</th><th>Status</th></tr></thead><tbody id="setupRows"></tbody></table></div>
+</section>
+
+<section class="rack screws"><h2>05 · Duplicate the push — clean version</h2>
+<p class="sub">The same two lanes, built so the listeners stay and nothing breaks Spotify's rules. Spotify charges distributors a fee per track for flagrant fake streams and can strip plays.</p>
+<ol class="play">
+<li><b>Paperwork locked</b> (section 06) before upload. No splits, no release.</li>
+<li><b>Deliver 4+ weeks early</b> and pitch the single in Spotify for Artists so Release Radar and editorial can pick it up.</li>
+<li><b>Lane A · Spotify:</b> pitch real curators (SubmitHub/Groover style, pay for review, not placement). Never buy guaranteed streams.</li>
+<li><b>Lane B · YouTube:</b> run the video as an ad aimed at Houston and the Southern trap cluster his radio pulled. Watch cost per view and likes per 100 views.</li>
+<li><b>Catch the listeners:</b> pre-save, follow button, a show date, the next single within 6 weeks. Mike's push died here: no follow-up release.</li>
+<li><b>Track it here:</b> add the song to the Record Tracker. Break-even line and push detector run hourly.</li>
+</ol></section>
+
+<section class="rack screws printme" id="papers"><h2>06 · Paperwork set</h2>
+<p class="sub">Every song needs these before it goes to a distributor. Open one, fill it in, and print or save it as a PDF. All are drafts for Seth Goldstein to review before anyone signs. Payment methods: PayPal, Zelle, check or ACH.</p>
+<div id="tplBtns"></div>
+
+<div class="tpl" id="t-split"><h3>Split Sheet</h3><div class="note">DRAFT · Seth Goldstein reviews before signing</div>
+<p>Song title: <span class="blank"></span> &nbsp; Date written: <span class="blank"></span></p>
+<p>Artist(s): <span class="blank"></span> &nbsp; Studio / session: <span class="blank"></span></p>
+<p>Samples or interpolations used: ☐ None ☐ Yes (attach clearance) <span class="blank"></span></p>
+<table><tr><th>Writer (legal name)</th><th>Role</th><th>Writer %</th><th>PRO</th><th>IPI #</th><th>Publisher + IPI</th></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>Writer shares must total 100%. Each signer confirms the shares above and agrees each party may register its own share with its PRO and The MLC.</p>
+<div class="sig"><div>Signature / date</div><div>Signature / date</div><div>Signature / date</div><div>Signature / date</div></div></div>
+
+<div class="tpl" id="t-prod"><h3>Producer Agreement — key terms</h3><div class="note">DRAFT · Seth Goldstein reviews before signing</div>
+<p>Producer: <span class="blank"></span> &nbsp; Beat/track title: <span class="blank"></span></p>
+<p>Deal type: ☐ Exclusive purchase ☐ Lease (non-exclusive) ☐ Work for hire &nbsp; Fee: $<span class="blank" style="min-width:80px"></span></p>
+<p>Master ownership: Billy Sorrells Entertainment LLC. Producer royalty: <span class="blank" style="min-width:60px"></span> points on net master income, paid after recoupment ☐ / from first dollar ☐.</p>
+<p>Producer songwriting share (goes on the split sheet): <span class="blank" style="min-width:60px"></span>% &nbsp; Producer SoundExchange LOD: ☐ Yes <span class="blank" style="min-width:60px"></span>%</p>
+<p>Producer confirms the beat contains no uncleared samples, or lists them: <span class="blank"></span></p>
+<p>Credit: "Produced by <span class="blank"></span>". Stem and session files delivered: ☐ Yes.</p>
+<p>Payment by PayPal, Zelle, check or ACH.</p>
+<div class="sig"><div>Producer signature / date</div><div>BSE LLC signature / date</div></div></div>
+
+<div class="tpl" id="t-feat"><h3>Featured Artist Release</h3><div class="note">DRAFT · Seth Goldstein reviews before signing</div>
+<p>Featured artist (legal + stage name): <span class="blank"></span> &nbsp; Song: <span class="blank"></span></p>
+<p>Feature fee: $<span class="blank" style="min-width:80px"></span> ☐ none. Master royalty: <span class="blank" style="min-width:60px"></span> points ☐ none. Writing share on split sheet: <span class="blank" style="min-width:60px"></span>%</p>
+<p>The artist grants BSE LLC the right to release, distribute and promote the recording and to use the artist's name, likeness and bio for it. Their label (if any) consents: <span class="blank"></span></p>
+<p>Credit format: "<span class="blank"></span> (feat. <span class="blank"></span>)". SoundExchange: featured artist share claimed by the artist directly.</p>
+<div class="sig"><div>Featured artist / date</div><div>BSE LLC / date</div></div></div>
+
+<div class="tpl" id="t-sample"><h3>Sample Clearance Request</h3><div class="note">DRAFT · send to both the master owner and the publisher · Seth reviews the license</div>
+<p>To (master owner): <span class="blank"></span> &nbsp; To (publisher): <span class="blank"></span></p>
+<p>Original song / artist / year: <span class="blank"></span></p>
+<p>Portion used: from <span class="blank" style="min-width:60px"></span> to <span class="blank" style="min-width:60px"></span>. Used as: ☐ loop ☐ chop ☐ vocal ☐ interpolation (re-played, song only)</p>
+<p>New song: <span class="blank"></span> by <span class="blank"></span>, release date <span class="blank"></span>. Uses: streaming, download, video, Content ID.</p>
+<p>Requesting: master use license fee/royalty <span class="blank"></span>; publishing share <span class="blank" style="min-width:60px"></span>%.</p></div>
+
+<div class="tpl" id="t-video"><h3>Video Crew Work-for-Hire + Release</h3><div class="note">DRAFT · Seth Goldstein reviews before signing</div>
+<p>Name / role: <span class="blank"></span> &nbsp; Project: <span class="blank"></span> &nbsp; Fee: $<span class="blank" style="min-width:80px"></span></p>
+<p>All footage, edits and project files are work made for hire owned by Billy Sorrells Entertainment LLC. The undersigned allows use of their name, image and voice as recorded, in the video and its promotion, in all media.</p>
+<p>Location (if property owner): address <span class="blank"></span>, permission to film on date <span class="blank"></span>.</p>
+<p>Payment by PayPal, Zelle, check or ACH.</p>
+<div class="sig"><div>Signature / date</div><div>BSE LLC / date</div></div></div>
+
+<div class="tpl" id="t-copy"><h3>Label Copy / Metadata Sheet</h3><div class="note">Fill one per release · this is what the distributor and SoundExchange read</div>
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td>Release title / type (single, EP, album)</td><td></td></tr><tr><td>Primary artist(s) exactly as on Spotify</td><td></td></tr>
+<tr><td>Label (℗ line)</td><td>Billy Sorrells Entertainment LLC</td></tr><tr><td>℗ year / © year</td><td></td></tr>
+<tr><td>UPC</td><td></td></tr><tr><td>Release date / pre-order date</td><td></td></tr>
+<tr><td>Track title · ISRC · duration · explicit?</td><td></td></tr><tr><td>Featured artists</td><td></td></tr>
+<tr><td>Writers + publishers + % (from split sheet)</td><td></td></tr><tr><td>ISWC (from BMI)</td><td></td></tr>
+<tr><td>Producer · mix engineer · mastering engineer</td><td></td></tr><tr><td>Genre / subgenre / language</td><td></td></tr>
+<tr><td>Cover art 3000×3000 cleared? Video ID?</td><td></td></tr><tr><td>Content ID on? Territories</td><td></td></tr>
+</table></div>
+</section>
+
+<p class="sub mono" style="color:var(--dim);font-size:12px">Sources: Spotify artist and track pages, YouTube, Deezer API, Wayback Machine, Spotify artificial-streaming policy, The MLC, SoundExchange, Spotify provider support, Texas Music Office directory. Data: Billo OS <span class="mono">public.distribution_desk()</span> and <span class="mono">public.record_tracker()</span>.</p>
+</main>
+<script>
+const BAKED=__DESK__;
+const SB='https://hnzekejoaamsnmtqtwie.supabase.co',KEY='sb_publishable_51ybFNizblfWMqL_qdekcg_kZT7nXHy';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=BAKED,filter='all';
+function render(){
+  document.getElementById('gen').textContent='Billo OS · updated '+new Date(D.generated_at).toLocaleString();
+  document.getElementById('findings').innerHTML=(D.findings||[]).map(f=>`<div class="find"><div class="t">${esc(f.topic)}</div><div>${esc(f.finding)}<div class="e">${esc(f.evidence)}</div></div><div class="grade g${f.grade}">${f.grade}</div></div>`).join('');
+  const p=D.paperwork||{},tot=p.songs||1;
+  document.getElementById('paperMeters').innerHTML=[['Split sheets signed',p.split_signed],['Producer agreements',p.producer],['ISRC on file',p.isrc],['MLC registered',p.mlc],['SoundExchange claimed',p.sx],['Ready to release',p.ready]].map(([k,v])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v||0}<span class="n"> / ${p.songs}</span></div><div class="meter"><i style="width:${(v||0)/tot*100}%"></i></div></div>`).join('');
+  const st=['all','blocked','check','todo','done'];
+  document.getElementById('filters').innerHTML=st.map(s=>`<button class="${s==filter?'on':''}" data-f="${s}">${s.toUpperCase()} ${s=='all'?D.setup.length:D.setup.filter(r=>r.status==s).length}</button>`).join('');
+  document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+  document.getElementById('setupRows').innerHTML=D.setup.filter(r=>filter=='all'||r.status==filter).map(r=>`<tr><td class="mono" style="color:var(--dim);font-size:12px">${esc(r.layer)}</td><td><b>${esc(r.step)}</b><div style="color:var(--dim);font-size:13px">${esc(r.note)}${r.link?` · <a href="${esc(r.link)}" target="_blank" rel="noopener">open</a>`:''}</div></td><td>${esc(r.who)}</td><td><span class="st s-${r.status}">${r.status}</span></td></tr>`).join('');
+}
+function timeline(){
+  const s=document.getElementById('tl'),x=d=>((new Date(d)-new Date('2023-01-01'))/(new Date('2024-01-01')-new Date('2023-01-01')))*960+20;
+  const ev=[['2023-01-30','Single out',14,'end'],['2023-02-06','Video up',30,'start'],['2023-02-09','152 views · push ON',90,'start'],['2023-04-10','Hot Boy EP',30,'start'],['2023-08-04','Push OFF',90,'start']];
+  let h=`<rect x="${x('2023-02-09')}" y="40" width="${x('2023-08-04')-x('2023-02-09')}" height="26" fill="#f2a93b" opacity=".22" rx="4"/><line x1="20" y1="53" x2="980" y2="53" stroke="#444"/>`;
+  ev.forEach(([d,l,y,a])=>{const X=x(d);h+=`<line x1="${X}" y1="${y<53?y+4:y-12}" x2="${X}" y2="53" stroke="#f2a93b"/><circle cx="${X}" cy="53" r="4" fill="#f2a93b"/><text x="${a=='end'?X-4:X+4}" y="${y}" text-anchor="${a}" fill="#ece9e2" font-size="12" font-family="JetBrains Mono">${l}</text>`});
+  ['Jan','Apr','Jul','Oct'].forEach((m,i)=>{h+=`<text x="${x('2023-'+String(1+i*3).padStart(2,'0')+'-01')}" y="114" fill="#8f8c85" font-size="11" font-family="JetBrains Mono">${m} 2023</text>`});
+  s.innerHTML=h;
+}
+const T=[['t-split','Split sheet'],['t-prod','Producer agreement'],['t-feat','Feature release'],['t-sample','Sample clearance'],['t-video','Video crew + release'],['t-copy','Label copy']];
+document.getElementById('tplBtns').innerHTML=T.map(([id,n])=>`<button class="btn" data-t="${id}">${n}</button>`).join('')+`<button class="btn" id="printT">PRINT OPEN FORM</button>`;
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tpl').forEach(t=>t.classList.toggle('on',t.id==b.dataset.t));});
+document.getElementById('printT').onclick=()=>window.print();
+timeline();render();
+fetch(SB+'/rest/v1/rpc/distribution_desk',{method:'POST',headers:{apikey:KEY,'content-type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.setup){D=j;render()}}).catch(()=>{});
+</script>
+</body></html>
