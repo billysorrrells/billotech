@@ -1,7 +1,10 @@
 import json, sys
 sys.path.insert(0,'/home/claude/b442')
-from steps import STEPS, B
-data=[dict(b=b,t=t,h=h,img=i,tools=tl,chk=c) for (b,t,h,n,i,tl,c) in STEPS]
+from steps import STEPS, B, REAL, PARTS, CAP, SM
+def R(k):
+    full='../img/'+k+'.jpg'; disp=('../img/'+k+'-sm.jpg') if k.startswith(SM) else full
+    return dict(s=disp,z=full,c=CAP[k])
+data=[dict(b=b,t=t,h=h,img=i,tools=tl,chk=c,real=[R(k) for k in REAL[j]],parts=PARTS[j]) for j,(b,t,h,n,i,tl,c) in enumerate(STEPS)]
 html=r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wire It Up &amp; Fire It · step by step · 1972 Olds 442 | Billo Garage</title>
 <meta name="description" content="Billy Sorrells' 1972 Olds 442: battery, HEI power, plug wires, vacuum hoses and first start, one step at a time with the book page, his own engine bay photo and a voice for every step.">
@@ -29,11 +32,21 @@ a{color:#7DF7D8}
 .main{padding:14px}
 .kick{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:600 11px/1 "JetBrains Mono",monospace;color:#2DD6AE;letter-spacing:.1em;text-transform:uppercase}
 h1.st{margin:8px 0 12px!important;font:900 clamp(24px,5vw,36px)/1.05 "Archivo",sans-serif!important;font-stretch:115%}
-.pics{display:grid;gap:10px;grid-template-columns:1fr}
-.pics.two{grid-template-columns:1fr 1fr}@media(max-width:620px){.pics.two{grid-template-columns:1fr}}
+.pics{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pics figure.real{border-color:rgba(139,108,255,.45)}.pics figure.real figcaption{color:#cbbcff;border-color:rgba(139,108,255,.5)}
+.pics figure.lead{grid-column:1/-1}.pics figure.lead img{max-height:56vh}
+.pics img{aspect-ratio:auto}
+.sec{margin:16px 0 8px;font:700 10px/1 "Archivo",sans-serif;font-stretch:118%;letter-spacing:.2em;text-transform:uppercase;color:#7B8791;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sec a{color:#7DF7D8;text-decoration:none;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:none}
+.m3d{position:relative;height:min(52vh,460px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#0c1a17,#020605 70%);border:1px solid #0E2A25}
+.m3d canvas{display:block;width:100%;height:100%}
+.m3d .ld{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:600 13px/1.5 "Inter",sans-serif;color:#DEEAE6}
+.m3d .ld button{margin-top:8px}
+.m3d .hint{position:absolute;right:10px;bottom:8px;font:500 10.5px/1 "JetBrains Mono",monospace;color:#7B8791;pointer-events:none}
+.lit{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lit span{font:600 11.5px/1 "Inter",sans-serif;padding:6px 8px;border-radius:7px;background:rgba(45,214,174,.12);border:1px solid rgba(45,214,174,.4);color:#7DF7D8;cursor:pointer}
 .pics figure{margin:0;background:#020605;border:1px solid #0E2A25;border-radius:12px;overflow:hidden;position:relative;cursor:zoom-in}
 .pics img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;background:#020605}
-.pics figcaption{position:absolute;left:8px;bottom:8px;font:700 9.5px/1 "Archivo",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:rgba(2,6,5,.85);color:#7DF7D8;padding:5px 7px;border-radius:5px;border:1px solid rgba(45,214,174,.35)}
+.pics figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);font:700 9.5px/1 "Archivo",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:rgba(2,6,5,.85);color:#7DF7D8;padding:5px 7px;border-radius:5px;border:1px solid rgba(45,214,174,.35)}
 .voice{display:flex;align-items:center;gap:12px;margin:14px 0;padding:10px 12px;border-radius:12px;background:#020605;border:1px solid #0E2A25}
 .play{flex:0 0 54px;height:54px;border-radius:50%;border:2px solid #2DD6AE;background:radial-gradient(circle,#0f3a31,#020605);color:#7DF7D8;font-size:20px;cursor:pointer;box-shadow:0 0 18px rgba(45,214,174,.35)}
 .play.on{background:#2DD6AE;color:#021410}
@@ -64,12 +77,18 @@ h1.st{margin:8px 0 12px!important;font:900 clamp(24px,5vw,36px)/1.05 "Archivo",s
 <main class="main plate">
 <div class="kick"><span id="kb"></span><span id="kn"></span></div>
 <h1 class="st" id="st"></h1>
-<div class="pics" id="pics"></div>
 <div class="voice"><button class="play" id="pl" aria-label="Play this step">▶</button>
 <div class="vbody"><div class="lab">Voice for this step</div><div class="scrub" id="scr"><i id="sbar"></i></div><div class="tm" id="tm">0:00</div></div>
 <label class="auto"><input type="checkbox" id="auto"> Auto-next</label></div>
 <div class="txt" id="tx"></div>
 <div class="chips" id="chips"></div>
+<div class="sec"><span>Your car · your photos</span></div>
+<div class="pics" id="real"></div>
+<div class="sec"><span>The book + marked-up maps</span></div>
+<div class="pics" id="pics"></div>
+<div class="sec"><span>On the 3D model of your engine bay</span><a id="open3d" href="../world/">Open full 3D ›</a></div>
+<div class="m3d" id="m3d"><canvas id="cv"></canvas><div class="ld" id="ld"><div>Your 442's engine bay in 3D (inches, built from the books)<br><button class="btn go" id="load3d">Show it in 3D</button></div></div><div class="hint">Drag to turn · pinch to zoom</div></div>
+<div class="lit" id="lit"></div>
 <div class="foot">Book pages: 1972 Oldsmobile Chassis Service / Assembly Manual, 1972 GM wiring pages, Chilton, Holley 0-80457S manual. Photos: Billy's own engine bay. Full guide: <a href="../guides/442_Wire_It_Up_and_Fire_It.pdf">PDF</a> · <a href="../guides/442_Wire_It_Up_and_Fire_It_voice.mp3">full 18-min voice track</a>.</div>
 </main></div></div>
 <div class="nav"><div class="in"><button class="btn" id="pv">‹ Back</button><button class="btn dn" id="dn">✓ Done</button><button class="btn go" id="nx">Next step ›</button></div></div>
@@ -88,8 +107,10 @@ h+=`<button class="si${i===cur?' on':''}${done[i]?' done':''}" data-i="${i}"><b>
 $('side').querySelectorAll('.si').forEach(e=>e.onclick=()=>go(+e.dataset.i,true))}
 function go(i,play){cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];
 $('kb').textContent=(s.b?'Block '+s.b+' · ':'')+B[s.b];$('kn').textContent='Step '+(cur+1)+' of '+S.length;$('st').textContent=s.t;
-$('pics').className='pics'+(s.img.length>1?' two':'');$('pics').innerHTML=s.img.map(f=>`<figure><img src="img/${f}" alt="${lab(f)}: ${s.t}" loading="lazy"><figcaption>${lab(f)}</figcaption></figure>`).join('');
-$('pics').querySelectorAll('img').forEach(im=>im.parentNode.onclick=()=>{$('zm').querySelector('img').src=im.src;$('zm').classList.add('on')});
+$('real').innerHTML=s.real.map((r,k)=>`<figure class="real${k===0?' lead':''}" data-z="${r.z}"><img src="${r.s}" alt="${r.c}" loading="lazy"><figcaption>📷 ${r.c}</figcaption></figure>`).join('');
+$('pics').innerHTML=s.img.map(f=>`<figure data-z="img/${f}"><img src="img/${f}" alt="${lab(f)}: ${s.t}" loading="lazy"><figcaption>${lab(f)}</figcaption></figure>`).join('');
+document.querySelectorAll('#real figure,#pics figure').forEach(fg=>fg.onclick=()=>{$('zm').querySelector('img').src=fg.dataset.z;$('zm').classList.add('on')});
+$('open3d').href='../world/#part='+encodeURIComponent(s.parts[0]);lit3d(s.parts);
 $('tx').innerHTML=s.h;
 $('chips').innerHTML=(s.tools?`<div class="chip tool"><i>Tools</i>${s.tools}</div>`:'')+(s.chk?`<div class="chip chk"><i>Check</i>${s.chk}</div>`:'');
 $('pv').disabled=cur===0;$('nx').textContent=cur===S.length-1?'Finished ✓':'Next step ›';$('dn').classList.toggle('on',!!done[cur]);
@@ -109,6 +130,35 @@ $('nx').onclick=()=>{done[cur]=1;go(cur+1,!au.paused||$('auto').checked)};
 $('dn').onclick=()=>{done[cur]?delete done[cur]:done[cur]=1;go(cur,false)};
 $('zm').onclick=()=>$('zm').classList.remove('on');
 document.onkeydown=e=>{if(e.key==='ArrowRight')$('nx').click();if(e.key==='ArrowLeft')$('pv').click();if(e.key===' '&&e.target.tagName!=='INPUT'){e.preventDefault();$('pl').click()}};
+let T=null,names={};
+function lit3d(ids){
+  $('lit').innerHTML=ids.map(i=>`<span data-p="${i}">${names[i]||i.replace(/_/g,' ')}</span>`).join('');
+  $('lit').querySelectorAll('span').forEach(e=>e.onclick=()=>location.href='../world/#part='+encodeURIComponent(e.dataset.p));
+  if(T)T.show(ids)}
+fetch('../world/world_report.json').then(r=>r.json()).then(j=>{j.parts.forEach(p=>names[p.id]=p.name);lit3d(S[cur].parts)}).catch(()=>{});
+function load3d(){if(T||window.__l3)return;window.__l3=1;$('ld').innerHTML='<div>Loading your engine bay…</div>';
+ const add=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+ add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').then(()=>Promise.all([add('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js'),add('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js')])).then(()=>{
+  const cv=$('cv'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=THREE.sRGBEncoding;
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.005,100);
+  sc.add(new THREE.HemisphereLight(0xdff7ef,0x0b0d10,1.1));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(20,40,30);sc.add(dl);
+  const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=false;
+  const draw=()=>R.render(sc,cam);ctl.addEventListener('change',draw);
+  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()};addEventListener('resize',size);
+  new THREE.GLTFLoader().load('../world/world_skinned.glb',g=>{sc.add(g.scene);const meshes=[];
+   g.scene.traverse(o=>{if(/^fig27_/.test(o.name))o.visible=false;if(o.isMesh){o.material=o.material.clone();o.userData.base=o.material.color.clone();meshes.push(o)}});
+   const owner=o=>{while(o&&o.parent&&!names[o.name]&&o.parent!==g.scene)o=o.parent;return o.name};
+   $('ld').remove();size();
+   T={show(ids){const set=new Set(ids),box=new THREE.Box3();let hit=false;
+     meshes.forEach(m=>{let o=m,on=false;while(o){if(set.has(o.name)){on=true;break}o=o.parent}
+      const mt=m.material;if(on){mt.transparent=false;mt.opacity=1;mt.color.copy(m.userData.base);mt.emissive&&mt.emissive.set(0x1fbf98);mt.emissiveIntensity=.55;box.expandByObject(m);hit=true}
+      else{mt.transparent=true;mt.opacity=.13;mt.color.set(0x7b8791);mt.emissive&&mt.emissive.set(0x000000);mt.depthWrite=false}});
+     if(!hit)box.setFromObject(g.scene);const c=box.getCenter(new THREE.Vector3()),r=Math.max(.35,box.getSize(new THREE.Vector3()).length()*1.15);
+     ctl.target.copy(c);cam.position.set(c.x+r*.35,c.y+r*.75,c.z+r*1.25);cam.near=.005;cam.far=100;cam.updateProjectionMatrix();ctl.update();draw()}};
+   T.show(S[cur].parts)},undefined,()=>{const l=document.createElement('div');l.className='ld';l.textContent='3D model did not load. Open the full 3D page instead.';$('m3d').appendChild(l)})
+ }).catch(()=>{$('ld').innerHTML='<div>3D could not load here.</div>'})}
+$('load3d').onclick=load3d;
+if(innerWidth>860)setTimeout(load3d,700);
 go(cur,false);
 </script></body></html>'''
 html=html.replace('__B__',json.dumps(B)).replace('__S__',json.dumps(data))
