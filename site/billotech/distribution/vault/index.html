@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Vault · Specials, Films & Slate · BSE Distribution</title>
+<meta name="description" content="Every special, film and documentary on Billy Sorrells' 20TB drive, ranked into a release slate, with the Tubi and Filmhub path for each.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#040506;--pl:#111418;--pl2:#0B0D10;--ed:#20262C;--tx:#EEF4F2;--t2:rgba(222,234,230,.66);--t3:rgba(222,234,230,.42);--eng:#7B8791;--teal:#2DD6AE;--th:#7DF7D8;--vi:#8B6CFF;--bl:#4C86FF;--bad:#FF4D5E;--warn:#FFB547;--gold:#E8C26A;--D:'Archivo',system-ui,sans-serif;--S:'Inter',system-ui,sans-serif;--M:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 var(--S)}a{color:var(--th)}
+.wrap{max-width:1280px;margin:0 auto;padding:14px 14px 60px}
+.plate{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.25)),var(--pl);border:1px solid var(--ed);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);padding:14px}
+.eng{font:700 10px/1 var(--D);font-stretch:118%;letter-spacing:.2em;text-transform:uppercase;color:var(--eng)}
+.hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:4px 2px 14px}
+.brand{display:flex;gap:12px;align-items:center}.badge{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--gold);color:var(--gold);font:800 13px/1 var(--D);background:radial-gradient(circle,#1d1606,#040506)}
+.word{font:900 clamp(20px,5vw,32px)/1 var(--D);font-stretch:122%;letter-spacing:.03em}.word b{font-size:.5em;margin-left:8px;padding:3px 8px;border:2px solid var(--gold);border-radius:6px;color:var(--gold);letter-spacing:.12em;vertical-align:middle}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{font:600 12px/1 var(--S);padding:9px 11px;border-radius:9px;border:1px solid var(--ed);background:var(--pl2);color:var(--t2);text-decoration:none}
+.grid{display:grid;gap:12px}.grid>*{min-width:0}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+@media(max-width:980px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+.kpi .n{font:800 clamp(24px,4.4vw,36px)/1 var(--D);font-stretch:112%;margin-top:10px}.kpi .s{font:500 12px/1.3 var(--S);color:var(--t2);margin-top:6px}
+h2{margin:0 0 10px;font:800 17px/1.2 var(--D);font-stretch:112%;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}h2 small{font:500 11px/1 var(--M);color:var(--eng)}
+section{margin-top:12px}
+.lede{font:500 15px/1.55 var(--S);color:var(--t2);max-width:900px;margin:0}
+.lede b{color:var(--tx)}
+/* slate */
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.fl button{font:600 12px/1 var(--S);padding:8px 10px;border-radius:8px;border:1px solid var(--ed);background:var(--pl2);color:var(--t2);cursor:pointer}.fl button.on{border-color:var(--gold);color:var(--gold)}
+.slate{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.sc{background:var(--pl2);border:1px solid var(--ed);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px;position:relative}
+.sc.top{border-color:rgba(232,194,106,.5);box-shadow:0 0 0 1px rgba(232,194,106,.15),0 10px 40px -20px rgba(232,194,106,.5)}
+.sc .rk{position:absolute;right:12px;top:10px;font:900 30px/1 var(--D);color:rgba(232,194,106,.22)}
+.tier{align-self:flex-start;font:800 9.5px/1 var(--D);letter-spacing:.16em;text-transform:uppercase;padding:5px 7px;border-radius:5px;border:1px solid var(--ed);color:var(--eng)}
+.tier.ready{border-color:rgba(45,214,174,.6);color:var(--th)}.tier.flag{border-color:rgba(232,194,106,.7);color:var(--gold)}.tier.film{border-color:rgba(139,108,255,.6);color:#cbbcff}.tier.pack{border-color:rgba(76,134,255,.6);color:#a9c4ff}
+.sc h3{margin:0;font:900 21px/1.1 var(--D);font-stretch:115%;padding-right:40px}
+.sc .fm{font:600 11px/1.3 var(--M);color:var(--eng)}
+.sc .lg{font:italic 500 14px/1.45 Georgia,serif;color:var(--tx)}
+.sc .ey{font:500 12.5px/1.45 var(--S);color:var(--t2)}.sc .ey b{color:var(--gold);font-weight:700}
+.gold{font:500 12.5px/1.45 var(--S);color:#f3dfae;background:rgba(232,194,106,.07);border:1px dashed rgba(232,194,106,.35);border-radius:9px;padding:8px 10px}
+.gold b{font:800 9.5px/1 var(--D);letter-spacing:.16em;color:var(--gold);display:block;margin-bottom:4px}
+.rb{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center}.rb .tr{height:7px;border-radius:4px;background:#13201d;overflow:hidden}.rb .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}.rb span{font:700 12px/1 var(--M);text-align:right}
+.mv{font:600 12.5px/1.4 var(--S);padding:8px 10px;border-radius:9px;background:rgba(45,214,174,.07);border:1px solid rgba(45,214,174,.3)}.mv small{display:block;font:700 9px/1 var(--D);letter-spacing:.16em;color:var(--th);margin-bottom:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font:500 11.5px/1.3 var(--S);color:var(--t2)}.meta span{padding:4px 7px;border-radius:6px;background:#0d1114;border:1px solid var(--ed)}.meta span.h{border-color:rgba(255,77,94,.35);color:#ffb3ba}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips a{font:600 10.5px/1 var(--M);padding:5px 7px;border-radius:6px;border:1px solid var(--ed);color:var(--t2);text-decoration:none}
+/* vault */
+.vt{width:100%;border-collapse:collapse;font:500 12.5px/1.35 var(--S)}
+.vt th{font:700 9.5px/1 var(--D);letter-spacing:.14em;text-transform:uppercase;color:var(--eng);text-align:left;padding:8px 8px;border-bottom:1px solid var(--ed);position:sticky;top:0;background:var(--pl)}
+.vt td{padding:9px 8px;border-bottom:1px solid #161b20;vertical-align:top}
+.vt tr:target{background:rgba(232,194,106,.08)}
+.vt .t{font-weight:700}.vt .n{font:500 11.5px/1.35 var(--S);color:var(--t3);margin-top:2px}
+.gb{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;min-width:150px}.gb b{font:700 12px/1 var(--M);text-align:right}.gb .tr{height:8px;border-radius:4px;background:#13201d;overflow:hidden}.gb .tr i{display:block;height:100%;background:linear-gradient(90deg,#1c6b58,var(--teal))}
+.st{display:inline-block;font:700 9.5px/1 var(--D);letter-spacing:.12em;text-transform:uppercase;padding:5px 7px;border-radius:5px;white-space:nowrap}
+.st.ed{background:rgba(45,214,174,.14);color:var(--th)}.st.raw{background:rgba(255,181,71,.12);color:#ffcf85}.st.part{background:rgba(123,135,145,.15);color:#b9c3cb}
+.fin{font:500 11px/1.4 var(--M);color:var(--t2);margin-top:4px}
+.scroll{overflow-x:auto;max-height:720px;overflow-y:auto;border-radius:10px}
+.kind{font:600 10.5px/1 var(--M);color:var(--eng)}
+/* path */
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:s}@media(max-width:900px){.path{grid-template-columns:1fr 1fr}}
+.path div{background:var(--pl2);border:1px solid var(--ed);border-radius:11px;padding:10px;counter-increment:s;font:500 12.5px/1.45 var(--S);color:var(--t2)}
+.path div::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#021410;font:800 12px/1 var(--D);margin-bottom:8px}
+.path b{color:var(--tx);display:block;margin-bottom:3px}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:900px){.lanes{grid-template-columns:1fr}}
+.lane{background:var(--pl2);border:1px solid var(--ed);border-radius:12px;padding:12px;font:500 12.5px/1.5 var(--S);color:var(--t2)}.lane h4{margin:0 0 6px;font:800 14px/1.2 var(--D);color:var(--tx)}
+.dev{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.dv{background:var(--pl2);border:1px solid var(--ed);border-radius:10px;padding:9px 10px;font:500 12px/1.4 var(--S);color:var(--t2)}.dv b{color:var(--tx);display:block;font:700 12.5px/1.3 var(--M)}
+.dv i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#3a434b}.dv.on i{background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.foot{margin-top:18px;font:500 11.5px/1.5 var(--S);color:var(--t3)}
+.err{color:#ffb3ba}
+</style></head><body><div class="wrap">
+<div class="hd"><div class="brand"><div class="badge">BSE</div><div><div class="eng">BilloTech · Distribution</div><div class="word">THE VAULT<b>SLATE</b></div></div></div>
+<div class="nav"><a href="../">← Distribution Center</a><a href="../dirty-sexy-funny/">DSF release kit</a><a href="#slate">Slate</a><a href="#vault">Vault</a><a href="#tubi">Get it on Tubi</a></div></div>
+
+<div class="plate"><div class="eng" style="margin-bottom:8px">What's on the drive</div>
+<p class="lede">The 20TB drive holds <b id="l-tb">—</b> of video across <b id="l-n">—</b> clips. Most people look for "the special". The producer looks at the <b>green room, the drive to the gig, the kids at the game, the house B-roll</b>. That footage turns a special into a movie and ten club nights into a season. The slate below ranks every finished cut and raw shoot from <b>ship it this month</b> to <b>build the flagship</b>.</p></div>
+
+<section class="grid g4" id="kpis"></section>
+
+<section class="plate" id="slate"><h2>The slate <small>ranked · producer's eye</small></h2>
+<div class="fl" id="sf"></div><div class="slate" id="sl"><div class="eng">Loading from Billo OS…</div></div></section>
+
+<section class="plate" id="vault"><h2>The vault <small id="vref">20TB drive · by project</small></h2>
+<div class="fl" id="vf"></div>
+<div class="scroll"><table class="vt"><thead><tr><th>Project</th><th>Status</th><th>Video on drive</th><th>Clips / cams</th><th>Shot</th><th>Lane</th></tr></thead><tbody id="vb"></tbody></table></div>
+<div class="foot" id="priv"></div></section>
+
+<section class="plate" id="tubi"><h2>Getting the specials on Tubi <small>outbound lanes · nothing sent yet</small></h2>
+<div class="lanes">
+<div class="lane"><h4>Lane 1 · Filmhub → Tubi</h4>The fastest door for one comic with a stack of specials. Filmhub is a marketplace that delivers titles to streaming services, and <b>Tubi is one of its partners</b>. Use it for: Back to Black, Chicago Improv, Seattle, Roast, Bet It All. The <a href="../dirty-sexy-funny/#f10">Filmhub delivery checklist</a> is already built in the DSF kit.</div>
+<div class="lane"><h4>Lane 2 · Tubi direct (content partner)</h4>For the <b>Club Tapes season</b> and the docs. Tubi asks partners to send new titles to their partnerships contact for selection, using its <b>avails template</b>. Once titles are picked, complete packages go through its delivery portal. Anything not up to spec has to be redone through their post vendor, so QC first.</div>
+<div class="lane"><h4>Lane 3 · Tubi Creator Portal</h4>A self-serve upload portal for Tubi's <b>approved creators</b>: upload, manage metadata and see earnings. You have to be invited, so the YouTube numbers and a clean slate page (this one) are the pitch for getting in.</div>
+</div>
+<h2 style="margin-top:14px">The release path for every title <small>same 5 steps</small></h2>
+<div class="path">
+<div><b>Lock the cut</b>Pick the master file from the vault and log it as the master in Billo OS.</div>
+<div><b>QC</b>Loudness, black frames, captions (SRT from our Whisper pipeline), no un-cleared music.</div>
+<div><b>Paper</b>Chain of title, venue release, performer releases, music cue sheet. Forms are in the DSF kit; Seth Goldstein reviews.</div>
+<div><b>Package</b>Poster and key art from real stills, 16:9 + 2:3 + 1:1, synopsis, genre, rating, trailer.</div>
+<div><b>Deliver + launch</b>Filmhub or Tubi portal. YouTube premiere of the cold open, then 10 clips into the posting calendar.</div>
+</div></section>
+
+<section class="plate"><h2>Every drive we can see <small>Tailscale · checked today</small></h2>
+<div class="dev" id="dev"></div>
+<div class="foot">The 20TB drive isn't plugged into any machine that's online right now. The vault is built from the full file index taken 11 Dec 2026 (245,285 files), which is stored in Billo OS. Homelab shares files but shows no guest shares, so its drives need a login or the indexer run there.</div></section>
+
+<div class="foot">Live from Billo OS · <span id="ts"></span> · Rights notes are flags for Seth Goldstein, not legal advice. Client footage (other comics' weekends) and private family footage are counted but not listed here.</div>
+</div>
+<script>
+const SB='https://hnzekejoaamsnmtqtwie.supabase.co/rest/v1/rpc/',KEY='sb_publishable_51ybFNizblfWMqL_qdekcg_kZT7nXHy';
+const $=s=>document.querySelector(s),esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEV=[['emfs-mac-mini','macOS','on','This relay. Internal disk only, no 20TB.'],['billys-macbook-pro','macOS','on','Online. No file share open.'],['homelab','macOS','on','Online. SMB + SSH open; needs a login.'],['desktop-hfup1ci','Windows','off','Seen 1 min ago'],['hookahsandash','Windows','off','Seen 20 h ago'],['blahirs-macbook-pro','macOS','off','Seen 8 h ago'],['lordvader','Windows','off','Seen 23 days ago'],['laptop-m48f32fq','Windows','off','Seen 28 days ago'],['grokbot-box','Linux','off','Seen 66 days ago'],['desktop-rs892l2','Windows','off','Seen 165 days ago']];
+$('#dev').innerHTML=DEV.map(d=>`<div class="dv ${d[2]}"><b><i></i>${d[0]}</b>${d[1]} · ${d[3]}</div>`).join('');
+const tierCls=t=>/Ready/.test(t)?'ready':/Flag/.test(t)?'flag':/Film/.test(t)?'film':'pack';
+fetch(SB+'distribution_vault',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(d=>{
+ const P=d.projects||[],S=d.slate||[],dr=d.drive||{},vb=(dr.category_bytes||{}).video||0,vc=(dr.category_counts||{}).video||0;
+ const byId=Object.fromEntries(P.map(p=>[p.project,p]));
+ $('#l-tb').textContent=(vb/1e12).toFixed(1)+' TB';$('#l-n').textContent=vc.toLocaleString();
+ const mine=P.filter(p=>p.kind!=='client'),edited=mine.filter(p=>/edited/.test(p.status)).length,gb=mine.reduce((a,p)=>a+ +p.video_gb,0),ready=S.filter(s=>/Ready/.test(s.tier)).length;
+ $('#kpis').innerHTML=[[ (gb/1000).toFixed(1)+' TB','Your footage','In '+mine.length+' projects · some folders overlap'],[edited,'Have an edited file','A cut or export already on the drive'],[ready,'Ready to ship','Need QC + paperwork, no new shoot'],[S.length,'Titles on the slate','Specials, series, films, docs']].map(k=>`<div class="plate kpi"><div class="eng">${k[1]}</div><div class="n">${k[0]}</div><div class="s">${k[2]}</div></div>`).join('');
+ const tiers=['All',...new Set(S.map(s=>s.tier.replace(/ —.*/,'')))];let tf='All';
+ const drawS=()=>{$('#sl').innerHTML=S.filter(s=>tf==='All'||s.tier.startsWith(tf)).map(s=>`<article class="sc ${s.rank<=1||/Flag/.test(s.tier)?'top':''}"><div class="rk">${s.rank===0?'★':'#'+s.rank}</div>
+ <span class="tier ${tierCls(s.tier)}">${esc(s.tier)}</span><h3>${esc(s.title)}</h3><div class="fm">${esc(s.format)}</div>
+ <div class="lg">“${esc(s.logline)}”</div><div class="ey"><b>The eye · </b>${esc(s.the_eye)}</div>
+ ${s.hidden_gold?`<div class="gold"><b>WHAT PEOPLE SKIP OVER</b>${esc(s.hidden_gold)}</div>`:''}
+ <div class="rb"><div class="tr"><i style="width:${s.ready_pct}%"></i></div><span>${s.ready_pct}%</span></div>
+ <div class="mv"><small>FIRST MOVE</small>${esc(s.first_move)}</div>
+ <div class="meta"><span>→ ${esc(s.outlet)}</span>${s.holes?`<span class="h">Hole: ${esc(s.holes)}</span>`:''}</div>
+ ${s.built_from?`<div class="chips">${s.built_from.map(b=>byId[b]?`<a href="#v-${b}">${esc(byId[b].project)} · ${Math.round(byId[b].video_gb)} GB</a>`:'').join('')}</div>`:''}</article>`).join('');};
+ $('#sf').innerHTML=tiers.map(t=>`<button class="${t===tf?'on':''}">${t}</button>`).join('');
+ $('#sf').onclick=e=>{if(e.target.tagName!=='BUTTON')return;tf=e.target.textContent;[...$('#sf').children].forEach(b=>b.classList.toggle('on',b===e.target));drawS();};drawS();
+ const max=Math.max(...mine.map(p=>+p.video_gb));let kf='All';
+ const kinds=['All','special','movie','documentary','series'];
+ const drawV=()=>{$('#vb').innerHTML=P.filter(p=>kf==='All'||p.kind===kf).sort((a,b)=>b.video_gb-a.video_gb).map(p=>{const st=/edited/.test(p.status)?'ed':/raw multicam/.test(p.status)?'raw':'part';
+  return `<tr id="v-${p.project}"><td><div class="t">${esc(p.title)}</div><div class="kind">${esc(p.kind)} · ${esc(p.owner)}</div>${p.note?`<div class="n">${esc(p.note)}</div>`:''}${p.finished&&p.finished.length?`<div class="fin">▶ ${p.finished.slice(0,3).map(f=>esc(f.name)+' ('+f.gb+' GB)').join('<br>▶ ')}</div>`:''}</td>
+  <td><span class="st ${st}">${esc(p.status)}</span></td><td><div class="gb"><b>${Math.round(p.video_gb).toLocaleString()} GB</b><div class="tr"><i style="width:${Math.min(100,p.video_gb/max*100)}%"></i></div></div></td>
+  <td>${(p.videos||0).toLocaleString()} clips<div class="n">${p.cams||0} folders</div></td><td style="white-space:nowrap">${(p.last_mtime||'').slice(0,4)}</td><td>${esc(p.lane||'')}</td></tr>`}).join('');};
+ $('#vf').innerHTML=kinds.map(k=>`<button class="${k===kf?'on':''}">${k}</button>`).join('');
+ $('#vf').onclick=e=>{if(e.target.tagName!=='BUTTON')return;kf=e.target.textContent;[...$('#vf').children].forEach(b=>b.classList.toggle('on',b===e.target));drawV();};drawV();
+ if(d.private)$('#priv').textContent=`Not listed: ${d.private.projects} private groups (client comics' footage, family footage), ${Math.round(d.private.gb).toLocaleString()} GB.`;
+ $('#ts').textContent='refreshed '+new Date(d.refreshed).toLocaleString();
+}).catch(e=>{$('#sl').innerHTML='<div class="err">Couldn\'t reach Billo OS: '+esc(e.message)+'</div>'});
+</script></body></html>
