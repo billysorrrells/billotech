@@ -71,11 +71,34 @@ table{width:100%;border-collapse:collapse;font:500 12.5px/1.35 var(--S)}th{font:
 .donut{display:flex;gap:14px;align-items:center}.donut svg{flex:0 0 130px}
 .nav{display:flex;flex-wrap:wrap;gap:8px}.nav a{font:600 12px/1 var(--S);text-decoration:none;padding:9px 11px;border-radius:9px;border:1px solid var(--ed);background:var(--pl2);color:var(--t2)}
 .err{color:#ff8a95;font:600 13px var(--S)}
+
+.sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.spc{background:var(--pl2);border:1px solid var(--ed);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.spc.top{border-color:rgba(45,214,174,.6);box-shadow:0 0 0 1px rgba(45,214,174,.25),0 0 30px rgba(45,214,174,.08)}
+.spc .im{position:relative;aspect-ratio:16/9;background:radial-gradient(circle,#1a1240,#020605);display:grid;place-items:center}.spc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.spc .rk{position:absolute;left:8px;top:8px;font:900 18px/1 var(--D);background:rgba(2,6,5,.85);padding:6px 9px;border-radius:7px;color:var(--th)}
+.spc .st{position:absolute;right:8px;top:8px;font:800 9px/1 var(--D);letter-spacing:.14em;padding:5px 7px;border-radius:5px;text-transform:uppercase}
+.st.unreleased{background:var(--vi);color:#fff}.st.released{background:#1c6b58;color:#dffcf4}
+.spc .bd{padding:10px 11px;display:flex;flex-direction:column;gap:7px}.spc h3{margin:0;font:800 15px/1.2 var(--D)}
+.spc .mt{font:500 11.5px/1.3 var(--M);color:var(--eng)}.spc .v{font:500 12.5px/1.45 var(--S);color:var(--t2)}
+.sc{display:grid;grid-template-columns:58px 1fr 30px;gap:6px;align-items:center;font:600 10px/1 var(--M);color:var(--eng)}.sc .tr{height:6px;border-radius:3px;background:#13201d;overflow:hidden}.sc .tr i{display:block;height:100%}
+.lane{font:700 12px/1.3 var(--S);color:var(--th)}
+.mp{position:relative;height:46px;border-radius:9px;background:#0b0d10;border:1px solid var(--ed);margin:8px 0 14px;overflow:hidden}
+.mp div{position:absolute;top:0;bottom:0;border-right:1px solid #040506;display:grid;place-items:center;font:700 10px/1.1 var(--S);color:#021410;text-align:center;padding:0 3px;overflow:hidden;cursor:pointer}
+.mm{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.mi{background:var(--pl2);border:1px solid var(--ed);border-radius:11px;overflow:hidden}.mi img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.mi .b{padding:8px 10px}.mi .tc{font:700 11px/1 var(--M);color:var(--th)}.mi b{display:block;font:700 13px/1.3 var(--S);margin:5px 0 3px}.mi .h{font:500 12px/1.4 var(--S);color:var(--t2)}.mi .u{margin-top:6px;font:700 10px/1.2 var(--D);letter-spacing:.12em;text-transform:uppercase;color:#cbbcff}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:860px){.ph{grid-template-columns:1fr 1fr}}
+.ph div{background:var(--pl2);border:1px solid var(--ed);border-radius:11px;padding:11px;border-top:3px solid var(--teal)}.ph .w{font:700 10.5px/1 var(--M);color:var(--th)}.ph b{display:block;font:800 14px/1.25 var(--D);margin:6px 0}.ph p{margin:0;font:500 12px/1.45 var(--S);color:var(--t2)}
 </style></head><body><div class="wrap">
 <div class="hd"><div class="brand"><div class="badge">BSE</div><div><div class="word">DISTRIBUTION<b>CENTER</b></div><div class="eng" style="margin-top:6px">BilloTech · Billy Sorrells Entertainment LLC · music + video</div></div></div>
 <div class="live"><span class="led"></span><span id="at">Loading from Billo OS…</span></div></div>
 
 <div class="grid g4" id="kpis"></div>
+
+<section class="plate"><h2>Your specials · the bet<small>ranked by demand × ready × hook</small></h2><div class="sp" id="sp"></div></section>
+<section class="plate"><h2>Bet It All · story map<small>72 min · stills from the master · tap a block</small></h2><div class="mp" id="mp"></div><div class="mm" id="mm"></div></section>
+<section class="plate"><h2>How we use it to get distribution<small>the bet, in order</small></h2><div class="ph" id="ph"></div></section>
 
 <section class="grid g3">
  <div class="plate"><h2>Deadlines coming up<small>live from Billo OS</small></h2><div class="dl" id="dl"></div></div>
@@ -168,5 +191,26 @@ $('sub').onclick=async()=>{const q=$('q').value.trim();if(!q)return $('q').focus
 async function load(){try{D=await rpc('distribution_center');if(!D||!D.kpi)throw new Error(JSON.stringify(D).slice(0,160));
  $('at').textContent='Live · '+new Date(D.at).toLocaleString();kpis(D.kpi);deadlines();kinds();catalog();holes();tubi();comp();tables();hist();
  timeline(D.deadlines);if(!sel&&D.intake&&D.intake[0])showResult(D.intake[0])}catch(e){$('at').textContent='Could not reach Billo OS';$('kpis').innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+
+const fmtT=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+async function specials(){try{const S=await rpc('distribution_specials');const sp=S.specials||[];
+ $('sp').innerHTML=sp.map(x=>`<div class="spc ${x.rank===1?'top':''}"><div class="im">${x.thumb?`<img src="${x.thumb}" alt="" loading="lazy">`:'<span style="font:900 13px var(--D);color:#8B6CFF;letter-spacing:.2em">NO FOOTAGE YET</span>'}<span class="rk">#${x.rank}</span><span class="st ${x.status}">${x.status}</span></div>
+ <div class="bd"><h3>${esc(x.title)}</h3><div class="mt">${x.taped||''}${x.minutes?` · ${x.minutes} min`:''}${x.views?` · ${fmt(x.views)} views · ${fmt(x.views_per_year)}/yr`:''}</div>
+ ${[['Demand',x.score_demand,'#4C86FF'],['Ready',x.score_ready,'#2DD6AE'],['Hook',x.score_hook,'#8B6CFF']].map(([l,v,c])=>`<div class="sc"><span>${l}</span><span class="tr"><i style="width:${v}%;background:${c}"></i></span><span>${v}</span></div>`).join('')}
+ <div class="lane">→ ${esc(x.lane)}</div><div class="v">${esc(x.verdict)}</div>
+ ${(x.holes||[]).length?`<div class="hl" style="margin-top:0">${x.holes.map(h=>`<span>${esc(h)}</span>`).join('')}</div>`:''}
+ <div class="mt" style="color:var(--th)">NEXT: ${esc(x.next_step||'')}</div></div></div>`).join('');
+ const M=(S.moments||[]).filter(m=>m.special_id==='bet-it-all'),D=4337,C=['#2DD6AE','#4C86FF','#8B6CFF','#7DF7D8','#FFB547','#2DD6AE','#4C86FF','#8B6CFF','#7DF7D8'];
+ $('mp').innerHTML=M.map((m,i)=>`<div style="left:${m.start_s/D*100}%;width:${(m.end_s-m.start_s)/D*100}%;background:${C[i%9]}" data-i="${i}" title="${esc(m.title)}">${fmtT(m.start_s)}</div>`).join('');
+ $('mm').innerHTML=M.map((m,i)=>`<div class="mi" id="mi${i}"><img src="${m.still}" alt="" loading="lazy"><div class="b"><span class="tc">${fmtT(m.start_s)} – ${fmtT(m.end_s)}</span><b>${esc(m.title)}</b><div class="h">${esc(m.hook)}</div><div class="u">${esc(m.use)}</div></div></div>`).join('');
+ $('mp').querySelectorAll('div').forEach(b=>b.onclick=()=>$('mi'+b.dataset.i).scrollIntoView({behavior:'smooth',block:'center'}));
+ const se=S.season||{};
+ $('ph').innerHTML=[
+ ['NOW → DEC 31','Close Bet It All','Signatures from Darius McCrary, D\'Lai and Damn Fool. Clean the captions (transcript is done). Cut a clean version for ads and FAST. Seth checks the releases.'],
+ ['JANUARY 2027','Premiere Bet It All','YouTube premiere on your main channel. Lead with the Darius McCrary stories (Rick James, Michael Jackson\'s lightsaber) and the Vegas cop story as shorts. $1,500 split by the playbook below.'],
+ ['FEBRUARY 2027','Tubi / FAST season',`${se.episodes||10} episodes, ${fmt(se.views||0)} lifetime views behind them. Submit through Filmhub (free plan pays 80%). Love Them and Leave Them drops Feb 13 if the footage is found.`],
+ ['SPRING 2027','Come Clean to clean buyers','Pull cams 1-2 + audio, cut it, and pitch the clean special with the FOX 26 coverage as proof. Black Super Hero Dad gets its Father\'s Day push.']
+ ].map(([w,b,p])=>`<div><span class="w">${w}</span><b>${b}</b><p>${p}</p></div>`).join('')}catch(e){$('sp').innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+specials();
 load();
 </script></body></html>
