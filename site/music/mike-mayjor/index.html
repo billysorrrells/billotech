@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mike Mayjor · SIRIUS II</title>
+<meta name="description" content="Mike Mayjor: New Orleans roots, Houston made. SIRIUS II begins February 5, 2027. Join the line, watch the chapters, take the drive.">
+<meta property="og:title" content="Mike Mayjor · SIRIUS II"><meta property="og:description" content="Sometimes the bad guy shows up right on time. Chapter 1 drops Feb 5."><meta property="og:image" content="https://billysorrells.com/music/mike-mayjor/img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#070608;--ink2:#0f0c0e;--line:#2a2024;--bone:#f2ebe4;--mute:rgba(242,235,228,.62);--dim:rgba(242,235,228,.38);--red:#d7263d;--ember:#ff5a3c;--sand:#e8c79a;--A:'Anton',Impact,sans-serif;--C:'Cormorant Garamond',Georgia,serif;--S:'Inter',system-ui,sans-serif;--M:'JetBrains Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:hidden}body{margin:0;background:var(--ink);color:var(--bone);font:15px/1.6 var(--S);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.grain{pointer-events:none;position:fixed;inset:0;z-index:50;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,44px);transition:background .3s,backdrop-filter .3s}
+.nav.s{background:rgba(7,6,8,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font:400 22px/1 var(--A);letter-spacing:.06em;text-decoration:none}.logo b{color:var(--red);font-weight:400}
+.nav ul{display:flex;gap:clamp(12px,2.4vw,28px);list-style:none;margin:0;padding:0}.nav ul a{font:600 12px/1 var(--S);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--mute)}.nav ul a:hover{color:var(--bone)}
+.nav .cta{font:700 12px/1 var(--S);letter-spacing:.12em;text-transform:uppercase;padding:11px 16px;border-radius:999px;background:var(--red);text-decoration:none}
+@media(max-width:820px){.nav ul{display:none}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) center 30%/cover;animation:kb 22s ease-in-out infinite alternate;filter:saturate(1.1) contrast(1.05)}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,8,.35) 0%,rgba(7,6,8,.15) 35%,rgba(7,6,8,.88) 78%,var(--ink) 100%),radial-gradient(120% 80% at 80% 20%,transparent 40%,rgba(120,8,22,.35))}
+.hin{position:relative;z-index:2;padding:0 clamp(16px,5vw,64px) clamp(40px,8vh,90px);max-width:1400px;width:100%;margin:0 auto}
+.kick{font:500 12px/1 var(--M);letter-spacing:.28em;text-transform:uppercase;color:var(--sand)}
+.name{font:400 clamp(64px,14vw,200px)/.82 var(--A);letter-spacing:.01em;margin:14px 0 0;text-transform:uppercase}
+.name span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--bone)}
+.tag{font:italic 500 clamp(20px,2.6vw,30px)/1.3 var(--C);max-width:640px;margin:18px 0 0;color:var(--bone)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 var(--S);letter-spacing:.12em;text-transform:uppercase;padding:16px 22px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);backdrop-filter:blur(8px);cursor:pointer;color:var(--bone)}
+.btn.red{background:var(--red);border-color:var(--red)}.btn:hover{transform:translateY(-1px)}
+.cd{display:flex;gap:18px;margin-left:8px}.cd div{text-align:center}.cd b{display:block;font:400 30px/1 var(--A)}.cd small{font:500 9.5px/1 var(--M);letter-spacing:.2em;color:var(--dim)}
+.scroll{position:absolute;bottom:20px;right:clamp(16px,5vw,64px);z-index:2;font:500 10px/1 var(--M);letter-spacing:.3em;color:var(--dim);writing-mode:vertical-rl}
+/* sections */
+section{padding:clamp(70px,11vw,140px) clamp(16px,5vw,64px);max-width:1400px;margin:0 auto}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.sh h2{font:400 clamp(44px,7vw,96px)/.9 var(--A);text-transform:uppercase;margin:0}.sh h2 i{font:italic 500 .5em/1 var(--C);text-transform:none;color:var(--sand);display:block;margin-top:10px}
+.sh p{max-width:420px;color:var(--mute);margin:0}
+/* manifesto */
+.man{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+@media(max-width:880px){.man{grid-template-columns:1fr}}
+.man blockquote{margin:0;font:italic 500 clamp(28px,4vw,52px)/1.15 var(--C)}.man blockquote em{color:var(--red);font-style:italic}
+.man .ph{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden}.man .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.05)}
+.man .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,.7)}
+.man p{color:var(--mute);font-size:16px}
+/* chapters */
+.ch{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:1100px){.ch{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.ch{grid-template-columns:1fr 1fr}}
+.c{position:relative;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#140f12;border:1px solid var(--line)}
+.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.c.lock img{filter:blur(10px) grayscale(.6);opacity:.35;transform:scale(1.15)}
+.c .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.85))}
+.c .n{font:400 46px/1 var(--A);color:rgba(255,255,255,.9)}.c h4{margin:0;font:400 22px/1 var(--A);text-transform:uppercase;letter-spacing:.02em}.c .d{font:500 10px/1.4 var(--M);letter-spacing:.14em;color:var(--sand);margin-top:6px}
+.c .lk{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:12px}
+/* drive teaser */
+.drive{position:relative;border-radius:8px;overflow:hidden;min-height:440px;display:grid;align-items:end;background:#1b0f0a}
+.drive canvas{position:absolute;inset:0;width:100%;height:100%}
+.drive .in{position:relative;z-index:2;padding:clamp(22px,4vw,48px);background:linear-gradient(0deg,rgba(7,6,8,.92),transparent)}
+.drive h3{font:400 clamp(40px,6vw,84px)/.9 var(--A);text-transform:uppercase;margin:0}.drive p{max-width:520px;color:var(--mute)}
+/* join */
+.join{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;background:linear-gradient(135deg,#1a0b0f,#0b0709);border:1px solid var(--line);border-radius:10px;padding:clamp(24px,5vw,60px)}
+@media(max-width:880px){.join{grid-template-columns:1fr}}
+.join h3{font:400 clamp(42px,6vw,80px)/.9 var(--A);text-transform:uppercase;margin:0}.join h3 b{color:var(--red);font-weight:400}
+.bubble{background:#1f1f24;border-radius:20px 20px 20px 6px;padding:12px 16px;max-width:320px;font:500 14px/1.4 -apple-system,var(--S);margin:8px 0;color:#eee}.bubble.me{background:#0a84ff;border-radius:20px 20px 6px 20px;margin-left:auto;color:#fff}
+form{display:grid;gap:10px}form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:15px 14px;color:var(--bone);font:500 15px var(--S)}input:focus{outline:none;border-color:var(--red)}
+.ok{display:flex;gap:10px;align-items:flex-start;font:500 12px/1.45 var(--S);color:var(--dim)}.ok input{width:18px;height:18px;margin-top:1px;accent-color:var(--red)}
+.msg{font:600 13px/1.4 var(--S);min-height:18px}
+/* music */
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.r{text-decoration:none}.r .cv{aspect-ratio:1;border-radius:4px;overflow:hidden;position:relative;box-shadow:0 20px 40px -24px rgba(0,0,0,.9)}.r .cv img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.r:hover .cv img{transform:scale(1.05)}
+.r b{display:block;font:700 14px/1.3 var(--S);margin-top:10px}.r small{font:500 11px/1 var(--M);color:var(--dim);letter-spacing:.08em}
+.spot{margin-top:34px;border-radius:12px;overflow:hidden}
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.v{cursor:pointer;background:none;border:0;padding:0;text-align:left;color:var(--bone)}.v .t{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#111}.v .t img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.v:hover .t img{transform:scale(1.05)}
+.v .t::after{content:"▶";position:absolute;left:12px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;font-size:13px;border:1px solid rgba(255,255,255,.3)}
+.v .vw{position:absolute;right:10px;top:10px;z-index:2;font:500 10.5px/1 var(--M);background:rgba(0,0,0,.65);padding:6px 7px;border-radius:5px}
+.v b{display:block;font:600 14px/1.35 var(--S);margin-top:10px}.v small{font:500 11px/1 var(--M);color:var(--dim)}
+.v.feat{grid-column:span 2;grid-row:span 2}.v.feat .t{aspect-ratio:auto;height:calc(100% - 54px)}@media(max-width:620px){.v.feat{grid-column:auto;grid-row:auto}.v.feat .t{aspect-ratio:16/9;height:auto}}
+/* modal */
+.mod{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:20px}.mod.on{display:flex}
+.mod .box{width:min(1100px,100%);aspect-ratio:16/9;background:#000}.mod iframe{width:100%;height:100%;border:0}.mod .x{position:absolute;top:16px;right:20px;font:400 28px/1 var(--A);background:none;border:0;color:#fff;cursor:pointer}
+/* story */
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:880px){.story{grid-template-columns:1fr}}
+.st{border-top:1px solid var(--line);padding-top:18px}.st .k{font:400 48px/1 var(--A);color:var(--red)}.st h4{font:700 15px/1.3 var(--S);margin:10px 0 6px}.st p{color:var(--mute);margin:0;font-size:14.5px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:40px}.strip img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:3px;filter:grayscale(.3)}
+@media(max-width:700px){.strip{grid-template-columns:1fr 1fr}}
+/* socials */
+.soc{display:flex;flex-wrap:wrap;gap:10px}.soc a{font:700 12px/1 var(--S);letter-spacing:.14em;text-transform:uppercase;padding:14px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--mute)}.soc a:hover{color:var(--bone);border-color:var(--bone)}
+footer{padding:40px clamp(16px,5vw,64px) 60px;max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);font:500 12px/1.5 var(--S);color:var(--dim)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+</style></head><body><div class="grain"></div>
+<nav class="nav" id="nav"><a class="logo" href="#top">MIKE <b>MAYJOR</b></a><ul><li><a href="#sirius">Sirius II</a></li><li><a href="#drive">The Drive</a></li><li><a href="#music">Music</a></li><li><a href="#videos">Videos</a></li><li><a href="#story">Story</a></li></ul><a class="cta" href="#join" data-t="join_cta">Join the line</a></nav>
+
+<header class="hero" id="top"><div class="bg" role="img" aria-label="Mike Mayjor performing Bedroom Floor live"></div>
+<div class="hin"><div class="kick">New Orleans roots · Houston made · SIRIUS II</div>
+<h1 class="name">Mike<span>Mayjor</span></h1>
+<p class="tag">Sometimes the bad guy is the one who shows up on time.</p>
+<div class="row"><a class="btn red" href="#join">Get chapter 1 early</a><button class="btn" data-play="NauTO1La8F8">▶ Bedroom Floor · live</button>
+<div class="cd" id="cd" aria-label="Countdown to chapter 1"></div></div></div><div class="scroll">SCROLL</div></header>
+
+<section id="sirius" class="rv"><div class="man">
+<div><div class="kick">SIRIUS II · a film in six songs</div>
+<blockquote style="margin-top:18px">He wasn't hired to be a hero. He was hired to <em>drive.</em></blockquote>
+<p style="margin-top:24px">Six records. Six chapters. One long road, a woman running from something she won't name, and a man everybody warned her about. Watch it as short episodes, then the full 22-minute film, then the whole thing live with a band. It starts with <b>Bedroom Floor</b> on February 5.</p></div>
+<div class="ph"><img src="img/still_hkqi5JNMt3Q.jpg" alt="Mike Mayjor in a green-lit room" loading="lazy"></div></div></section>
+
+<section style="padding-top:0" class="rv"><div class="sh"><h2>The chapters<i>one every three weeks</i></h2><p>Each chapter is a song and a scene. Join the line and you get every one an hour before anyone else.</p></div>
+<div class="ch" id="ch"></div></section>
+
+<section id="drive" class="rv"><div class="drive"><canvas id="dc"></canvas><div class="in"><div class="kick">Play while you listen</div><h3>Take the drive</h3><p>Get her across the desert before the headlights catch up. His music is on the radio, and the road is yours.</p><div class="row"><a class="btn red" href="drive/" data-t="drive_open">Start driving →</a></div></div></div></section>
+
+<section id="join" class="rv"><div class="join">
+<div><div class="kick">The line · iMessage from Mike</div><h3>Text <b>MAYJOR</b></h3><p style="color:var(--mute)">Get chapters early, show dates in your city and messages from Mike himself. No spam, no selling your number, stop anytime.</p>
+<div class="bubble me">MAYJOR</div><div class="bubble">You're in. It's Mike. Chapter 1 hits Friday at midnight, and you'll get it an hour early. 🖤</div></div>
+<form id="jf"><div class="two"><input name="name" placeholder="First name" autocomplete="given-name" required><input name="city" placeholder="City" autocomplete="address-level2"></div>
+<input name="phone" type="tel" placeholder="Mobile number" autocomplete="tel" required><input name="email" type="email" placeholder="Email (optional)" autocomplete="email">
+<label class="ok"><input type="checkbox" name="ok" required><span>Yes, text me from Mike Mayjor about music, chapters and shows. Message &amp; data rates may apply. Reply STOP to end, HELP for help.</span></label>
+<button class="btn red" type="submit" style="justify-content:center">Join the line</button><div class="msg" id="jm" role="status"></div></form></div></section>
+
+<section id="music" class="rv"><div class="sh"><h2>Music<i>the catalog so far</i></h2><p>From the Sirius album to this year's singles. Tap any cover to stream it.</p></div>
+<div class="rel" id="rel"></div>
+<div class="spot"><iframe title="Mike Mayjor on Spotify" src="https://open.spotify.com/embed/artist/1FvSkPJlg3iCOfLPTct0MP?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></section>
+
+<section id="videos" class="rv"><div class="sh"><h2>Videos<i>every one since 2019</i></h2><p id="vsum">The visuals, the freestyles, the live cut and the first Sirius film.</p></div><div class="vids" id="vids"></div></section>
+
+<section id="story" class="rv"><div class="sh"><h2>The story<i>in his own words</i></h2></div>
+<div class="story">
+<div class="st"><div class="k">01</div><h4>New Orleans roots</h4><p>He started rapping almost by accident, asked to write a second verse on his cousin's song. The response hooked him. He calls himself more pop than rapper, and metaphor is his signature.</p></div>
+<div class="st"><div class="k">02</div><h4>Bedroom Floor</h4><p>He wrote it in the stretch after losing his father and watching a relationship end. Hotboy Turk co-signed it. The live performance outdrew the official video six to one.</p></div>
+<div class="st"><div class="k">03</div><h4>SIRIUS II</h4><p>A grown love story about a man who isn't supposed to be the hero, and the women whose stories we haven't heard yet. Built with The Mutants and Billy Sorrells Entertainment.</p></div></div>
+<div class="strip"><img src="img/still_y_gLNq48OUU.jpg" alt="Mike Mayjor on a Houston rooftop" loading="lazy"><img src="img/still_CyUBrOY5Sf4.jpg" alt="Mike Mayjor in the Out My Body video" loading="lazy"><img src="img/still_LkH5vWyYWK4.jpg" alt="Mike Mayjor in the Look Into My Eyes video" loading="lazy"><img src="img/still_dxJLTAJeyU8.jpg" alt="Mike Mayjor in the Back In My Bag video" loading="lazy"></div></section>
+
+<section class="rv" style="padding-top:0"><div class="sh"><h2>Follow</h2></div><div class="soc">
+<a href="https://www.instagram.com/MikeMayjor" target="_blank" rel="noopener" data-t="social:ig">Instagram</a><a href="https://www.youtube.com/channel/UCcz1mIjgFjERWeX-y8COpXg" target="_blank" rel="noopener" data-t="social:yt">YouTube</a><a href="https://open.spotify.com/artist/1FvSkPJlg3iCOfLPTct0MP" target="_blank" rel="noopener" data-t="social:sp">Spotify</a><a href="https://www.deezer.com/artist/56905252" target="_blank" rel="noopener" data-t="social:dz">Deezer</a></div></section>
+
+<footer><span>© 2026 Mike Mayjor · The Mutants · Billy Sorrells Entertainment</span><span>Booking &amp; press: Billy Sorrells Entertainment</span></footer>
+<div class="mod" id="mod"><button class="x" id="mx" aria-label="Close">✕</button><div class="box" id="mb"></div></div>
+<script>
+const A='mike-mayjor',SB='https://hnzekejoaamsnmtqtwie.supabase.co/rest/v1/rpc/',KEY='sb_publishable_51ybFNizblfWMqL_qdekcg_kZT7nXHy';
+const rpc=(f,b)=>fetch(SB+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>null);
+let FAN;try{FAN=localStorage.getItem('mm_fan')||('f'+Math.random().toString(36).slice(2,12));localStorage.setItem('mm_fan',FAN)}catch(e){FAN='f'+Math.random().toString(36).slice(2,12)}
+const touch=(k,r)=>rpc('hub_touch',{p_artist:A,p_fan:FAN,p_kind:k,p_ref:r||''});touch('visit',document.referrer?new URL(document.referrer).hostname:'direct');
+const $=s=>document.querySelector(s),esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+addEventListener('scroll',()=>$('#nav').classList.toggle('s',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+// countdown
+const T=new Date('2027-02-05T06:00:00Z');const cd=()=>{let s=Math.max(0,(T-new Date())/1e3);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);$('#cd').innerHTML=[[d,'DAYS'],[h,'HRS'],[m,'MIN']].map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><small>${x[1]}</small></div>`).join('')};cd();setInterval(cd,3e4);
+// chapters
+const CH=[['The Pickup','Bedroom Floor','Feb 5','still_fXnjYsQj0Ng'],['Mile Marker','Chapter 2','Feb 26','still_y_gLNq48OUU'],['The Motel','Chapter 3','Mar 19','still_hkqi5JNMt3Q'],['Dust','Chapter 4','Apr 9','still_CyUBrOY5Sf4'],['What She Ran From','Chapter 5','Apr 30','still_LkH5vWyYWK4'],['Arrival','Chapter 6','May 21','still_dxJLTAJeyU8']];
+$('#ch').innerHTML=CH.map((c,i)=>`<div class="c ${i?'lock':''}"><img src="img/${c[3]}.jpg" alt="" loading="lazy"><div class="in"><div class="n">0${i+1}</div><div><h4>${c[0]}</h4><div class="d">${c[1].toUpperCase()} · ${c[2].toUpperCase()}</div></div></div>${i?'<div class="lk">🔒</div>':''}</div>`).join('');
+// releases (Deezer catalog, newest first)
+const R=[['YEA YEA','2026 · single','yeayea',1101834242],['Money Up','2026 · single','moneyup',1029269442],['P.O.T.T.B','2025 · single','pottb',777759831],['Show Me','2025 · single','showme',727136161],['Bedroom Floor','2023 · single','bedroom',496006441],['30 Rounds','2023 · single','30rounds',470843115],['Hot Boy','2023 · EP','hotboy',426697457],['No Chill','2023 · single','nochill',400256877],['Sirius','2023 · album','sirius',399760787]];
+$('#rel').innerHTML=R.map(r=>`<a class="r" href="https://www.deezer.com/album/${r[3]}" target="_blank" rel="noopener" data-t="play_music:${esc(r[0])}"><div class="cv"><img src="img/cv_${r[2]}.jpg" alt="${esc(r[0])} cover" loading="lazy"></div><b>${esc(r[0])}</b><small>${r[1].toUpperCase()}</small></a>`).join('');
+// videos (live numbers from Billo OS)
+const fmt=n=>n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'K':n;
+rpc('artist_hub',{p_artist:A}).then(d=>{const V=(d&&d.videos)||[];if(!V.length)return;const tot=V.reduce((a,v)=>a+(+v.views||0),0);$('#vsum').textContent=`${V.length} videos · ${fmt(tot)} views and counting.`;
+ const order=[...V].sort((a,b)=>(b.id==='Bp-3RECN3eg')-(a.id==='Bp-3RECN3eg')||new Date(b.date)-new Date(a.date));
+ $('#vids').innerHTML=order.map(v=>`<button class="v ${v.id==='Bp-3RECN3eg'?'feat':''}" data-play="${v.id}"><div class="t"><img src="img/th_${v.id}.jpg" alt="" loading="lazy"><span class="vw">${fmt(v.views)} views</span></div><b>${esc(v.title.replace(/^Mike Mayjor\s*[-–]?\s*/i,''))}</b><small>${(v.date||'').slice(0,4)}${v.dur>600?' · '+Math.round(v.dur/60)+' MIN FILM':''}</small></button>`).join('')});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){e.preventDefault();const id=p.dataset.play;$('#mb').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>`;$('#mod').classList.add('on');touch('play_video',id);return}
+ const t=e.target.closest('[data-t]');if(t){const [k,r]=t.dataset.t.split(':');touch(k.startsWith('social')?'social':k.startsWith('play_music')?'play_music':k==='drive_open'?'live':'visit',r||k)}});
+const close=()=>{$('#mod').classList.remove('on');$('#mb').innerHTML=''};$('#mx').onclick=close;$('#mod').onclick=e=>{if(e.target.id==='mod')close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// join
+$('#jf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('#jm').textContent='Joining…';const r=await rpc('hub_join',{p_artist:A,p_fan:FAN,p_name:f.get('name'),p_phone:f.get('phone'),p_email:f.get('email'),p_city:f.get('city'),p_consent:!!f.get('ok')});
+ if(r&&r.ok){$('#jm').style.color='#7ee2a8';$('#jm').textContent="You're on the line. Mike will be in touch.";e.target.reset()}else{$('#jm').style.color='#ff8a8a';$('#jm').textContent=(r&&r.msg)||'Something went wrong. Try again.'}};
+// mini desert road on the teaser card
+(()=>{const c=$('#dc'),x=c.getContext('2d');let t=0,run=true;new IntersectionObserver(es=>run=es[0].isIntersecting).observe(c);
+function fr(){if(!run){requestAnimationFrame(fr);return}const w=c.width=c.clientWidth*devicePixelRatio,h=c.height=c.clientHeight*devicePixelRatio,hz=h*.48;t+=.012;
+ const g=x.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#2a0f2a');g.addColorStop(.6,'#c2452d');g.addColorStop(1,'#f3a35a');x.fillStyle=g;x.fillRect(0,0,w,hz);
+ x.fillStyle='#ffd08a';x.beginPath();x.arc(w*.68,hz*.92,h*.11,Math.PI,0);x.fill();
+ x.fillStyle='#4a1d1f';x.beginPath();x.moveTo(0,hz);for(let i=0;i<=12;i++){x.lineTo(i/12*w,hz-(Math.sin(i*1.7)*.5+.6)*h*.07)}x.lineTo(w,hz);x.fill();
+ const sg=x.createLinearGradient(0,hz,0,h);sg.addColorStop(0,'#8a4a2c');sg.addColorStop(1,'#2a130c');x.fillStyle=sg;x.fillRect(0,hz,w,h-hz);
+ for(let i=0;i<40;i++){const z=((i/40+t)%1),y=hz+(h-hz)*z*z,hw=w*.04+w*.42*z*z,off=Math.sin(t*2+z*3)*w*.04*z;x.fillStyle='#1d1310';x.fillRect(w/2-hw+off,y,hw*2,(h-hz)*.03*z+1);if(i%2){x.fillStyle='#e9d29a';x.fillRect(w/2-hw*.02+off,y,hw*.04,(h-hz)*.02*z+1)}}
+ requestAnimationFrame(fr)}fr()})();
+</script></body></html>
