@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Billo Archive TV · Stream the Internet Archive</title>
+<meta name="description" content="Billo Archive TV: a streaming-deck viewer for what the Internet Archive already publishes. Classic films, TV, cartoons, live concerts, audiobooks, old-time radio and playable games, all streamed from archive.org's own player.">
+<meta property="og:title" content="Billo Archive TV"><meta property="og:description" content="Films, live music, radio, audiobooks and playable games from the Internet Archive, in one streaming deck.">
+<link rel="icon" href="/billotech/apps/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://archive.org">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/billotech/apps/app.css">
+<style>
+[hidden]{display:none!important}
+:root{--card:220px;--cardh:124px}
+body{overflow-x:hidden}
+.ab{background:linear-gradient(#000,rgba(0,0,0,.86));backdrop-filter:blur(8px)}
+.ab .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.ab .tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:0;color:var(--dim);font:600 13px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.tab:hover{color:#fff}.tab.on{color:#fff;border-bottom-color:var(--teal)}
+.srch{display:flex;align-items:center;border:1px solid var(--ln2);background:#000;flex:none}
+.srch input{background:none;border:0;color:#fff;font:15px Outfit,sans-serif;padding:7px 10px;width:min(34vw,260px)}
+.srch input:focus{outline:none}.srch:focus-within{border-color:var(--teal)}
+.srch svg{margin-left:8px;flex:none;opacity:.7}
+
+/* hero */
+.hero{position:relative;min-height:min(72vh,640px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--ln)}
+.hero .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) saturate(1.3) brightness(.55);transform:scale(1.1)}
+.hero .art{position:absolute;right:max(16px,6vw);top:50%;transform:translateY(-46%);width:min(44vw,620px);aspect-ratio:16/10;background:#000 center/contain no-repeat;box-shadow:0 30px 80px rgba(0,0,0,.7);border:1px solid var(--ln2)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.82) 38%,rgba(0,0,0,.1) 75%),linear-gradient(0deg,#000 0%,transparent 35%)}
+.hero .in{position:relative;z-index:2;padding:0 max(16px,4vw) clamp(36px,6vw,72px);max-width:680px}
+.kick{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.hero h1{font:400 clamp(40px,7vw,84px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;margin:10px 0 0;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;font:12px "JetBrains Mono",monospace;color:var(--dim)}
+.hero p{color:#d9d9d9;font-size:clamp(15px,1.5vw,17px);line-height:1.55;margin:14px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.b.big{padding:13px 22px;font-size:14px}
+.b.ghost{background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+
+/* rows */
+main{padding-bottom:60px}
+.row{margin-top:30px}
+.row h2{font:400 clamp(22px,2.6vw,30px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 10px;padding:0 max(16px,4vw);display:flex;align-items:baseline;gap:12px}
+.row h2 small{font:500 11px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.08em}
+.row h2 button{margin-left:auto;background:none;border:0;color:var(--teal);font:600 12px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.rail-wrap{position:relative}
+.rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px max(16px,4vw) 18px;scrollbar-width:none;scroll-padding-left:max(16px,4vw)}
+.rail::-webkit-scrollbar{display:none}
+.nav{position:absolute;top:8px;bottom:18px;width:44px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:28px;cursor:pointer;z-index:3;opacity:0;transition:opacity .2s}
+.rail-wrap:hover .nav{opacity:1}.nav.l{left:0}.nav.r{right:0}
+.nav:hover{background:rgba(0,0,0,.85);color:var(--teal)}
+.card{flex:none;width:var(--card);scroll-snap-align:start;cursor:pointer;position:relative;background:var(--p2);border:1px solid var(--ln);transition:transform .18s ease,border-color .18s,box-shadow .18s;outline:none}
+.card:hover,.card:focus-visible{transform:scale(1.06);z-index:4;border-color:var(--teal);box-shadow:0 14px 40px rgba(0,0,0,.8)}
+.card .th{height:var(--cardh);background:#0b0b0e center/cover no-repeat;position:relative}
+.card .th::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%)}
+.card .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .18s;z-index:2}
+.card:hover .play,.card:focus-visible .play{opacity:1}
+.play i{width:46px;height:46px;background:var(--teal);display:grid;place-items:center;clip-path:none}
+.play i::before{content:"";border-left:14px solid var(--ink);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.card .t{padding:8px 10px 10px;min-height:56px}
+.card .t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 13.5px/1.3 Outfit,sans-serif}
+.card .t span{display:block;font:11px "JetBrains Mono",monospace;color:var(--dim);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{position:absolute;top:6px;left:6px;z-index:2;font:600 10px "JetBrains Mono",monospace;padding:2px 6px;background:var(--teal);color:var(--ink);letter-spacing:.06em}
+.badge.cc{background:var(--pur);color:#fff}
+.card.top10{width:calc(var(--card) + 70px);display:flex;align-items:stretch;background:none;border:0}
+.card.top10 .n{font:400 120px/0.8 Anton,Impact,sans-serif;color:#000;-webkit-text-stroke:2px rgba(255,255,255,.55);width:70px;align-self:flex-end;text-align:right;margin-right:4px;position:relative;z-index:1}
+.card.top10 .box{flex:1;background:var(--p2);border:1px solid var(--ln)}
+.card.top10:hover .box{border-color:var(--teal)}
+.skel{flex:none;width:var(--card);height:calc(var(--cardh) + 58px);background:linear-gradient(90deg,var(--p1),var(--p3),var(--p1));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* grid (search / tab) */
+.gridv{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--card),1fr));gap:10px;padding:8px max(16px,4vw)}
+.gridv .card{width:auto}
+.ghead{padding:28px max(16px,4vw) 6px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ghead h1{font:400 clamp(34px,5vw,60px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:6px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:6px max(16px,4vw) 10px}
+.chip{border:1px solid var(--ln2);background:none;color:var(--tx);font:600 12px Outfit,sans-serif;padding:7px 11px;cursor:pointer;letter-spacing:.04em}
+.chip.on{background:#fff;color:#000;border-color:#fff}
+.more{display:block;margin:22px auto 0}
+
+/* player modal */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:clamp(0px,3vw,40px)}
+.pl{width:min(1100px,100%);background:var(--p1);border:1px solid var(--ln2);position:relative;box-shadow:0 40px 120px #000}
+.pl .x{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;background:#000;border:1px solid var(--ln2);color:#fff;font-size:22px;cursor:pointer}
+.pl .x:hover{border-color:var(--teal);color:var(--teal)}
+.stage{position:relative;aspect-ratio:16/9;background:#000}
+.stage.audio{aspect-ratio:auto;height:min(60vh,520px)}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.stage .cover{position:absolute;inset:0;background:#000 center/contain no-repeat;display:grid;place-items:center;cursor:pointer}
+.stage .cover .play{opacity:1;position:static}.stage .cover .play i{width:76px;height:76px}
+.stage .cover .play i::before{border-left-width:22px;border-top-width:14px;border-bottom-width:14px}
+.info{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;padding:22px clamp(16px,3vw,32px) 28px}
+.info h2{font:400 clamp(28px,3.6vw,44px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:4px 0 0}
+.info .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font:12px "JetBrains Mono",monospace;color:var(--dim)}
+.info .meta b{color:var(--teal);font-weight:500}
+.desc{color:#d6d6d6;line-height:1.6;margin-top:14px;max-height:220px;overflow:auto;font-size:15px}
+.desc a{color:var(--teal)}
+.side dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px}
+.side dt{color:var(--dim);font:11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
+.side dd{margin:0;word-break:break-word}
+.side .acts{margin-top:16px}
+.rights{margin-top:16px;padding:12px;border:1px solid var(--ln2);font-size:12.5px;color:var(--dim);line-height:1.5}
+.rights b{color:#fff}
+.more-like{padding:0 0 22px}
+@media (max-width:760px){
+  :root{--card:150px;--cardh:86px}
+  .hero{min-height:62vh}.hero .art{display:none}
+  .hero::after{background:linear-gradient(0deg,#000 10%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.2))}
+  .info{grid-template-columns:1fr}
+  .srch input{width:110px}
+  .ab-name{display:none}
+  .card.top10{width:calc(var(--card) + 50px)}.card.top10 .n{font-size:86px;width:50px}
+}
+footer{border-top:1px solid var(--ln);margin-top:50px;padding:28px max(16px,4vw);color:var(--dim);font-size:13px;line-height:1.6;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+footer b{color:#fff}
+footer a{color:var(--teal)}
+@media (max-width:760px){footer{grid-template-columns:1fr}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;font:600 13px Outfit,sans-serif;z-index:200}
+</style>
+</head>
+<body>
+<header class="ab">
+  <a class="ab-mark" href="/billotech/archive/" aria-label="Billo Archive TV home"><img src="/billotech/apps/mark.svg" alt=""><span class="ab-name">Billo<em>Archive</em> TV</span></a>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Titles, people, bands" aria-label="Search the Internet Archive"></label>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div><b>Billo Archive TV is a viewer, not a host.</b> Every title here lives on the Internet Archive (archive.org). This page searches the Archive's public catalog and plays each item in the Archive's own embedded player, streamed from the Archive's servers. BilloTech stores, copies and re-uploads nothing.</div>
+  <div><b>Rights stay with the item.</b> The Archive sets each item's terms. Titles marked <span class="badge" style="position:static">PD</span> are marked public domain and <span class="badge cc" style="position:static">CC</span> carry a Creative Commons license. Turn on "Cleared only" to see just those. Rights questions about an item go to the Archive: <a href="https://archive.org/about/terms.php" target="_blank" rel="noopener">archive.org terms</a>. Support the Archive: <a href="https://archive.org/donate" target="_blank" rel="noopener">donate</a>.</div>
+</footer>
+
+<script>
+(()=>{
+const IA='https://archive.org';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const first=v=>Array.isArray(v)?v[0]:v;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('billoArchive:'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('billoArchive:'+k,JSON.stringify(v))}catch(e){}}};
+let cleared=store.get('cleared',false);
+
+/* Catalog: each row is a query against the Archive's public catalog */
+const R=(title,q,o={})=>({title,q,...o});
+const SECTIONS={
+ home:{label:'Home',rows:[
+  R('Trending on the Archive this week','collection:(feature_films OR classic_tv OR animationandcartoons OR SciFi_Horror)',{sort:'week desc',top10:true}),
+  R('Classic feature films','collection:feature_films AND mediatype:movies'),
+  R('Live concerts','collection:etree',{audio:true}),
+  R('Playable arcade games','collection:internetarcade',{game:true}),
+  R('Comedies','collection:feature_films AND subject:comedy'),
+  R('Classic TV','collection:classic_tv'),
+  R('Cartoons','collection:animationandcartoons'),
+  R('Old-time radio','collection:oldtimeradio',{audio:true}),
+  R('Sci-fi & horror','collection:SciFi_Horror'),
+  R('Free audiobooks (LibriVox)','collection:librivoxaudio',{audio:true}),
+  R('DOS games','collection:softwarelibrary_msdos_games',{game:true}),
+ ]},
+ movies:{label:'Movies',rows:[
+  R('Most watched films','collection:feature_films AND mediatype:movies'),
+  R('Comedies','collection:feature_films AND subject:comedy'),
+  R('Sci-fi & horror','collection:SciFi_Horror'),
+  R('Film noir','collection:feature_films AND subject:"film noir"'),
+  R('Westerns','collection:feature_films AND subject:western'),
+  R('Silent era','collection:feature_films AND subject:silent'),
+  R('Newly added films','collection:feature_films AND mediatype:movies',{sort:'addeddate desc'}),
+  R('Prelinger: vintage ads, industrial & home film','collection:prelinger'),
+ ]},
+ tv:{label:'TV & Cartoons',rows:[
+  R('Classic TV','collection:classic_tv'),
+  R('Cartoons','collection:animationandcartoons'),
+  R('Vintage commercials','collection:prelinger AND subject:commercial'),
+ ]},
+ music:{label:'Live Music',rows:[
+  R('Most played concerts','collection:etree',{audio:true}),
+  R('Grateful Dead vault','collection:GratefulDead',{audio:true}),
+  R('Newly added shows','collection:etree',{audio:true,sort:'addeddate desc'}),
+  R('Netlabel releases','collection:netlabels',{audio:true}),
+ ]},
+ audio:{label:'Audiobooks & Radio',rows:[
+  R('LibriVox audiobooks','collection:librivoxaudio',{audio:true}),
+  R('Old-time radio','collection:oldtimeradio',{audio:true}),
+  R('Radio comedy','collection:oldtimeradio AND subject:comedy',{audio:true}),
+  R('Radio mystery & suspense','collection:oldtimeradio AND (subject:mystery OR subject:suspense)',{audio:true}),
+ ]},
+ games:{label:'Games',rows:[
+  R('Arcade (play in browser)','collection:internetarcade',{game:true}),
+  R('Console Living Room','collection:consolelivingroom',{game:true}),
+  R('DOS games','collection:softwarelibrary_msdos_games',{game:true}),
+  R('Flash games','collection:softwarelibrary_flash_games',{game:true}),
+ ]},
+ mylist:{label:'My List',rows:[]},
+};
+const GAMEC=/internetarcade|consolelivingroom|softwarelibrary|flash_games/;
+
+const FL=['identifier','title','creator','year','date','mediatype','downloads','licenseurl','collection'];
+async function search(q,{sort='downloads desc',rows=30,page=1}={}){
+  const base=`(${q}) AND NOT mediatype:collection`;
+  const qq=cleared?`${base} AND (licenseurl:*publicdomain* OR licenseurl:*creativecommons*)`:base;
+  const u=new URL(IA+'/advancedsearch.php');
+  u.searchParams.set('q',qq);FL.forEach(f=>u.searchParams.append('fl[]',f));
+  u.searchParams.append('sort[]',sort);u.searchParams.set('rows',rows);u.searchParams.set('page',page);u.searchParams.set('output','json');
+  const r=await fetch(u);if(!r.ok)throw new Error('Archive search '+r.status);
+  const j=await r.json();return{docs:j.response.docs,total:j.response.numFound};
+}
+const meta={};
+async function getMeta(id){if(meta[id])return meta[id];const r=await fetch(`${IA}/metadata/${encodeURIComponent(id)}`);const j=await r.json();return meta[id]=j;}
+const thumb=id=>`${IA}/services/img/${encodeURIComponent(id)}`;
+function lic(d){const l=String(first(d.licenseurl)||'');return/publicdomain/i.test(l)?'PD':/creativecommons/i.test(l)?'CC':''}
+function kind(d){const c=[].concat(d.collection||[]).join(' ');if(GAMEC.test(c)||d.mediatype==='software')return'game';if(d.mediatype==='audio'||d.mediatype==='etree')return'audio';return'video'}
+function sub(d){const y=d.year||String(d.date||'').slice(0,4);const c=first(d.creator);const k={game:'Game',audio:'Audio',video:'Video'}[kind(d)];return[y,c,k].filter(Boolean).join(' · ')}
+
+function cardHTML(d,i,top){
+  const L=lic(d);const inner=`<div class="th" style="background-image:url('${thumb(d.identifier)}')">${L?`<span class="badge ${L==='CC'?'cc':''}">${L}</span>`:''}<div class="play"><i></i></div></div><div class="t"><b>${esc(first(d.title)||d.identifier)}</b><span>${esc(sub(d))}</span></div>`;
+  if(top)return`<div class="card top10" tabindex="0" data-i="${i}" role="button" aria-label="Play ${esc(first(d.title))}"><div class="n">${i+1}</div><div class="box">${inner}</div></div>`;
+  return`<div class="card" tabindex="0" data-i="${i}" role="button" aria-label="Play ${esc(first(d.title))}">${inner}</div>`;
+}
+function bindCards(root,docs){root.querySelectorAll('.card').forEach(c=>{const d=docs[+c.dataset.i];c.onclick=()=>open(d);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(d)}}})}
+
+/* ------ views ------ */
+const app=$('#app');let current='home';
+function tabs(){const t=$('#tabs');t.innerHTML=Object.entries(SECTIONS).map(([k,s])=>`<button class="tab ${k===current?'on':''}" data-k="${k}">${s.label}</button>`).join('')+`<button class="tab" id="clr" title="Show only public-domain and Creative Commons titles">${cleared?'✓ Cleared only':'Cleared only'}</button>`;
+  t.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.k});
+  $('#clr').onclick=()=>{cleared=!cleared;store.set('cleared',cleared);toast(cleared?'Showing public-domain and CC titles only':'Showing everything the Archive publishes');route()};}
+
+async function hero(rowDef){
+  const h=document.createElement('section');h.className='hero';h.innerHTML='<div class="bg"></div><div class="art"></div><div class="in"><div class="kick">Loading…</div></div>';app.prepend(h);
+  try{const {docs}=await search(rowDef.q,{sort:rowDef.sort||'week desc',rows:12});const pick=docs[Math.floor(Math.random()*Math.min(6,docs.length))];if(!pick)return h.remove();
+    const m=await getMeta(pick.identifier).catch(()=>({metadata:{}}));const md=m.metadata||{};
+    const desc=String(first(md.description)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+    $('.bg',h).style.backgroundImage=`url('${thumb(pick.identifier)}')`;$('.art',h).style.backgroundImage=`url('${thumb(pick.identifier)}')`;
+    $('.in',h).innerHTML=`<div class="kick">Featured from the Internet Archive</div><h1>${esc(first(pick.title))}</h1><div class="meta">${[pick.year,first(pick.creator),(pick.downloads||0).toLocaleString()+' plays',lic(pick)].filter(Boolean).map(esc).join('<span>·</span>')}</div>${desc?`<p>${esc(desc)}</p>`:''}<div class="acts"><button class="b pri big" id="hp">▶ Play</button><button class="b ghost big" id="hl">+ My List</button></div>`;
+    $('#hp').onclick=()=>open(pick,true);$('#hl').onclick=()=>toggleList(pick);
+  }catch(e){h.remove()}
+}
+
+async function addRow(def,container=app){
+  const s=document.createElement('section');s.className='row';
+  s.innerHTML=`<h2>${esc(def.title)} <small></small>${def.q?'<button>See all</button>':''}</h2><div class="rail-wrap"><button class="nav l" aria-label="Scroll left">‹</button><div class="rail">${'<div class="skel"></div>'.repeat(7)}</div><button class="nav r" aria-label="Scroll right">›</button></div>`;
+  container.appendChild(s);const rail=$('.rail',s);
+  $('.nav.l',s).onclick=()=>rail.scrollBy({left:-rail.clientWidth*.9,behavior:'smooth'});$('.nav.r',s).onclick=()=>rail.scrollBy({left:rail.clientWidth*.9,behavior:'smooth'});
+  if(def.q)$('h2 button',s).onclick=()=>gridView(def.title,def.q,def.sort);
+  try{
+    let docs,total;if(def.docs){docs=def.docs;total=docs.length}else{({docs,total}=await search(def.q,{sort:def.sort,rows:def.top10?10:30}))}
+    if(!docs.length){s.remove();return}
+    $('h2 small',s).textContent=total.toLocaleString()+' titles';
+    rail.innerHTML=docs.map((d,i)=>cardHTML(d,i,def.top10)).join('');bindCards(rail,docs);
+    // infinite load on the rail
+    if(def.q&&!def.top10){let page=1,busy=false;rail.addEventListener('scroll',async()=>{if(busy||rail.scrollLeft+rail.clientWidth<rail.scrollWidth-400||docs.length>=total)return;busy=true;page++;try{const r=await search(def.q,{sort:def.sort,rows:30,page});const off=docs.length;docs.push(...r.docs);rail.insertAdjacentHTML('beforeend',r.docs.map((d,i)=>cardHTML(d,off+i)).join(''));bindCards(rail,docs)}catch(e){}busy=false})}
+  }catch(e){rail.innerHTML=`<p style="color:var(--dim);padding:0 8px">Couldn't reach the Archive for this row. <button class="b" onclick="location.reload()">Retry</button></p>`}
+}
+
+async function gridView(title,q,sort,isSearch){
+  window.scrollTo(0,0);app.innerHTML=`<div class="ghead"><div><div class="kick">${isSearch?'Search':'Collection'}</div><h1>${esc(title)}</h1></div><span class="kick" id="cnt" style="color:var(--dim)"></span></div>
+  <div class="chips">${[['downloads desc','Most played'],['week desc','Trending'],['addeddate desc','Newest added'],['date asc','Oldest first'],['titleSorter asc','A–Z']].map(([v,l])=>`<button class="chip ${v===(sort||'downloads desc')?'on':''}" data-s="${v}">${l}</button>`).join('')}</div><div class="gridv" id="g"></div><button class="b more" id="more" hidden>Load more</button>`;
+  app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>gridView(title,q,c.dataset.s,isSearch));
+  const g=$('#g');let page=1,docs=[];g.innerHTML='<div class="skel" style="width:auto"></div>'.repeat(12);
+  async function load(){try{const r=await search(q,{sort:sort||'downloads desc',rows:48,page});if(page===1)g.innerHTML='';const off=docs.length;docs.push(...r.docs);g.insertAdjacentHTML('beforeend',r.docs.map((d,i)=>cardHTML(d,off+i)).join(''));bindCards(g,docs);$('#cnt').textContent=r.total.toLocaleString()+' titles';$('#more').hidden=docs.length>=r.total;if(!r.total)g.innerHTML='<p style="color:var(--dim)">Nothing found. Try another word or turn off "Cleared only".</p>'}catch(e){g.innerHTML='<p style="color:var(--dim)">Couldn\'t reach the Archive. Check your connection and retry.</p>'}}
+  $('#more').onclick=()=>{page++;load()};load();
+}
+
+function route(){
+  const k=(location.hash.slice(1)||'home').split('/')[0];
+  if(!k.startsWith('play=')){document.querySelectorAll('.ov').forEach(o=>o.remove());document.body.style.overflow=''}
+  if(k.startsWith('search=')){current='';tabs();const term=decodeURIComponent(k.slice(7));$('#q').value=term;return doSearch(term)}
+  if(k.startsWith('play=')){const id=decodeURIComponent(k.slice(5));if(!$('.ov'))getMeta(id).then(m=>open({identifier:id,title:first(m.metadata?.title)||id,mediatype:m.metadata?.mediatype,collection:m.metadata?.collection},true));if(!app.children.length){current='home';tabs();SECTIONS.home.rows.forEach(r=>addRow(r));}return}
+  current=SECTIONS[k]?k:'home';tabs();window.scrollTo(0,0);app.innerHTML='';
+  if(current==='mylist'){const l=store.get('list',[]),c=store.get('cont',[]);
+    app.innerHTML=`<div class="ghead"><div><div class="kick">Saved on this device</div><h1>My List</h1></div></div>`;
+    if(c.length)addRow({title:'Continue watching',docs:c});
+    if(l.length)addRow({title:'My List',docs:l});
+    if(!l.length&&!c.length)app.insertAdjacentHTML('beforeend','<p style="padding:0 max(16px,4vw);color:var(--dim)">Nothing saved yet. Hit "+ My List" on any title.</p>');
+    return}
+  const sec=SECTIONS[current];
+  const c=store.get('cont',[]);
+  hero(sec.rows[0]);
+  if(current==='home'&&c.length)addRow({title:'Continue watching',docs:c});
+  sec.rows.forEach(r=>addRow(r));
+}
+
+let st;$('#q').addEventListener('input',e=>{clearTimeout(st);const v=e.target.value.trim();st=setTimeout(()=>{if(v.length>1)location.hash='search='+encodeURIComponent(v);else if(!v)location.hash='home'},450)});
+function doSearch(term){const t=term.replace(/["\\]/g,'');
+  gridView('“'+term+'”',`(title:(${t}) OR creator:(${t}) OR subject:(${t})) AND mediatype:(movies OR audio OR etree OR software) AND NOT collection:(stream_only OR inlibrary OR printdisabled)`,'downloads desc',true)}
+
+/* ------ player ------ */
+async function open(d,autoplay){
+  const id=d.identifier;history.replaceState(null,'','#play='+encodeURIComponent(id));
+  const k=kind(d);const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',first(d.title)||id);
+  const embed=`${IA}/embed/${encodeURIComponent(id)}${k==='audio'?'?playlist=1':''}`;
+  ov.innerHTML=`<div class="pl"><button class="x" aria-label="Close">×</button>
+   <div class="stage ${k==='audio'?'audio':''}"><div class="cover" style="background-image:url('${thumb(id)}')"><div class="play"><i></i></div></div></div>
+   <div class="info"><div><div class="kick">${k==='game'?'Playable in your browser':k==='audio'?'Listen':'Watch'} · Streaming from archive.org</div><h2>${esc(first(d.title)||id)}</h2><div class="meta" id="mm"></div><div class="desc" id="md">Loading details…</div></div>
+   <div class="side"><dl id="mdl"></dl><div class="acts"><button class="b pri" id="pp">▶ Play</button><button class="b" id="ml">${inList(id)?'✓ In My List':'+ My List'}</button><button class="b" id="sh">Share</button><a class="b" href="${IA}/details/${encodeURIComponent(id)}" target="_blank" rel="noopener">Open on archive.org</a></div>
+   <div class="rights" id="rt"></div></div></div><div class="more-like" id="like"></div></div>`;
+  document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const close=()=>{ov.remove();document.body.style.overflow='';history.replaceState(null,'',location.pathname+'#'+(current||'home'))};
+  $('.x',ov).onclick=close;ov.onclick=e=>{if(e.target===ov)close()};const kd=e=>{if(e.key==='Escape'){close();removeEventListener('keydown',kd)}};addEventListener('keydown',kd);
+  const play=()=>{$('.stage',ov).innerHTML=`<iframe src="${embed}" allow="autoplay; fullscreen; gamepad" allowfullscreen title="${esc(first(d.title))}"></iframe>`;pushCont(d);if(k==='game')toast('Click inside the game, then use your keyboard or a controller')};
+  $('.cover',ov).onclick=play;$('#pp',ov).onclick=play;if(autoplay)play();
+  $('#ml',ov).onclick=e=>{toggleList(d);e.target.textContent=inList(id)?'✓ In My List':'+ My List'};
+  $('#sh',ov).onclick=async()=>{const url=location.origin+location.pathname+'#play='+encodeURIComponent(id);try{if(navigator.share)await navigator.share({title:first(d.title),url});else{await navigator.clipboard.writeText(url);toast('Link copied')}}catch(e){}};
+  try{const m=await getMeta(id);const md=m.metadata||{};
+    const files=(m.files||[]);const lu=String(first(md.licenseurl)||'');const L=/publicdomain/i.test(lu)?'Public domain':/creativecommons/i.test(lu)?'Creative Commons':'';
+    $('#mm',ov).innerHTML=[md.year||String(md.date||'').slice(0,4),first(md.runtime),md.mediatype,L&&`<b>${L}</b>`].filter(Boolean).map(x=>`<span>${x.startsWith&&x.startsWith('<b>')?x:esc(x)}</span>`).join('<span>·</span>');
+    const desc=String(first(md.description)||'No description from the uploader.').replace(/<(?!\/?(a|br|p|b|i|em|strong)\b)[^>]*>/gi,'').replace(/<a /gi,'<a target="_blank" rel="noopener nofollow" ');
+    const tmp=document.createElement('div');tmp.innerHTML=desc;tmp.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{if(!['href','target','rel'].includes(a.name)||(a.name==='href'&&!/^https?:/i.test(a.value)))n.removeAttribute(a.name)}));$('#md',ov).innerHTML=tmp.innerHTML;
+    const row=(a,b)=>b?`<dt>${a}</dt><dd>${esc(b)}</dd>`:'';
+    $('#mdl',ov).innerHTML=row('By',[].concat(md.creator||[]).join(', '))+row('Date',md.date)+row('Collection',[].concat(md.collection||[]).slice(0,3).join(', '))+row('Subjects',[].concat(md.subject||[]).slice(0,6).join(', '))+row('Files',files.length?files.length+' files':'')+row('Plays',md.downloads?(+md.downloads).toLocaleString():'');
+    $('#rt',ov).innerHTML=L?`<b>${L}.</b> The Archive marks this item ${L==='Public domain'?'public domain':'Creative Commons'} (<a style="color:var(--teal)" href="${esc(lu)}" target="_blank" rel="noopener">terms</a>). It is streamed from archive.org; nothing is stored here.`:`<b>Streamed from archive.org.</b> The Archive publishes this item; its rights are set by the Archive and the uploader. BilloTech only shows it in the Archive's own player and stores nothing.`;
+    const s=[].concat(md.subject||[])[0];const col=[].concat(md.collection||[]).find(c=>!/^fav-|^community/.test(c));
+    if(col){const like=$('#like',ov);const q=`collection:(${col})${s?` AND subject:("${String(s).replace(/"/g,'')}")`:''} AND NOT identifier:(${id})`;
+      const r=await search(q,{rows:20}).catch(()=>({docs:[]}));const docs=r.docs.length?r.docs:(await search(`collection:(${col}) AND NOT identifier:(${id})`,{rows:20}).catch(()=>({docs:[]}))).docs;
+      if(docs.length){like.innerHTML=`<div class="row" style="margin-top:0"><h2>More like this</h2><div class="rail-wrap"><div class="rail">${docs.map((x,i)=>cardHTML(x,i)).join('')}</div></div></div>`;like.querySelectorAll('.card').forEach(c=>c.onclick=()=>{close();open(docs[+c.dataset.i],true)})}}
+  }catch(e){$('#md',ov).textContent='Details unavailable right now; the player still works.'}
+}
+const slim=d=>({identifier:d.identifier,title:first(d.title),creator:first(d.creator),year:d.year,mediatype:d.mediatype,collection:[].concat(d.collection||[]).slice(0,3),licenseurl:first(d.licenseurl)});
+function inList(id){return store.get('list',[]).some(x=>x.identifier===id)}
+function toggleList(d){let l=store.get('list',[]);if(inList(d.identifier)){l=l.filter(x=>x.identifier!==d.identifier);toast('Removed from My List')}else{l.unshift(slim(d));toast('Added to My List')}store.set('list',l.slice(0,200))}
+function pushCont(d){let c=store.get('cont',[]).filter(x=>x.identifier!==d.identifier);c.unshift(slim(d));store.set('cont',c.slice(0,30))}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+
+addEventListener('hashchange',()=>{if(!location.hash.startsWith('#play='))route()});
+route();
+})();
+</script>
+</body>
+</html>
