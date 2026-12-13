@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Billo Public Domain Atlas · Search every open library at once</title>
+<meta name="description" content="What is public domain and openly available, counted and organized: the Internet Archive, Wikimedia Commons, Library of Congress, NASA, Project Gutenberg, the Met, Smithsonian and more. One search box across all of them.">
+<link rel="icon" href="/billotech/apps/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/billotech/apps/app.css">
+<style>
+[hidden]{display:none!important}
+:root{--pad:max(16px,4vw)}
+body{overflow-x:hidden}
+.ab{padding:0 var(--pad)}
+main{max-width:1240px;margin:0 auto;padding:0 var(--pad) 80px}
+.kick{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font:400 clamp(42px,7.6vw,92px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:10px 0 0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--teal)}
+h2{font:400 clamp(28px,4.2vw,46px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0 0}
+h3{font:600 15px Outfit,sans-serif;margin:0}
+p{color:#cfcfcf;line-height:1.6;max-width:70ch}
+.lede{color:#d6d6d6;font-size:clamp(16px,1.6vw,19px);max-width:62ch;margin:18px 0 0}
+section{padding-block:clamp(38px,6vw,68px);border-top:1px solid var(--ln)}section:first-of-type{border-top:0}
+/* search */
+.find{display:flex;border:2px solid var(--teal);margin-top:26px;background:#000}
+.find input{flex:1;min-width:0;background:none;border:0;color:#fff;font:500 clamp(17px,2vw,22px) Outfit,sans-serif;padding:16px 18px}
+.find input:focus{outline:none}
+.find button{border:0;background:var(--teal);color:var(--ink);font:700 14px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:0 26px;cursor:pointer}
+.find button:hover{background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--ln2);background:none;color:var(--tx);font:600 12px Outfit,sans-serif;padding:7px 11px;cursor:pointer;letter-spacing:.04em;display:flex;gap:7px;align-items:center}
+.chip i{width:8px;height:8px;background:var(--dim)}.chip.on{border-color:var(--teal)}.chip.on i{background:var(--teal)}
+.chip small{font:11px "JetBrains Mono",monospace;color:var(--dim)}
+.try{font:12px "JetBrains Mono",monospace;color:var(--dim);margin-top:12px}.try a{color:var(--teal);cursor:pointer;margin-right:10px}
+.res{margin-top:26px}
+.src{margin-top:26px}
+.src h3{display:flex;align-items:baseline;gap:10px;font:400 22px Anton,sans-serif;text-transform:uppercase}
+.src h3 small{font:11px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.06em}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:10px 0 14px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.it{flex:none;width:190px;background:var(--p2);border:1px solid var(--ln);text-decoration:none;transition:border-color .15s,transform .15s}
+.it:hover,.it:focus-visible{border-color:var(--teal);transform:translateY(-3px);outline:none}
+.it .im{height:140px;background:#0b0b0e center/cover no-repeat;position:relative}
+.it .im span{position:absolute;left:6px;top:6px;font:600 10px "JetBrains Mono",monospace;background:var(--teal);color:var(--ink);padding:2px 6px}
+.it .tx{padding:8px 10px 10px}.it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 13px/1.3 Outfit,sans-serif;min-height:2.6em}
+.it small{display:block;font:11px "JetBrains Mono",monospace;color:var(--dim);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg{font:12px "JetBrains Mono",monospace;color:var(--dim);padding:10px 0}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:26px}
+.nums div{background:#000;padding:20px}
+.nums b{display:block;font:400 clamp(28px,3.4vw,42px)/1 Anton,Impact,sans-serif}.nums b.t{color:var(--teal)}
+.nums span{font:11px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:11px "JetBrains Mono",monospace;color:var(--dim);margin:22px 0 10px;text-transform:uppercase;letter-spacing:.08em}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-2px}
+.c1{background:var(--teal)}.c2{background:var(--pur)}.c3{background:var(--warn)}
+.bar{display:grid;grid-template-columns:minmax(110px,190px) 1fr minmax(150px,auto);gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}
+.bar .nm{font:600 14px Outfit,sans-serif}.bar .nm small{display:block;font:11px "JetBrains Mono",monospace;color:var(--dim);font-weight:400}
+.trk{display:flex;height:22px;background:#15151a;min-width:0}.trk i{display:block;height:100%}
+.bar .v{font:12px "JetBrains Mono",monospace;text-align:right}.bar .v small{display:block;color:var(--teal)}
+.dec{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:220px;margin-top:22px;border-bottom:1px solid var(--ln2)}
+.dec div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:1px;position:relative}
+.dec i{display:block;min-height:1px}
+.dec div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#000;font:11px "JetBrains Mono",monospace;padding:4px 7px;white-space:nowrap;z-index:3}
+.decl{overflow:hidden;display:grid;grid-template-columns:repeat(14,1fr);gap:4px;font:10px "JetBrains Mono",monospace;color:var(--dim);text-align:center;margin-top:6px}
+.decl .pd{color:var(--teal)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:22px}
+.tiers div{background:#000;padding:20px;min-width:0}.tiers p{font-size:14.5px;margin:8px 0 0}
+.tiers .t1{box-shadow:inset 0 3px 0 var(--teal)}.tiers .t2{box-shadow:inset 0 3px 0 var(--pur)}.tiers .t3{box-shadow:inset 0 3px 0 var(--warn)}.tiers .t4{box-shadow:inset 0 3px 0 var(--bad)}
+.tiers b.n{font:400 30px Anton,sans-serif;display:block;margin-top:8px}
+/* sources */
+.cat{margin-top:30px}.cat>h3{font:400 24px Anton,sans-serif;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:12px}
+.card{background:var(--p1);border:1px solid var(--ln);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card .cnt{font:400 22px Anton,sans-serif;color:var(--teal);white-space:nowrap}
+.card p{font-size:13.5px;margin:0;line-height:1.5}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tag{font:10.5px "JetBrains Mono",monospace;border:1px solid var(--ln2);padding:2px 7px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.tag.ok{border-color:var(--teal);color:var(--teal)}.tag.key{border-color:var(--warn);color:var(--warn)}
+.card a{color:var(--teal);font:12px "JetBrains Mono",monospace;text-decoration:none}.card a:hover{text-decoration:underline}
+.use{color:#fff!important}
+code{font:13px "JetBrains Mono",monospace;background:var(--p2);padding:1px 6px;color:#fff}
+@media (max-width:760px){.bar{grid-template-columns:1fr auto}.bar .trk{grid-column:1/-1;order:3}.find button{padding:0 16px}.decl{font-size:8px}.decl span:nth-child(even){visibility:hidden}.ab-state{display:none}}
+</style>
+</head>
+<body>
+<header class="ab">
+  <a class="ab-mark" href="../"><img src="/billotech/apps/mark.svg" alt=""><span class="ab-name">Billo<em>Archive</em> TV</span></a>
+  <div class="ab-doc"><span class="ab-state" id="built">Public Domain Atlas</span></div>
+  <div class="ab-acts"><a class="b" href="../report/">Report</a><a class="b pri" href="../">Player</a></div>
+</header>
+<main>
+<section>
+  <div class="kick">Public Domain Atlas</div>
+  <h1>Everything open, <em>one search.</em></h1>
+  <p class="lede">Type anything. The Atlas asks nine open libraries at once and shows only what each one marks public domain or CC0. Results open at the source; Internet Archive results play in Archive TV.</p>
+  <form class="find" id="f"><input id="q" type="search" placeholder="Try: Houston, jazz, Frederick Douglass, moon landing" aria-label="Search public-domain libraries" autocomplete="off"><button>Search</button></form>
+  <div class="chips" id="chips"></div>
+  <div class="try">Try <a>Houston</a><a>jazz</a><a>Frederick Douglass</a><a>moon landing</a><a>boxing</a><a>Charlie Chaplin</a></div>
+  <div class="res" id="res"></div>
+</section>
+
+<section>
+  <div class="kick">The size of it</div>
+  <h2>What's out there, counted</h2>
+  <div class="nums" id="nums"></div>
+</section>
+
+<section>
+  <div class="kick">Internet Archive</div>
+  <h2>Public domain by media type</h2>
+  <p>Teal is marked public domain by the uploader. Purple is Creative Commons. Gold is anything dated before 1931, which is public domain by age in the US whether or not anyone marked it.</p>
+  <div class="legend"><span><i class="c1"></i>Marked public domain</span><span><i class="c2"></i>Creative Commons</span><span><i class="c3"></i>Dated before 1931</span></div>
+  <div id="bars"></div>
+</section>
+
+<section>
+  <div class="kick">By decade</div>
+  <h2>When the public-domain items were made</h2>
+  <p>Items marked public domain on the Archive, by the year on the item. Hover a bar for counts. The teal labels are decades that are public domain by age.</p>
+  <div class="legend"><span><i class="c1"></i>Film & video</span><span><i class="c2"></i>Audio</span><span><i class="c3"></i>Books & texts (÷20)</span></div>
+  <div class="dec" id="dec"></div><div class="decl" id="decl"></div>
+</section>
+
+<section>
+  <div class="kick">How far to trust the mark</div>
+  <h2>Four levels of "public domain"</h2>
+  <p>The study turned up a problem: on the Archive, "public domain" is a box the uploader ticks. 115,040 videos from the 2020s carry it, including phone-app templates. So the mark alone is not proof. Rank it like this.</p>
+  <div class="tiers" id="tiers"></div>
+</section>
+
+<section>
+  <div class="kick">The open shelf</div>
+  <h2>Every library found, organized</h2>
+  <p>Each card shows the live count, whether it needs a key, and whether a web page can call it directly. Nothing found was thrown away: libraries that need a free key are listed and waiting.</p>
+  <div id="cats"></div>
+</section>
+
+<section>
+  <div class="kick">The API</div>
+  <h2>Use it from any Billo tool</h2>
+  <p>The whole atlas is one file any tool or agent can read: <a href="pd_atlas.json" style="color:var(--teal)"><code>pd_atlas.json</code></a>. In Billo OS the same data sits in the <code>public_domain</code> schema (<code>sources</code>, <code>archive_counts</code>, <code>archive_decades</code>), refreshed with <code>select public_domain.load_atlas();</code>. Rebuild it any time with <code>pd_atlas.py</code> in the billo-os repo.</p>
+</section>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>Number(n).toLocaleString();
+const big=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e3?Math.round(n/1e3)+'K':String(n);
+const J=(u,o)=>fetch(u,{signal:AbortSignal.timeout(60000),...o}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const e=encodeURIComponent, first=v=>Array.isArray(v)?v[0]:v;
+
+/* one adapter per library: returns [{title, by, img, url, tag}] and asks only for public-domain / CC0 items */
+const A=[
+ {id:'ia',name:'Internet Archive',note:'plays in Archive TV',go:async q=>{const u=new URL('https://archive.org/advancedsearch.php');u.searchParams.set('q',`(${q.replace(/["\\()]/g,'')}) AND licenseurl:*publicdomain* AND mediatype:(movies OR audio OR texts OR image) AND NOT collection:(adultimages OR no-preview)`);['identifier','title','creator','year','mediatype'].forEach(f=>u.searchParams.append('fl[]',f));u.searchParams.append('sort[]','downloads desc');u.searchParams.set('rows',14);u.searchParams.set('output','json');
+   const j=await J(u);return{total:j.response.numFound,items:j.response.docs.map(d=>({title:first(d.title),by:[d.year,first(d.creator)].filter(Boolean).join(' · '),img:'https://archive.org/services/img/'+e(d.identifier),url:/movies|audio/.test(d.mediatype)?'../#play='+e(d.identifier):'https://archive.org/details/'+e(d.identifier),tag:d.mediatype}))}}},
+ {id:'commons',name:'Wikimedia Commons',note:'public-domain files only',go:async q=>{const j=await J(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${e(q+' filetype:bitmap|video|audio')}&gsrnamespace=6&gsrlimit=40&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=LicenseShortName|Artist&iiurlwidth=400`);
+   const it=Object.values(j.query?.pages||{}).map(p=>({p,ii:p.imageinfo?.[0]})).filter(x=>x.ii&&/public domain|^pd|cc0/i.test(x.ii.extmetadata?.LicenseShortName?.value||'')).slice(0,14);
+   return{items:it.map(({p,ii})=>({title:p.title.replace(/^File:|\.\w+$/g,''),by:ii.extmetadata.LicenseShortName.value,img:ii.thumburl,url:ii.descriptionurl,tag:'PD'}))}}},
+ {id:'loc',name:'Library of Congress',note:'prints & photographs',go:async q=>{const j=await J(`https://www.loc.gov/pictures/search/?q=${e(q)}&fo=json&c=14`);return{total:j.search?.hits,items:(j.results||[]).map(r=>({title:r.title,by:[r.created_published_date,r.creator].filter(Boolean).join(' · '),img:(r.image?.full||r.image?.thumb||'').replace(/^\/\//,'https://'),url:(r.links?.item||'').replace(/^\/\//,'https://'),tag:'LoC'}))}}},
+ {id:'nasa',name:'NASA',note:'US government work',go:async q=>{const j=await J(`https://images-api.nasa.gov/search?q=${e(q)}&media_type=image,video&page_size=14`);return{total:j.collection.metadata.total_hits,items:j.collection.items.map(i=>({title:i.data[0].title,by:(i.data[0].date_created||'').slice(0,4)+' · '+(i.data[0].center||'NASA'),img:i.links?.[0]?.href,url:'https://images.nasa.gov/details/'+e(i.data[0].nasa_id),tag:i.data[0].media_type}))}}},
+ {id:'gutenberg',name:'Project Gutenberg',note:'public-domain books',go:async q=>{const j=await J(`https://gutendex.com/books/?search=${e(q)}`);return{total:j.count,items:j.results.filter(b=>b.copyright===false).slice(0,14).map(b=>({title:b.title,by:(b.authors||[]).map(a=>a.name).join('; '),img:b.formats['image/jpeg'],url:'https://www.gutenberg.org/ebooks/'+b.id,tag:'book'}))}}},
+ {id:'aic',name:'Art Institute of Chicago',note:'CC0 art',go:async q=>{const j=await J(`https://api.artic.edu/api/v1/artworks/search?q=${e(q)}&query[term][is_public_domain]=true&fields=id,title,artist_title,date_display,image_id&limit=14`);return{total:j.pagination.total,items:j.data.filter(d=>d.image_id).map(d=>({title:d.title,by:[d.date_display,d.artist_title].filter(Boolean).join(' · '),img:`https://www.artic.edu/iiif/2/${d.image_id}/full/400,/0/default.jpg`,url:'https://www.artic.edu/artworks/'+d.id,tag:'CC0'}))}}},
+ {id:'cma',name:'Cleveland Museum of Art',note:'CC0 art',go:async q=>{const j=await J(`https://openaccess-api.clevelandart.org/api/artworks/?q=${e(q)}&cc0=1&has_image=1&limit=14`);return{total:j.info.total,items:j.data.map(d=>({title:d.title,by:[d.creation_date,d.creators?.[0]?.description].filter(Boolean).join(' · '),img:d.images?.web?.url,url:d.url,tag:'CC0'}))}}},
+ {id:'met',name:'The Met',note:'Open Access only',go:async q=>{const j=await J(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=${e(q)}&hasImages=true&limit=24`);const o=await Promise.all((j.objectIDs||[]).slice(0,24).map(i=>J('https://collectionapi.metmuseum.org/public/collection/v1/objects/'+i).catch(()=>null)));
+   return{total:j.total,items:o.filter(x=>x&&x.isPublicDomain&&x.primaryImageSmall).slice(0,14).map(x=>({title:x.title,by:[x.objectDate,x.artistDisplayName].filter(Boolean).join(' · '),img:x.primaryImageSmall,url:x.objectURL,tag:'CC0'}))}}},
+ {id:'openverse',name:'Openverse',note:'public-domain mark + CC0',go:async q=>{const j=await J(`https://api.openverse.org/v1/images/?q=${e(q)}&license=pdm,cc0&page_size=14`);return{total:j.result_count,items:j.results.map(r=>({title:r.title,by:[r.creator,r.source].filter(Boolean).join(' · '),img:r.thumbnail,url:r.foreign_landing_url,tag:(r.license||'').toUpperCase()}))}}},
+];
+let on=new Set(A.map(a=>a.id)),runId=0;
+const chips=$('#chips');
+const drawChips=()=>{chips.innerHTML=A.map(a=>`<button type="button" class="chip ${on.has(a.id)?'on':''}" data-id="${a.id}" aria-pressed="${on.has(a.id)}"><i></i>${esc(a.name)}<small id="n-${a.id}"></small></button>`).join('');chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{on.has(c.dataset.id)?on.delete(c.dataset.id):on.add(c.dataset.id);drawChips();if($('#q').value.trim())run($('#q').value.trim())})};
+drawChips();
+function run(q){
+  const my=++runId;history.replaceState(null,'','#q='+e(q));const res=$('#res');
+  res.innerHTML=A.filter(a=>on.has(a.id)).map(a=>`<div class="src" id="s-${a.id}"><h3>${esc(a.name)} <small>${esc(a.note)}</small></h3><div class="msg">Asking…</div></div>`).join('');
+  A.filter(a=>on.has(a.id)).forEach(async a=>{const box=()=>$('#s-'+a.id);
+    try{const r=await a.go(q);if(my!==runId||!box())return;const items=(r.items||[]).filter(i=>i.title);
+      const n=$('#n-'+a.id);if(n)n.textContent=r.total!=null?big(r.total):items.length;
+      box().innerHTML=`<h3>${esc(a.name)} <small>${r.total!=null?N(r.total)+' matches · ':''}${esc(a.note)}</small></h3>`+(items.length?`<div class="rail">${items.map(i=>`<a class="it" href="${esc(i.url)}" ${i.url.startsWith('../')?'':'target="_blank" rel="noopener"'}><div class="im" style="background-image:url('${esc(i.img||'')}')">${i.tag?`<span>${esc(i.tag)}</span>`:''}</div><div class="tx"><b>${esc(i.title)}</b><small>${esc(i.by||'')}</small></div></a>`).join('')}</div>`:'<div class="msg">Nothing public domain here for that search.</div>');
+    }catch(err){if(my===runId&&box())box().querySelector('.msg').textContent=/429/.test(err.message)?'This library asked us to slow down. Try again in a minute.':'This library did not answer in time.';console.warn(a.id,err.message)}})}
+$('#f').onsubmit=ev=>{ev.preventDefault();const q=$('#q').value.trim();if(q)run(q)};
+document.querySelectorAll('.try a').forEach(a=>a.onclick=()=>{$('#q').value=a.textContent;run(a.textContent);});
+const h=decodeURIComponent((location.hash.match(/^#q=(.*)/)||[])[1]||'');if(h){$('#q').value=h;run(h)}
+
+/* ---- the studied numbers ---- */
+J('pd_atlas.json').then(a=>{
+  const S=a.sources,AR=a.archive,by=id=>S.find(s=>s.id===id)||{};
+  $('#built').textContent='Counted '+new Date(a.meta.built_utc).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+  const old=AR.media.reduce((t,m)=>t+m.pre1931,0),cc=AR.media.reduce((t,m)=>t+m.cc,0);
+  $('#nums').innerHTML=[[big(by('ia_pd').count),'Archive items marked public domain','t'],[big(old),'Archive items dated before 1931','t'],[big(cc),'Archive items under Creative Commons',''],[big(by('commons').count),'Free files on Wikimedia Commons',''],[big(by('si').count),'Smithsonian CC0 items with media',''],[big(by('gutenberg').count),'Public-domain books on Gutenberg',''],[S.filter(s=>s.status!=='listed').length+' + '+S.filter(s=>s.status==='listed').length,'Libraries probed live + listed','']].map(([b,s,c])=>`<div><b class="${c}">${b}</b><span>${s}</span></div>`).join('');
+  const mx=Math.max(...AR.media.map(m=>Math.max(m.pd+m.cc,m.pre1931)));
+  $('#bars').innerHTML=AR.media.map(m=>`<div class="bar"><div class="nm">${esc(m.label)}<small>${N(m.total)} items in all</small></div><div><div class="trk" style="margin-bottom:3px"><i class="c1" style="width:${m.pd/mx*100}%"></i><i class="c2" style="width:${m.cc/mx*100}%"></i></div><div class="trk" style="height:8px"><i class="c3" style="width:${m.pre1931/mx*100}%"></i></div></div><div class="v">${N(m.pd)} marked PD<small>${N(m.pre1931)} before 1931</small></div></div>`).join('');
+  const D=AR.decades,dm=Math.max(...D.map(d=>d.movies+d.audio+d.texts/20));
+  $('#dec').innerHTML=D.map(d=>`<div data-t="${d.label}: ${N(d.movies)} video · ${N(d.audio)} audio · ${N(d.texts)} texts" tabindex="0"><i class="c3" style="height:${d.texts/20/dm*100}%"></i><i class="c2" style="height:${d.audio/dm*100}%"></i><i class="c1" style="height:${d.movies/dm*100}%"></i></div>`).join('');
+  $('#decl').innerHTML=D.map((d,i)=>`<span class="${i<4?'pd':''}">${d.label.replace('Before ','<')}</span>`).join('');
+  const oldPD=k=>D.slice(0,4).reduce((t,d)=>t+d[k],0),recent=D.slice(-1)[0];
+  $('#tiers').innerHTML=[
+   ['t1','1 · Safest','Public domain by age',N(old),'Published before 1931. Public domain in the US no matter who uploaded it. Sound recordings are stricter: before 1926.'],
+   ['t1','2 · Strong','Released by the maker',big(by('si').count+by('aic').count+by('cma').count+by('nasa').count),'Museums and agencies that released their own files: Smithsonian, Art Institute of Chicago, Cleveland, NASA, plus LibriVox and Gutenberg.'],
+   ['t2','3 · Check each one','Marked by an uploader, older work',N(oldPD('movies')+oldPD('audio')+oldPD('texts')),'Archive items marked public domain and dated before 1930. Usually right. Films from 1931 to 1963 can also be public domain if the copyright was never renewed, but each needs a check.'],
+   ['t4','4 · Do not rely on it','Marked by an uploader, recent work',N(recent.movies+recent.audio),'Videos and audio from the 2020s marked public domain. Many are uploads the person had no right to release. Treat as unknown.']
+  ].map(([c,k,t,n,p])=>`<div class="${c}"><div class="kick">${k}</div><h3 style="margin-top:6px">${t}</h3><b class="n">${n}</b><p>${p}</p></div>`).join('');
+  const order=['Everything','Film & video','Audio & music','Books & text','Images & art','Science & data'];
+  $('#cats').innerHTML=order.map(c=>{const L=S.filter(s=>s.category===c);return L.length?`<div class="cat"><h3>${esc(c)}</h3><div class="grid">${L.map(s=>`<div class="card"><div class="top"><h3>${esc(s.name)}</h3>${s.count?`<span class="cnt">${big(s.count)}</span>`:''}</div><p>${esc(s.basis)}</p>${s.billo_use?`<p class="use">→ ${esc(s.billo_use)}</p>`:''}<div class="tags"><span class="tag ${/^none/.test(s.key)?'ok':'key'}">${/^none/.test(s.key)?'No key':esc(s.key)}</span>${s.browser_ok?'<span class="tag ok">Works in the browser</span>':''}${s.status==='listed'?'<span class="tag">Listed, not wired yet</span>':A.some(x=>x.id===s.id||(s.id==='ia_pd'&&x.id==='ia'))?'<span class="tag ok">In the search above</span>':''}</div><div><a href="${esc(s.home)}" target="_blank" rel="noopener">Site</a>${s.api?` · <a href="${esc(s.api)}" target="_blank" rel="noopener">API</a>`:''}</div></div>`).join('')}</div></div>`:''}).join('');
+});
+})();
+</script>
+</body>
+</html>

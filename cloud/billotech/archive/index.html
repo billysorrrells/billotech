@@ -178,7 +178,7 @@ footer .fl{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap;font:11px "JetB
 <footer>
   <div><b>Billo Archive TV is a viewer, not a host.</b> Every title here lives on the Internet Archive (archive.org). This page searches the Archive's public catalog and plays each item in the Archive's own embedded player, streamed from the Archive's servers. BilloTech stores, copies and re-uploads nothing.</div>
   <div><b>Rights stay with the item.</b> The Archive sets each item's terms. Titles marked <span class="badge" style="position:static">PD</span> are marked public domain and <span class="badge cc" style="position:static">CC</span> carry a Creative Commons license. Switch on "Cleared only" to see just those. Rights questions about an item go to the Archive: <a href="https://archive.org/about/terms.php" target="_blank" rel="noopener">archive.org terms</a>. Support the Archive: <a href="https://archive.org/donate" target="_blank" rel="noopener">donate</a>.</div>
-  <div class="fl"><a href="report/">How this was studied: the report</a><a href="https://archive.org/donate" target="_blank" rel="noopener">Support the Internet Archive</a><span>A BilloTech viewer · Billy Sorrells Entertainment</span></div>
+  <div class="fl"><a href="public-domain/">Public Domain Atlas: search every open library</a><a href="report/">How this was studied: the report</a><a href="https://archive.org/donate" target="_blank" rel="noopener">Support the Internet Archive</a><span>A BilloTech viewer · Billy Sorrells Entertainment</span></div>
 </footer>
 
 <script>
@@ -356,7 +356,7 @@ function paint(){
 let st;$('#q').addEventListener('input',e=>{clearTimeout(st);const v=e.target.value.trim();st=setTimeout(()=>{if(v.length>1)location.hash='search='+encodeURIComponent(v);else if(!v)location.hash='home'},450)});
 addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)&&!$('.ov')){e.preventDefault();$('#q').focus()}});
 function doSearch(term){const t=term.replace(/["\\()]/g,'');
-  gridView('“'+term+'”',`(title:(${t}) OR creator:(${t}) OR subject:(${t})) AND mediatype:(movies OR audio OR etree OR software) AND NOT collection:(stream_only OR inlibrary OR printdisabled)`,'downloads desc',true)}
+  gridView('“'+term+'”',`(title:(${t}) OR creator:(${t}) OR subject:(${t})) AND mediatype:(movies OR audio OR etree OR software) AND NOT collection:(stream_only OR inlibrary OR printdisabled OR adultimages OR no-preview)`,'downloads desc',true)}
 
 /* ------ player ------ */
 async function open(d,autoplay){
