@@ -1,0 +1,57 @@
+{
+ "built_utc": "2026-12-13T23:37:22Z",
+ "items": 10392,
+ "parts": [
+  "part-000.json",
+  "part-001.json",
+  "part-002.json",
+  "part-003.json",
+  "part-004.json",
+  "part-005.json",
+  "part-006.json",
+  "part-007.json",
+  "part-008.json",
+  "part-009.json",
+  "part-010.json",
+  "part-011.json",
+  "part-012.json",
+  "part-013.json",
+  "part-014.json",
+  "part-015.json",
+  "part-016.json",
+  "part-017.json",
+  "part-018.json",
+  "part-019.json",
+  "part-020.json",
+  "part-021.json",
+  "part-022.json",
+  "part-023.json",
+  "part-024.json",
+  "part-025.json"
+ ],
+ "by_source": {
+  "ia": 6429,
+  "gutenberg": 884,
+  "aic": 1000,
+  "cma": 1000,
+  "nasa": 1079
+ },
+ "by_tier": {
+  "1": 1513,
+  "2": 5242,
+  "3": 517,
+  "4": 3120
+ },
+ "by_kind": {
+  "film": 1814,
+  "audio": 1519,
+  "book": 2358,
+  "image": 1701,
+  "software": 1000,
+  "art": 2000
+ },
+ "linked_works": 439,
+ "items_in_linked_works": 1216,
+ "with_outside_ids": 3338,
+ "seconds": 103
+}

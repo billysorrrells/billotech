@@ -94,7 +94,7 @@ code{font:13px "JetBrains Mono",monospace;background:var(--p2);padding:1px 6px;c
 <section>
   <div class="kick">Public Domain Atlas</div>
   <h1>Everything open, <em>one search.</em></h1>
-  <p class="lede">Type anything. The Atlas asks nine open libraries at once and shows only what each one marks public domain or CC0. Results open at the source; Internet Archive results play in Archive TV.</p>
+  <p class="lede">Type anything. The Atlas checks the stored Billo Index first, then asks nine open libraries at once and shows only what each one marks public domain or CC0. Results open at the source; Internet Archive results play in Archive TV.</p>
   <form class="find" id="f"><input id="q" type="search" placeholder="Try: Houston, jazz, Frederick Douglass, moon landing" aria-label="Search public-domain libraries" autocomplete="off"><button>Search</button></form>
   <div class="chips" id="chips"></div>
   <div class="try">Try <a>Houston</a><a>jazz</a><a>Frederick Douglass</a><a>moon landing</a><a>boxing</a><a>Charlie Chaplin</a></div>
@@ -138,9 +138,17 @@ code{font:13px "JetBrains Mono",monospace;background:var(--p2);padding:1px 6px;c
 </section>
 
 <section>
+  <div class="kick">The Billo Index</div>
+  <h2>Every item, one shape, wired together</h2>
+  <p>The top items from each library are stored in one index. Each record keeps the outside IDs it came with (ISBN, Library of Congress number, WorldCat, Open Library, IMDb, NASA ID, museum accession number), its subjects and a trust level. The same work in different libraries shares a key, so the book, the audiobook and the film line up.</p>
+  <div class="nums" id="inums"></div>
+  <div class="cat"><h3>Works found in more than one library or format</h3><div class="grid" id="works"></div></div>
+</section>
+
+<section>
   <div class="kick">The API</div>
   <h2>Use it from any Billo tool</h2>
-  <p>The whole atlas is one file any tool or agent can read: <a href="pd_atlas.json" style="color:var(--teal)"><code>pd_atlas.json</code></a>. In Billo OS the same data sits in the <code>public_domain</code> schema (<code>sources</code>, <code>archive_counts</code>, <code>archive_decades</code>), refreshed with <code>select public_domain.load_atlas();</code>. Rebuild it any time with <code>pd_atlas.py</code> in the billo-os repo.</p>
+  <p>The whole atlas is one file any tool or agent can read: <a href="pd_atlas.json" style="color:var(--teal)"><code>pd_atlas.json</code></a>. In Billo OS the same data sits in the <code>public_domain</code> schema (<code>sources</code>, <code>archive_counts</code>, <code>archive_decades</code>), refreshed with <code>select public_domain.load_atlas();</code>. The item index is <code>public_domain.items</code>, with <code>public_domain.search('jazz', 'audio', 2)</code> for ranked search, <code>public_domain.find_by_id('oclc', '…')</code> to look up by any outside ID, and the <code>works</code> and <code>subject_counts</code> views. Rebuild it any time with <code>pd_atlas.py</code> in the billo-os repo.</p>
 </section>
 </main>
 <script>
@@ -153,7 +161,13 @@ const J=(u,o)=>fetch(u,{signal:AbortSignal.timeout(60000),...o}).then(r=>{if(!r.
 const e=encodeURIComponent, first=v=>Array.isArray(v)?v[0]:v;
 
 /* one adapter per library: returns [{title, by, img, url, tag}] and asks only for public-domain / CC0 items */
+let IDX=null;const loadIdx=()=>IDX||(IDX=J('index/manifest.json').then(m=>Promise.all(m.parts.map(p=>J('index/'+p))).then(ps=>{const it=ps.flat();const w={};it.forEach(x=>{x._t=(x.title+' '+x.creators.join(' ')+' '+x.subjects.join(' ')).toLowerCase();if(x.work_key)(w[x.work_key]=w[x.work_key]||[]).push(x)});return{it,w,m}})));
+const TIER=['','T1 by age','T2 by maker','T3 check','T4 unsure'];
 const A=[
+ {id:'billo',name:'Billo Index',note:'already stored · ranked by trust level',go:async q=>{const {it,w}=await loadIdx();const ws=q.toLowerCase().split(/\s+/).filter(Boolean);
+   const hit=it.filter(x=>ws.every(k=>x._t.includes(k))).map(x=>({x,s:(ws.every(k=>x.title.toLowerCase().includes(k))?1e9:0)+(5-x.tier)*1e7+Math.min(x.popularity,9e6)})).sort((a,b)=>b.s-a.s);
+   return{total:hit.length,items:hit.slice(0,20).map(({x})=>{const sib=x.work_key?(w[x.work_key]||[]).filter(y=>y!==x):[];const kinds=[...new Set(sib.map(y=>y.kind+' @ '+y.source))].slice(0,3);
+     return{title:x.title,by:[x.year,x.creators[0],kinds.length?'also: '+kinds.join(', '):''].filter(Boolean).join(' · '),img:x.thumb,url:x.source==='ia'&&/film|audio/.test(x.kind)?'../#play='+e(x.source_id):x.url,tag:TIER[x.tier]}})}}},
  {id:'ia',name:'Internet Archive',note:'plays in Archive TV',go:async q=>{const u=new URL('https://archive.org/advancedsearch.php');u.searchParams.set('q',`(${q.replace(/["\\()]/g,'')}) AND licenseurl:*publicdomain* AND mediatype:(movies OR audio OR texts OR image) AND NOT collection:(adultimages OR no-preview)`);['identifier','title','creator','year','mediatype'].forEach(f=>u.searchParams.append('fl[]',f));u.searchParams.append('sort[]','downloads desc');u.searchParams.set('rows',14);u.searchParams.set('output','json');
    const j=await J(u);return{total:j.response.numFound,items:j.response.docs.map(d=>({title:first(d.title),by:[d.year,first(d.creator)].filter(Boolean).join(' · '),img:'https://archive.org/services/img/'+e(d.identifier),url:/movies|audio/.test(d.mediatype)?'../#play='+e(d.identifier):'https://archive.org/details/'+e(d.identifier),tag:d.mediatype}))}}},
  {id:'commons',name:'Wikimedia Commons',note:'public-domain files only',go:async q=>{const j=await J(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${e(q+' filetype:bitmap|video|audio')}&gsrnamespace=6&gsrlimit=40&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=LicenseShortName|Artist&iiurlwidth=400`);
@@ -205,6 +219,12 @@ J('pd_atlas.json').then(a=>{
   const order=['Everything','Film & video','Audio & music','Books & text','Images & art','Science & data'];
   $('#cats').innerHTML=order.map(c=>{const L=S.filter(s=>s.category===c);return L.length?`<div class="cat"><h3>${esc(c)}</h3><div class="grid">${L.map(s=>`<div class="card"><div class="top"><h3>${esc(s.name)}</h3>${s.count?`<span class="cnt">${big(s.count)}</span>`:''}</div><p>${esc(s.basis)}</p>${s.billo_use?`<p class="use">→ ${esc(s.billo_use)}</p>`:''}<div class="tags"><span class="tag ${/^none/.test(s.key)?'ok':'key'}">${/^none/.test(s.key)?'No key':esc(s.key)}</span>${s.browser_ok?'<span class="tag ok">Works in the browser</span>':''}${s.status==='listed'?'<span class="tag">Listed, not wired yet</span>':A.some(x=>x.id===s.id||(s.id==='ia_pd'&&x.id==='ia'))?'<span class="tag ok">In the search above</span>':''}</div><div><a href="${esc(s.home)}" target="_blank" rel="noopener">Site</a>${s.api?` · <a href="${esc(s.api)}" target="_blank" rel="noopener">API</a>`:''}</div></div>`).join('')}</div></div>`:''}).join('');
 });
+loadIdx().then(({it,w,m})=>{
+  $('#inums').innerHTML=[[N(m.items),'Items stored','t'],[N(m.by_tier[1]+m.by_tier[2]),'In the two safest levels','t'],[N(m.with_outside_ids),'Carry an outside ID',''],[N(m.linked_works),'Linked works',''],[Object.keys(m.by_source).length,'Libraries indexed','']].concat(Object.entries(m.by_kind).map(([k,v])=>[N(v),k+' items',''])).map(([b,t,c])=>`<div><b class="${c}">${b}</b><span>${esc(t)}</span></div>`).join('');
+  const top=Object.entries(w).map(([k,v])=>({k,v,n:new Set(v.map(x=>x.source+x.kind)).size,p:v.reduce((t,x)=>t+x.popularity,0)})).filter(x=>x.n>1).sort((a,b)=>b.n-a.n||b.p-a.p).slice(0,12);
+  $('#works').innerHTML=top.map(({v})=>{const b=v.slice().sort((a,c)=>a.tier-c.tier||c.popularity-a.popularity);const by={};b.forEach(x=>{const key=x.kind+' · '+({ia:'Internet Archive',gutenberg:'Gutenberg',aic:'Art Institute',cma:'Cleveland',nasa:'NASA'}[x.source]||x.source);(by[key]=by[key]||[]).push(x)});
+    return`<div class="card"><div class="top"><h3>${esc(b[0].title.replace(/,? by .*$/i,''))}</h3><span class="cnt">${v.length}</span></div><p>${esc(b.find(x=>x.creators[0])?.creators[0]||'')}</p>${Object.entries(by).map(([k,xs])=>`<div><a href="${esc(xs[0].source==='ia'&&/film|audio/.test(xs[0].kind)?'../#play='+e(xs[0].source_id):xs[0].url)}" target="_blank" rel="noopener">${esc(k)}${xs.length>1?' ×'+xs.length:''}</a></div>`).join('')}</div>`}).join('');
+}).catch(()=>{});
 })();
 </script>
 </body>
