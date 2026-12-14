@@ -147,6 +147,22 @@ footer{border-top:1px solid var(--ln);margin-top:50px;padding:30px var(--pad);co
 footer b{color:#fff}footer a{color:var(--teal)}
 footer .fl{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap;font:11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ln);padding-top:14px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;font:600 13px Outfit,sans-serif;z-index:200;animation:rise .25s both}
+@media (max-width:1360px) and (min-width:821px){.tab{padding:0 7px;font-size:12px;letter-spacing:.04em}.sw span{display:none}.srch input{width:170px}}
+.ab .tabs{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+/* watch by decade rail */
+.decs{padding:8px var(--pad) 6px}
+.decs h2{font:400 clamp(24px,2.6vw,34px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}
+.decs .dr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(168px,1fr);gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.decs .dr::-webkit-scrollbar{display:none}
+.dt{position:relative;aspect-ratio:4/5;border:1px solid var(--ln2);text-decoration:none;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:#0b0b0e;transition:transform .2s,border-color .2s}
+.dt::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;filter:grayscale(.35) contrast(1.05);opacity:.55;transition:opacity .2s,transform .4s}
+.dt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.92))}
+.dt:hover,.dt:focus-visible{border-color:var(--teal);transform:translateY(-4px);outline:none}.dt:hover::before{opacity:.8;transform:scale(1.05)}
+.dt b,.dt span{position:relative;z-index:1}
+.dt b{font:400 46px/.9 Anton,Impact,sans-serif;letter-spacing:.01em}
+.dt span{font:500 12px/1.35 Outfit,sans-serif;color:#d0d0d0;margin-top:6px}
+.dt i{position:absolute;z-index:1;top:12px;left:12px;font:500 10px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--teal);text-transform:uppercase;font-style:normal}
+@media (max-width:600px){.decs .dr{grid-auto-columns:138px}.dt b{font-size:38px}.hero #hi{display:none}}
 @media (max-width:820px){
   :root{--card:168px}
   .k-sq{--card:132px}.k-cab{--card:150px}
@@ -228,7 +244,7 @@ const SECTIONS={
  movies:{label:'Movies',rows:['films','comedy','scifi','noir','western','silent','newfilms','prelinger']},
  tv:{label:'TV',rows:['tv','cartoons']},
  music:{label:'Music',rows:['concerts','dead','newshows','netlabels']},
- audio:{label:'Radio & Books',rows:['librivox','otr','otrcomedy','otrmystery']},
+ audio:{label:'Radio',rows:['librivox','otr','otrcomedy','otrmystery']},
  games:{label:'Games',rows:['arcade','console','dos','flash']},
  mylist:{label:'My List',rows:[]},
 };
@@ -286,7 +302,8 @@ function tabs(){const t=$('#tabs');t.innerHTML=Object.entries(SECTIONS).map(([k,
   t.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.k});
   const sw=$('#clr');sw.setAttribute('aria-checked',cleared);}
 $('#clr').onclick=()=>{cleared=!cleared;store.set('cleared',cleared);toast(cleared?'Showing only public-domain and Creative Commons titles':'Showing everything the Archive publishes');route()};
-const catRow=key=>{const r=CAT&&key&&CAT.rows.find(x=>x.key===key);if(!r)return null;let docs=r.ids.map(i=>norm(CAT.titles[i]));if(cleared)docs=docs.filter(d=>d.rights!=='unmarked');return{docs,total:r.total}};
+const NSFW=/\b(sex|sexy|nude|nudist|nudity|erotic|erotica|xxx|porn|playboy|bikini|striptease|burlesque|teaserama)\b/i;
+const catRow=key=>{const r=CAT&&key&&CAT.rows.find(x=>x.key===key);if(!r)return null;let docs=r.ids.map(i=>norm(CAT.titles[i])).filter(d=>!NSFW.test(d.title));if(cleared)docs=docs.filter(d=>d.rights!=='unmarked');return{docs,total:r.total}};
 
 function hero(def){
   clearInterval(heroTimer);const c=catRow(def.key);if(!c||c.docs.length<3)return heroLive(def);
@@ -356,6 +373,7 @@ function paint(){
   const rows=SECTIONS[current].rows.map(k=>ROWS[k]);
   hero(rows[0]);
   const c=store.get('cont',[]);if(current==='home'&&c.length)addRow({title:'Continue watching',docs:c});
+  if(current==='home')decadeRail();
   rows.forEach(r=>addRow(r));
 }
 
@@ -385,6 +403,13 @@ function decadesView(dec,yr){
    R('',`Live music ${W}`,`collection:etree AND ${yq}`,{shape:'sq'}),
    R('',`Games ${W}`,`collection:(internetarcade OR consolelivingroom OR softwarelibrary_msdos_games) AND ${yq}`,{shape:'cab'})
   ].forEach(r=>addRow(r));
+}
+
+const DEC_ART={'1920s':'TheGeneral','1930s':'1932PopeyePopeyeMeetsBettyBoop','1940s':'superman_1941','1950s':'Dragnet1951','1960s':'GreenAcresCompleteSeries','1970s':'KolchakTheNightStalker','1980s':'hogan-family-1986-s01-s06','1990s':'familymatters_202507','2000s':'Sintel','1910s':'Cops1922','1900s':'TheGreatTrainRobbery_555'};
+function decadeRail(){
+  const s=document.createElement('section');s.className='decs';
+  s.innerHTML=`<h2>Watch by decade</h2><div class="dr">${DEC.slice(2).map(d=>`<a class="dt" href="#decades/${d}" style="--img:url('${thumb(DEC_ART[d]||'')}')"><i>Retro TV</i><b>${d}</b><span>${esc(DEC_NOTE[d]||'')}</span></a>`).join('')}</div>`;
+  const first=app.querySelector('section.row');first?app.insertBefore(s,first):app.appendChild(s);
 }
 
 /* ------ transcripts: the Archive's own caption files (uploaded subtitles or its auto-captions) ------ */
