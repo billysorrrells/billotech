@@ -161,6 +161,10 @@ footer .fl{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap;font:11px "JetB
   .card:hover{transform:none}
   footer{grid-template-columns:1fr}
 }
+.trn{margin:18px 0 0;border:1px solid var(--ln);background:#0b0b0e;padding:14px 16px}
+.trn .kick a{color:var(--teal)}
+.tsx{max-height:320px;overflow:auto;margin-top:10px;font:14px/1.55 Outfit,sans-serif;color:#d6d6d6}
+.tsx p{margin:0 0 6px}.tsx span{font:11px "JetBrains Mono",monospace;color:var(--teal);margin-right:10px;display:inline-block;min-width:44px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -178,7 +182,7 @@ footer .fl{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap;font:11px "JetB
 <footer>
   <div><b>Billo Archive TV is a viewer, not a host.</b> Every title here lives on the Internet Archive (archive.org). This page searches the Archive's public catalog and plays each item in the Archive's own embedded player, streamed from the Archive's servers. BilloTech stores, copies and re-uploads nothing.</div>
   <div><b>Rights stay with the item.</b> The Archive sets each item's terms. Titles marked <span class="badge" style="position:static">PD</span> are marked public domain and <span class="badge cc" style="position:static">CC</span> carry a Creative Commons license. Switch on "Cleared only" to see just those. Rights questions about an item go to the Archive: <a href="https://archive.org/about/terms.php" target="_blank" rel="noopener">archive.org terms</a>. Support the Archive: <a href="https://archive.org/donate" target="_blank" rel="noopener">donate</a>.</div>
-  <div class="fl"><a href="public-domain/">Public Domain Atlas: search every open library</a><a href="public-domain/strategy/">Strategy Board: what the index holds for each project</a><a href="report/">How this was studied: the report</a><a href="https://archive.org/donate" target="_blank" rel="noopener">Support the Internet Archive</a><span>A BilloTech viewer · Billy Sorrells Entertainment</span></div>
+  <div class="fl"><a href="public-domain/">Public Domain Atlas: search every open library</a><a href="public-domain/strategy/">Strategy Board: what the index holds for each project</a><a href="music-history/">Music History: a new record explained every day</a><a href="public-domain/libraries/">Library Survey: the largest open libraries</a><a href="report/">How this was studied: the report</a><a href="https://archive.org/donate" target="_blank" rel="noopener">Support the Internet Archive</a><span>A BilloTech viewer · Billy Sorrells Entertainment</span></div>
 </footer>
 
 <script>
@@ -220,10 +224,11 @@ const ROWS={
 };
 const SECTIONS={
  home:{label:'Home',rows:['trending','films','concerts','arcade','comedy','tv','cartoons','otr','scifi','librivox','dos']},
+ decades:{label:'Decades',rows:[]},
  movies:{label:'Movies',rows:['films','comedy','scifi','noir','western','silent','newfilms','prelinger']},
- tv:{label:'TV & Cartoons',rows:['tv','cartoons']},
- music:{label:'Live Music',rows:['concerts','dead','newshows','netlabels']},
- audio:{label:'Audiobooks & Radio',rows:['librivox','otr','otrcomedy','otrmystery']},
+ tv:{label:'TV',rows:['tv','cartoons']},
+ music:{label:'Music',rows:['concerts','dead','newshows','netlabels']},
+ audio:{label:'Radio & Books',rows:['librivox','otr','otrcomedy','otrmystery']},
  games:{label:'Games',rows:['arcade','console','dos','flash']},
  mylist:{label:'My List',rows:[]},
 };
@@ -238,7 +243,7 @@ function norm(d){
     rights:d.rights||(/publicdomain/i.test(l)?'pd':/creativecommons/i.test(l)?'cc':'unmarked'),art:d.art||c?.art,w:d.w||c?.w,h:d.h||c?.h,preview:d.preview||c?.preview,runtime:d.runtime||c?.runtime,desc:d.desc||c?.desc};
 }
 async function search(q,{sort='downloads desc',rows=40,page=1}={}){
-  const base=`(${q}) AND NOT mediatype:collection`;
+  const base=`(${q}) AND NOT mediatype:collection AND NOT collection:(adultimages OR no-preview OR stream_only) AND NOT subject:(erotic OR erotica OR sex OR sexy OR nudity OR nude OR adult OR softcore OR xxx OR porn OR hentai OR sexploitation OR cinemax OR playboy OR breasts OR bikini OR "erotic thriller" OR "extreme horror" OR grindhouse OR exploitation) AND NOT title:(sex OR nude OR erotic OR xxx OR handjob OR porn)`;
   const qq=cleared?`${base} AND (licenseurl:*publicdomain* OR licenseurl:*creativecommons*)`:base;
   const u=new URL(IA+'/advancedsearch.php');
   u.searchParams.set('q',qq);FL.forEach(f=>u.searchParams.append('fl[]',f));
@@ -339,6 +344,7 @@ function route(){
   if(!k.startsWith('play=')){document.querySelectorAll('.ov').forEach(o=>o.remove());document.body.style.overflow=''}
   if(k.startsWith('search=')){current='';tabs();const term=decodeURIComponent(k.slice(7));if($('#q').value!==term)$('#q').value=term;return doSearch(term)}
   if(k.startsWith('play=')){const id=decodeURIComponent(k.slice(5));if(!$('.ov'))getMeta(id).then(m=>open(norm({identifier:id,title:first(m.metadata?.title)||id,mediatype:m.metadata?.mediatype,collection:m.metadata?.collection,licenseurl:m.metadata?.licenseurl}),true));if(!app.children.length){current='home';tabs();paint()}return}
+  if(k==='decades'){current='decades';tabs();window.scrollTo(0,0);const p=location.hash.slice(1).split('/');return decadesView(p[1],p[2])}
   current=SECTIONS[k]?k:'home';tabs();window.scrollTo(0,0);paint();
 }
 function paint(){
@@ -358,6 +364,38 @@ addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.
 function doSearch(term){const t=term.replace(/["\\()]/g,'');
   gridView('“'+term+'”',`(title:(${t}) OR creator:(${t}) OR subject:(${t})) AND mediatype:(movies OR audio OR etree OR software) AND NOT collection:(stream_only OR inlibrary OR printdisabled OR adultimages OR no-preview)`,'downloads desc',true)}
 
+/* ------ decades: watch and listen by era, then by year ------ */
+const DEC=['1900s','1910s','1920s','1930s','1940s','1950s','1960s','1970s','1980s','1990s','2000s'];
+const DEC_NOTE={'1900s':'The first films and the first records','1910s':'Silent shorts, ragtime and the first comedians on wax','1920s':'Jazz age, silent features and the first talkies','1930s':'Talkies, cartoons and radio take over','1940s':'War years, noir and the big bands','1950s':'Television arrives in the living room','1960s':'Color TV, sitcoms and Saturday cartoons','1970s':'Variety shows, cop shows and the first video games','1980s':'Cable, arcades and the TGIF lineup','1990s':'Sitcom era, Saturday morning and dial-up','2000s':'The early web and DVD era'};
+function decadesView(dec,yr){
+  clearInterval(heroTimer);app.innerHTML='';if(!DEC.includes(dec))dec='1990s';
+  const y0=+dec.slice(0,4),y1=y0+9;const Y=yr&&+yr>=y0&&+yr<=y1?+yr:null;const lo=Y||y0,hi=Y||y1;const yq=`year:[${lo} TO ${hi}]`;const W=Y?'from '+Y:'of the '+dec;
+  app.insertAdjacentHTML('beforeend',`<div class="ghead"><div><div class="kick">Retro by decade${Y?' · '+Y:''}</div><h1>The ${esc(dec)}${Y?' · '+Y:''}</h1><p style="color:#cfcfcf;margin:8px 0 0;max-width:60ch">${esc(DEC_NOTE[dec]||'')}</p></div></div>
+   <div class="chips" id="dk">${DEC.map(d=>`<button class="chip ${d===dec?'on':''}" data-d="${d}">${d}</button>`).join('')}</div>
+   <div class="chips" id="yk"><button class="chip ${Y?'':'on'}" data-y="">Whole decade</button>${Array.from({length:10},(_,i)=>y0+i).map(y=>`<button class="chip ${y===Y?'on':''}" data-y="${y}">${y}</button>`).join('')}</div>`);
+  app.querySelectorAll('#dk .chip').forEach(c=>c.onclick=()=>location.hash='decades/'+c.dataset.d);
+  app.querySelectorAll('#yk .chip').forEach(c=>c.onclick=()=>location.hash='decades/'+dec+(c.dataset.y?'/'+c.dataset.y:''));
+  const tvq=y0>=1940&&y0<=1990&&!Y?`collection:classic_tv_${dec}`:`collection:(classic_tv OR television) AND ${yq}`;
+  [R('',`TV shows ${W}`,tvq),
+   R('',`Movies ${W}`,`collection:(feature_films OR SciFi_Horror OR silent_films) AND mediatype:movies AND ${yq}${y0>=1970?' AND NOT collection:feature_films_unsorted':''}`),
+   R('',`Cartoons ${W}`,`collection:animationandcartoons AND ${yq}`),
+   R('',`Commercials, newsreels & home film`,`collection:(prelinger OR classic_tv_commercials OR newsandpublicaffairs) AND mediatype:movies AND ${yq}`),
+   R('',`Records ${W} (78s)`,`collection:georgeblood AND ${yq}`,{shape:'sq'}),
+   R('',`Radio ${W}`,`collection:oldtimeradio AND ${yq}`,{shape:'sq'}),
+   R('',`Live music ${W}`,`collection:etree AND ${yq}`,{shape:'sq'}),
+   R('',`Games ${W}`,`collection:(internetarcade OR consolelivingroom OR softwarelibrary_msdos_games) AND ${yq}`,{shape:'cab'})
+  ].forEach(r=>addRow(r));
+}
+
+/* ------ transcripts: the Archive's own caption files (uploaded subtitles or its auto-captions) ------ */
+const capFiles=files=>files.filter(f=>/\.(srt|vtt)$/i.test(f.name||'')).sort((a,b)=>(/asr/i.test(a.name)?1:0)-(/asr/i.test(b.name)?1:0));
+async function showTranscript(id,f,box){
+  box.hidden=false;box.innerHTML='<p class="empty" style="padding:0">Loading transcript…</p>';
+  try{const r=await fetch(`${IA}/cors/${encodeURIComponent(id)}/${f.name.split('/').map(encodeURIComponent).join('/')}`);if(!r.ok)throw 0;
+    const t=await r.text();const cues=[];t.replace(/\r/g,'').split(/\n\n+/).forEach(b=>{const L=b.split('\n');const i=L.findIndex(x=>/-->/.test(x));if(i<0)return;const ts=L[i].split('-->')[0].trim().replace(/[.,]\d+$/,'').replace(/^00:/,'');const tx=L.slice(i+1).join(' ').replace(/<[^>]+>/g,'').trim();if(tx)cues.push([ts,tx])});
+    box.innerHTML=`<div class="kick">${/asr/i.test(f.name)?'Auto-captions by the Internet Archive':'Subtitles published with this item'} · ${cues.length} lines · <a href="${IA}/download/${encodeURIComponent(id)}/${encodeURIComponent(f.name)}" target="_blank" rel="noopener">download</a></div><div class="tsx">${cues.map(([a,b])=>`<p><span>${esc(a)}</span>${esc(b)}</p>`).join('')||'<p>Empty caption file.</p>'}</div>`}
+  catch(e){box.innerHTML='<p class="empty" style="padding:0">Couldn\'t load the transcript from archive.org.</p>'}}
+
 /* ------ player ------ */
 async function open(d,autoplay){
   const id=d.identifier;history.replaceState(null,'','#play='+encodeURIComponent(id));
@@ -366,8 +404,8 @@ async function open(d,autoplay){
   ov.innerHTML=`<div class="pl"><button class="x" aria-label="Close">×</button>
    <div class="stage ${k==='audio'?'audio':''}"><div class="cover"><div class="bl" style="background-image:url('${thumb(id)}')"></div><img alt="" src="${esc(pic)}"><div class="play"><i></i></div></div></div>
    <div class="info"><div><div class="kick">${k==='game'?'Playable in your browser':k==='audio'?'Listen':'Watch'} · Streaming from archive.org</div><h2>${esc(d.title||id)}</h2><div class="facts" id="mm"></div><div class="desc" id="md">Loading details…</div></div>
-   <div class="side"><dl id="mdl"></dl><div class="acts"><button class="b pri" id="pp">▶ Play</button><button class="b" id="ml">${inList(id)?'✓ In My List':'+ My List'}</button><button class="b" id="sh">Share</button><a class="b" href="${IA}/details/${encodeURIComponent(id)}" target="_blank" rel="noopener">Open on archive.org</a></div>
-   <div class="rights" id="rt"></div></div></div><div class="more-like" id="like"></div></div>`;
+   <div class="side"><dl id="mdl"></dl><div class="acts"><button class="b pri" id="pp">▶ Play</button><button class="b" id="ml">${inList(id)?'✓ In My List':'+ My List'}</button><button class="b" id="sh">Share</button><button class="b" id="tx" hidden>Transcript</button><a class="b" href="${IA}/details/${encodeURIComponent(id)}" target="_blank" rel="noopener">Open on archive.org</a></div>
+   <div class="rights" id="rt"></div></div></div><div class="trn" id="trn" hidden></div><div class="more-like" id="like"></div></div>`;
   document.body.appendChild(ov);document.body.style.overflow='hidden';const back=document.activeElement;
   const kd=e=>{if(e.key==='Escape')close()};
   const close=()=>{ov.remove();document.body.style.overflow='';removeEventListener('keydown',kd);history.replaceState(null,'',location.pathname+'#'+(current||'home'));back&&back.focus&&back.focus({preventScroll:true})};
@@ -377,7 +415,7 @@ async function open(d,autoplay){
   $('#ml',ov).onclick=e=>{toggleList(d);e.target.textContent=inList(id)?'✓ In My List':'+ My List'};
   $('#sh',ov).onclick=async()=>{const url=location.origin+location.pathname+'#play='+encodeURIComponent(id);try{if(navigator.share)await navigator.share({title:d.title,url});else{await navigator.clipboard.writeText(url);toast('Link copied')}}catch(e){}};
   try{const m=await getMeta(id);if(!ov.isConnected)return;const md=m.metadata||{};
-    const files=(m.files||[]);const lu=String(first(md.licenseurl)||'');const L=/publicdomain/i.test(lu)?'Public domain':/creativecommons/i.test(lu)?'Creative Commons':'';
+    const files=(m.files||[]);const caps=capFiles(files);if(caps.length){const tb=$('#tx',ov);tb.hidden=false;tb.textContent='Transcript';tb.onclick=()=>{const b=$('#trn',ov);if(!b.hidden&&b.dataset.on){b.hidden=true;b.dataset.on='';return}b.dataset.on=1;showTranscript(id,caps[0],b);b.scrollIntoView({behavior:'smooth',block:'nearest'})}}const lu=String(first(md.licenseurl)||'');const L=/publicdomain/i.test(lu)?'Public domain':/creativecommons/i.test(lu)?'Creative Commons':'';
     $('#mm',ov).innerHTML=[md.year||String(md.date||'').slice(0,4),first(md.runtime)||d.runtime,plays(+md.downloads||d.downloads||0)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')+(L?`<span class="${L==='Public domain'?'pd':'cc'}">${L}</span>`:'');
     const desc=String(first(md.description)||'No description from the uploader.').replace(/<(?!\/?(a|br|p|b|i|em|strong)\b)[^>]*>/gi,'');
     const tmp=document.createElement('div');tmp.innerHTML=desc;tmp.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{if(a.name!=='href'||!/^https?:/i.test(a.value))n.removeAttribute(a.name)});if(n.tagName==='A'){n.target='_blank';n.rel='noopener nofollow'}});$('#md',ov).innerHTML=tmp.innerHTML;

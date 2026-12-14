@@ -1,0 +1,1267 @@
+{
+ "Vess_L_Ossman-Buffalo_Rag": {
+  "file": "Vess_L_Ossman-Buffalo_Rag-Victor-16779.mp3",
+  "title": "Vess L Ossman - Buffalo Rag",
+  "creator": "Vess L Ossman",
+  "date": "1906-01-26 00:00:00",
+  "label": null,
+  "description": "Vess Ossman was one of the great early ragtime banjoists.  This is his recording of \"Buffalo Rag\", recorded January 26, 1906. There is a faintly audible piano accompaniment. From 78rpm disk.",
+  "licenseurl": null,
+  "analysis": {
+   "seconds": 132.5,
+   "tempo_bpm": 215.3,
+   "beat_steadiness": 0.066,
+   "key": {
+    "tonic": "A",
+    "mode": "minor",
+    "confidence": 0.84
+   },
+   "chords": {
+    "changes": 173,
+    "opening": [
+     "B7",
+     "D7",
+     "Fm",
+     "F",
+     "Am",
+     "F",
+     "D7",
+     "B7",
+     "G",
+     "A7",
+     "F",
+     "Fm"
+    ],
+    "opening_roman": [
+     "II7",
+     "IV7",
+     "bvi",
+     "bVI",
+     "i",
+     "bVI",
+     "IV7",
+     "II7",
+     "bVII",
+     "I7",
+     "bVI",
+     "bvi"
+    ],
+    "most_used": [
+     [
+      "bVI",
+      37
+     ],
+     [
+      "IV7",
+      22
+     ],
+     [
+      "bIII",
+      22
+     ],
+     [
+      "i",
+      17
+     ],
+     [
+      "bVII",
+      12
+     ],
+     [
+      "I7",
+      11
+     ]
+    ],
+    "dominant_sevenths": 47,
+    "share_I_IV_V": 0.29
+   },
+   "brightness_hz": 1081,
+   "top_freq_hz": 3101,
+   "energy_bands": {
+    "low_<200": 0.006,
+    "mid_200-2k": 0.837,
+    "high_2k-5k": 0.154,
+    "air_>5k": 0.003
+   },
+   "percussive_share": 0.095,
+   "loudness_shape": [
+    0.31,
+    0.36,
+    0.37,
+    0.39,
+    0.35,
+    0.36,
+    0.42,
+    0.37
+   ]
+  }
+ },
+ "thegirl1904": {
+  "file": "thegirl1904.mp3",
+  "title": "The girl I left behind me",
+  "creator": "US Marine Fife and Drum Corps",
+  "date": "1904-00-00 00:00:00",
+  "label": null,
+  "description": "The girl I left behind me (medley) recorded on an Edison black wax cylinder circa 1904.\n\n\"Although probably an old Irish tune, \"The Girl I Left Behind Me\" became a popular British marching song under the title \"Brighton Camp.\" In the years before the American revolution, it was often played when a British naval vessel set sail or an army unit left for service abroad. \"The Girl I Left Behind Me\" was adopted by the Americans and has become a traditional army song especially associated with the Seventh Infantry. It was also a favorite with the troops at Fort Snelling in the 19th century. Even today it is played at the United States Military Academy at West Point as part of the medley for the cadet's final formation for graduation.\"\n\nExcerpt from: Old Fort Snelling Instruction Book for Fife, p. 35.",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+  "analysis": {
+   "seconds": 117.2,
+   "tempo_bpm": 63.0,
+   "beat_steadiness": 0.078,
+   "key": {
+    "tonic": "C#",
+    "mode": "major",
+    "confidence": 0.52
+   },
+   "chords": {
+    "changes": 35,
+    "opening": [
+     "Ab7",
+     "C#7",
+     "Ab7",
+     "Bb7",
+     "C#",
+     "Bb7",
+     "C#",
+     "Bb7",
+     "C#",
+     "F#m",
+     "Bb7",
+     "C#"
+    ],
+    "opening_roman": [
+     "V7",
+     "I7",
+     "V7",
+     "VI7",
+     "I",
+     "VI7",
+     "I",
+     "VI7",
+     "I",
+     "iv",
+     "VI7",
+     "I"
+    ],
+    "most_used": [
+     [
+      "VI7",
+      13
+     ],
+     [
+      "V7",
+      11
+     ],
+     [
+      "I",
+      7
+     ],
+     [
+      "I7",
+      2
+     ],
+     [
+      "iv",
+      2
+     ]
+    ],
+    "dominant_sevenths": 26,
+    "share_I_IV_V": 0.57
+   },
+   "brightness_hz": 1692,
+   "top_freq_hz": 3898,
+   "energy_bands": {
+    "low_<200": 0.01,
+    "mid_200-2k": 0.673,
+    "high_2k-5k": 0.317,
+    "air_>5k": 0.0
+   },
+   "percussive_share": 0.368,
+   "loudness_shape": [
+    0.3,
+    0.33,
+    0.35,
+    0.35,
+    0.36,
+    0.33,
+    0.33,
+    0.31
+   ]
+  }
+ },
+ "Fred_Van_Eps-Rag_Pickings": {
+  "file": "Fred_Van_Eps-Rag_Pickings-Victor-16934-11.mp3",
+  "title": "Fred Van Eps - Rag Pickings",
+  "creator": "Fred Van Eps",
+  "date": "1911-01-31 00:00:00",
+  "label": null,
+  "description": "Classic ragtime-era banjo picking from Fred Van Eps, \"Rag Pickings\" was recorded on January 31, 1911. With (uncredited) piano accompaniment.  From original 78rpm disk.",
+  "licenseurl": null,
+  "analysis": {
+   "seconds": 159.9,
+   "tempo_bpm": 123.0,
+   "beat_steadiness": 0.057,
+   "key": {
+    "tonic": "G",
+    "mode": "major",
+    "confidence": 0.73
+   },
+   "chords": {
+    "changes": 129,
+    "opening": [
+     "F7",
+     "D7",
+     "C",
+     "Em",
+     "C",
+     "Em",
+     "G",
+     "G7",
+     "Cm",
+     "C",
+     "G7",
+     "Em"
+    ],
+    "opening_roman": [
+     "bVII7",
+     "V7",
+     "IV",
+     "vi",
+     "IV",
+     "vi",
+     "I",
+     "I7",
+     "iv",
+     "IV",
+     "I7",
+     "vi"
+    ],
+    "most_used": [
+     [
+      "IV",
+      28
+     ],
+     [
+      "V7",
+      15
+     ],
+     [
+      "I7",
+      13
+     ],
+     [
+      "bVII",
+      12
+     ],
+     [
+      "vi",
+      11
+     ],
+     [
+      "I",
+      11
+     ]
+    ],
+    "dominant_sevenths": 40,
+    "share_I_IV_V": 0.56
+   },
+   "brightness_hz": 1275,
+   "top_freq_hz": 3478,
+   "energy_bands": {
+    "low_<200": 0.004,
+    "mid_200-2k": 0.773,
+    "high_2k-5k": 0.215,
+    "air_>5k": 0.008
+   },
+   "percussive_share": 0.167,
+   "loudness_shape": [
+    0.39,
+    0.39,
+    0.39,
+    0.38,
+    0.37,
+    0.35,
+    0.37,
+    0.36
+   ]
+  }
+ },
+ "EDIS-SRP-0194-15": {
+  "file": "EDIS-SRP-0194-15.mp3",
+  "title": "Alexander's ragtime band",
+  "creator": "Billy Murray",
+  "date": "1911-00-00 00:00:00",
+  "label": null,
+  "description": "Alexander's ragtime band\nPerformed by: Billy Murray\nComposed by: Irving Berlin\nRecord format: Edison Amberol cylinder\nRelease number: 4M-817 (A- ..10)\nRelease date: November 1911\nNPS object catalog number: EDIS 36065 ",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+  "analysis": {
+   "seconds": 254.5,
+   "tempo_bpm": 143.6,
+   "beat_steadiness": 0.057,
+   "key": {
+    "tonic": "A",
+    "mode": "minor",
+    "confidence": 0.76
+   },
+   "chords": {
+    "changes": 228,
+    "opening": [
+     "C7",
+     "G7",
+     "B7",
+     "Bb7",
+     "G7",
+     "Em",
+     "C",
+     "C7",
+     "F7",
+     "Am",
+     "E",
+     "G7"
+    ],
+    "opening_roman": [
+     "bIII7",
+     "bVII7",
+     "II7",
+     "bII7",
+     "bVII7",
+     "v",
+     "bIII",
+     "bIII7",
+     "bVI7",
+     "i",
+     "V",
+     "bVII7"
+    ],
+    "most_used": [
+     [
+      "bIII",
+      26
+     ],
+     [
+      "bVI",
+      23
+     ],
+     [
+      "bIII7",
+      21
+     ],
+     [
+      "i",
+      19
+     ],
+     [
+      "bVII",
+      18
+     ],
+     [
+      "iv",
+      16
+     ]
+    ],
+    "dominant_sevenths": 62,
+    "share_I_IV_V": 0.19
+   },
+   "brightness_hz": 2717,
+   "top_freq_hz": 9033,
+   "energy_bands": {
+    "low_<200": 0.002,
+    "mid_200-2k": 0.445,
+    "high_2k-5k": 0.412,
+    "air_>5k": 0.141
+   },
+   "percussive_share": 0.231,
+   "loudness_shape": [
+    0.2,
+    0.35,
+    0.37,
+    0.23,
+    0.35,
+    0.35,
+    0.36,
+    0.32
+   ]
+  }
+ },
+ "Europes_Society_Orch-Castle_Rag": {
+  "file": "Europes_Society_Orch-Castle_House_Rag-Victor-35372.mp3",
+  "title": "James Reese Europe - Castle House Rag",
+  "creator": "James Reese Europe",
+  "date": "1914-02-10 00:00:00",
+  "label": null,
+  "description": "\"Castle House Rag - One Step\", performed by Europe's Society Orchestra, recorded \"under the personal supervision of Mr. and Mrs. Vernon Castle\" on February 10, 1914. James Reese Europe was an important musical figure in the ragtime era (his band was the first Black band to record commercially). Vernon and Irene Castle were early popularizers of social dancing to syncopated music. From the original 12\" 78rpm disk.   ",
+  "licenseurl": null,
+  "analysis": {
+   "seconds": 221.1,
+   "tempo_bpm": 123.0,
+   "beat_steadiness": 0.051,
+   "key": {
+    "tonic": "C#",
+    "mode": "minor",
+    "confidence": 0.37
+   },
+   "chords": {
+    "changes": 163,
+    "opening": [
+     "F7",
+     "E7",
+     "F#m",
+     "C#7",
+     "F#",
+     "F#7",
+     "C#m",
+     "F#7",
+     "E7",
+     "F#7",
+     "E7",
+     "C#m"
+    ],
+    "opening_roman": [
+     "III7",
+     "bIII7",
+     "iv",
+     "I7",
+     "IV",
+     "IV7",
+     "i",
+     "IV7",
+     "bIII7",
+     "IV7",
+     "bIII7",
+     "i"
+    ],
+    "most_used": [
+     [
+      "IV7",
+      26
+     ],
+     [
+      "bIII7",
+      25
+     ],
+     [
+      "bVII",
+      17
+     ],
+     [
+      "V7",
+      15
+     ],
+     [
+      "i",
+      13
+     ],
+     [
+      "III7",
+      10
+     ]
+    ],
+    "dominant_sevenths": 90,
+    "share_I_IV_V": 0.33
+   },
+   "brightness_hz": 885,
+   "top_freq_hz": 2509,
+   "energy_bands": {
+    "low_<200": 0.009,
+    "mid_200-2k": 0.913,
+    "high_2k-5k": 0.074,
+    "air_>5k": 0.004
+   },
+   "percussive_share": 0.112,
+   "loudness_shape": [
+    0.4,
+    0.39,
+    0.39,
+    0.35,
+    0.32,
+    0.35,
+    0.34,
+    0.42
+   ]
+  }
+ },
+ "Victor_Military_Band-The_Memphis_Blues": {
+  "file": "Victor_Military_Band-The_Memphis_Blues/Victor_Military_Band-The_Memphis_Blues.mp3",
+  "title": "Victor Military Band - The Memphis Blues",
+  "creator": "Victor Military Band",
+  "date": "1914-07-15",
+  "label": null,
+  "description": "W.C. Handy's first success, The Memphis Blues, composed in 1912, which started the first blues craze in the early 1910s (although not what we think of as Blues today).  As far as I know this is the first commercial recording of The Memphis Blues, dating from July of 1914.  It includes the first strain, which was dropped from the later vocal version (which is not by Handy).  From the original 78rpm disk.",
+  "licenseurl": null,
+  "analysis": {
+   "seconds": 178.0,
+   "tempo_bpm": 123.0,
+   "beat_steadiness": 0.039,
+   "key": {
+    "tonic": "Eb",
+    "mode": "major",
+    "confidence": 0.63
+   },
+   "chords": {
+    "changes": 96,
+    "opening": [
+     "B7",
+     "C#7",
+     "Bb7",
+     "Eb",
+     "Eb7",
+     "Eb",
+     "C",
+     "Ab7",
+     "Eb",
+     "G7",
+     "Bb7",
+     "Ebm"
+    ],
+    "opening_roman": [
+     "bVI7",
+     "bVII7",
+     "V7",
+     "I",
+     "I7",
+     "I",
+     "VI",
+     "IV7",
+     "I",
+     "III7",
+     "V7",
+     "i"
+    ],
+    "most_used": [
+     [
+      "I",
+      16
+     ],
+     [
+      "V7",
+      13
+     ],
+     [
+      "IV7",
+      11
+     ],
+     [
+      "IV",
+      6
+     ],
+     [
+      "III7",
+      5
+     ],
+     [
+      "VI7",
+      5
+     ]
+    ],
+    "dominant_sevenths": 53,
+    "share_I_IV_V": 0.51
+   },
+   "brightness_hz": 1333,
+   "top_freq_hz": 2939,
+   "energy_bands": {
+    "low_<200": 0.01,
+    "mid_200-2k": 0.794,
+    "high_2k-5k": 0.195,
+    "air_>5k": 0.001
+   },
+   "percussive_share": 0.093,
+   "loudness_shape": [
+    0.43,
+    0.48,
+    0.46,
+    0.48,
+    0.46,
+    0.48,
+    0.51,
+    0.47
+   ]
+  }
+ },
+ "OriginalDixielandJassBand": {
+  "file": "OriginalDixielandJassBand-LiveryStableBlues.mp3",
+  "title": "Livery Stable Blues",
+  "creator": "Original Dixieland Jass Band",
+  "date": "1917-00-00 00:00:00",
+  "label": null,
+  "description": "",
+  "licenseurl": null,
+  "analysis": {
+   "seconds": 190.4,
+   "tempo_bpm": 161.5,
+   "beat_steadiness": 0.049,
+   "key": {
+    "tonic": "Eb",
+    "mode": "major",
+    "confidence": 0.71
+   },
+   "chords": {
+    "changes": 196,
+    "opening": [
+     "F#7",
+     "Bb",
+     "Eb",
+     "Ab",
+     "Eb",
+     "Bb7",
+     "B",
+     "Bb7",
+     "Bb",
+     "Eb",
+     "Ab7",
+     "Eb"
+    ],
+    "opening_roman": [
+     "bIII7",
+     "V",
+     "I",
+     "IV",
+     "I",
+     "V7",
+     "bVI",
+     "V7",
+     "V",
+     "I",
+     "IV7",
+     "I"
+    ],
+    "most_used": [
+     [
+      "I",
+      44
+     ],
+     [
+      "II7",
+      18
+     ],
+     [
+      "I7",
+      15
+     ],
+     [
+      "V7",
+      13
+     ],
+     [
+      "IV",
+      12
+     ],
+     [
+      "vi",
+      11
+     ]
+    ],
+    "dominant_sevenths": 77,
+    "share_I_IV_V": 0.49
+   },
+   "brightness_hz": 1228,
+   "top_freq_hz": 4200,
+   "energy_bands": {
+    "low_<200": 0.017,
+    "mid_200-2k": 0.757,
+    "high_2k-5k": 0.211,
+    "air_>5k": 0.015
+   },
+   "percussive_share": 0.097,
+   "loudness_shape": [
+    0.49,
+    0.49,
+    0.49,
+    0.38,
+    0.38,
+    0.43,
+    0.38,
+    0.34
+   ]
+  }
+ },
+ "Wilbur_Sweatmans_OJB-Ringtail_Blues": {
+  "file": "Wilbur_Sweatmans_OJB-Ringtail_Blues-Columbia-A2682-18.mp3",
+  "title": "Wilbur Sweatmans Original Jazz Band - Ringtail Blues",
+  "creator": "Wilbur Sweatmans Original Jazz Band",
+  "date": "1918-12-05 00:00:00",
+  "label": null,
+  "description": "Another early jazz instrumental, \"Ringtail Blues\", recorded December 5, 1918.  From 78rpm. ",
+  "licenseurl": null,
+  "analysis": {
+   "seconds": 172.2,
+   "tempo_bpm": 184.6,
+   "beat_steadiness": 0.047,
+   "key": {
+    "tonic": "F",
+    "mode": "major",
+    "confidence": 0.74
+   },
+   "chords": {
+    "changes": 213,
+    "opening": [
+     "A7",
+     "B",
+     "F",
+     "Dm",
+     "Bb",
+     "Bbm",
+     "F#7",
+     "F",
+     "Bb",
+     "Fm",
+     "C#",
+     "C7"
+    ],
+    "opening_roman": [
+     "III7",
+     "#IV",
+     "I",
+     "vi",
+     "IV",
+     "iv",
+     "bII7",
+     "I",
+     "IV",
+     "i",
+     "bVI",
+     "V7"
+    ],
+    "most_used": [
+     [
+      "i",
+      26
+     ],
+     [
+      "I",
+      21
+     ],
+     [
+      "IV",
+      20
+     ],
+     [
+      "II7",
+      20
+     ],
+     [
+      "IV7",
+      18
+     ],
+     [
+      "vi",
+      16
+     ]
+    ],
+    "dominant_sevenths": 82,
+    "share_I_IV_V": 0.43
+   },
+   "brightness_hz": 1063,
+   "top_freq_hz": 2444,
+   "energy_bands": {
+    "low_<200": 0.005,
+    "mid_200-2k": 0.873,
+    "high_2k-5k": 0.122,
+    "air_>5k": 0.0
+   },
+   "percussive_share": 0.125,
+   "loudness_shape": [
+    0.45,
+    0.47,
+    0.49,
+    0.52,
+    0.43,
+    0.54,
+    0.47,
+    0.48
+   ]
+  }
+ },
+ "MamieSmithHerJazzHounds": {
+  "file": "MamieSmithHerJazzHounds-CrazyBlues.mp3",
+  "title": "Crazy Blues",
+  "creator": "Mamie Smith & Her Jazz Hounds",
+  "date": "1920-00-00 00:00:00",
+  "label": null,
+  "description": "",
+  "licenseurl": null,
+  "analysis": {
+   "seconds": 210.9,
+   "tempo_bpm": 107.7,
+   "beat_steadiness": 0.058,
+   "key": {
+    "tonic": "E",
+    "mode": "major",
+    "confidence": 0.64
+   },
+   "chords": {
+    "changes": 142,
+    "opening": [
+     "F#7",
+     "Ab",
+     "C#m",
+     "Ab",
+     "C#m",
+     "E7",
+     "C#m",
+     "E",
+     "C",
+     "A7",
+     "E",
+     "Em"
+    ],
+    "opening_roman": [
+     "II7",
+     "III",
+     "vi",
+     "III",
+     "vi",
+     "I7",
+     "vi",
+     "I",
+     "bVI",
+     "IV7",
+     "I",
+     "i"
+    ],
+    "most_used": [
+     [
+      "I",
+      32
+     ],
+     [
+      "vi",
+      11
+     ],
+     [
+      "i",
+      11
+     ],
+     [
+      "iii",
+      10
+     ],
+     [
+      "IV7",
+      9
+     ],
+     [
+      "I7",
+      7
+     ]
+    ],
+    "dominant_sevenths": 42,
+    "share_I_IV_V": 0.44
+   },
+   "brightness_hz": 1461,
+   "top_freq_hz": 4608,
+   "energy_bands": {
+    "low_<200": 0.014,
+    "mid_200-2k": 0.706,
+    "high_2k-5k": 0.258,
+    "air_>5k": 0.022
+   },
+   "percussive_share": 0.115,
+   "loudness_shape": [
+    0.32,
+    0.28,
+    0.29,
+    0.32,
+    0.28,
+    0.27,
+    0.3,
+    0.24
+   ]
+  }
+ },
+ "Eck_Robertson_Ragtime_Annie": {
+  "file": "Eck_Robertson-Ragtime_Annie.mp3",
+  "title": "Eck Robertson - Ragtime Annie",
+  "creator": "Eck Robertson",
+  "date": "1922-07-01 00:00:00",
+  "label": null,
+  "description": "Great performance of a traditional tune by fiddler \"Uncle\" A.C. \"Eck\" Robertson in this 1922 recording.  From 78rpm.",
+  "licenseurl": null,
+  "analysis": {
+   "seconds": 212.5,
+   "tempo_bpm": 112.3,
+   "beat_steadiness": 0.057,
+   "key": {
+    "tonic": "A",
+    "mode": "major",
+    "confidence": 0.85
+   },
+   "chords": {
+    "changes": 173,
+    "opening": [
+     "B7",
+     "F#m",
+     "Fm",
+     "Ab",
+     "Am",
+     "A",
+     "E7",
+     "D",
+     "D7",
+     "Dm",
+     "D7",
+     "C7"
+    ],
+    "opening_roman": [
+     "II7",
+     "vi",
+     "bvi",
+     "VII",
+     "i",
+     "I",
+     "V7",
+     "IV",
+     "IV7",
+     "iv",
+     "IV7",
+     "bIII7"
+    ],
+    "most_used": [
+     [
+      "I",
+      29
+     ],
+     [
+      "IV",
+      17
+     ],
+     [
+      "vi",
+      13
+     ],
+     [
+      "i",
+      12
+     ],
+     [
+      "IV7",
+      12
+     ],
+     [
+      "bII",
+      11
+     ]
+    ],
+    "dominant_sevenths": 35,
+    "share_I_IV_V": 0.4
+   },
+   "brightness_hz": 1368,
+   "top_freq_hz": 2939,
+   "energy_bands": {
+    "low_<200": 0.005,
+    "mid_200-2k": 0.823,
+    "high_2k-5k": 0.171,
+    "air_>5k": 0.001
+   },
+   "percussive_share": 0.095,
+   "loudness_shape": [
+    0.23,
+    0.28,
+    0.31,
+    0.25,
+    0.3,
+    0.22,
+    0.27,
+    0.24
+   ]
+  }
+ },
+ "78_orys-creole-trombone_kid-orys-sunshine-orchestra-papa-mutt-carey-kid-ory-dink-joh_gbia0215087a": {
+  "file": "ORY'S CREOLE TROMBONE - KID ORY'S SUNSHINE ORCHESTRA.mp3",
+  "title": "ORY'S CREOLE TROMBONE",
+  "creator": [
+   "KID ORY'S SUNSHINE ORCHESTRA",
+   "Papa Mutt Carey",
+   "Kid Ory",
+   "Dink Johnson",
+   "Fred Washington",
+   "Ed. Garland",
+   "Ben Borders"
+  ],
+  "date": "1922",
+  "label": "Paradox",
+  "description": "  Performer:  KID ORY'S SUNSHINE ORCHESTRA; Papa Mutt Carey; Kid Ory; Dink Johnson; Fred Washington; Ed. Garland; Ben Borders  Writer:  Kid Ory  Orig. Issue: Sunshine 3003; Nordskog 3003; Recorded In Los Angeles, 1921; cornet; trombone; clarinet; piano; bass; drums.  Digitized at 78 revolutions per minute. Four stylii were used to transfer this record.  They are 3.5mil truncated eliptical, 2.3mil truncated conical, 2.8mil truncated conical, 3.3mil truncated conical. These were recorded flat and then also equalized with Turnover: 400.0, Rolloff: -12.0.  The preferred versions suggested by an audio engineer at George Blood, L.P. have been copied to have the more friendly filenames.   Matrix number:  P9-1A  Catalog number:  No. 3 A  Other IDs from the record include: (P 9-1 A) ",
+  "licenseurl": null,
+  "analysis": {
+   "seconds": 203.0,
+   "tempo_bpm": 107.7,
+   "beat_steadiness": 0.06,
+   "key": {
+    "tonic": "E",
+    "mode": "major",
+    "confidence": 0.8
+   },
+   "chords": {
+    "changes": 151,
+    "opening": [
+     "F",
+     "C#m",
+     "E7",
+     "C#7",
+     "E",
+     "Ab7",
+     "C#7",
+     "Abm",
+     "E",
+     "E7",
+     "E",
+     "G7"
+    ],
+    "opening_roman": [
+     "bII",
+     "vi",
+     "I7",
+     "VI7",
+     "I",
+     "III7",
+     "VI7",
+     "iii",
+     "I",
+     "I7",
+     "I",
+     "bIII7"
+    ],
+    "most_used": [
+     [
+      "I",
+      24
+     ],
+     [
+      "II7",
+      19
+     ],
+     [
+      "V7",
+      19
+     ],
+     [
+      "IV",
+      12
+     ],
+     [
+      "V",
+      11
+     ],
+     [
+      "VI7",
+      10
+     ]
+    ],
+    "dominant_sevenths": 72,
+    "share_I_IV_V": 0.51
+   },
+   "brightness_hz": 1733,
+   "top_freq_hz": 9292,
+   "energy_bands": {
+    "low_<200": 0.029,
+    "mid_200-2k": 0.758,
+    "high_2k-5k": 0.112,
+    "air_>5k": 0.102
+   },
+   "percussive_share": 0.105,
+   "loudness_shape": [
+    0.24,
+    0.39,
+    0.36,
+    0.26,
+    0.32,
+    0.37,
+    0.36,
+    0.37
+   ]
+  }
+ },
+ "Original_Memphis_Five-Four_O_Clock_Blues": {
+  "file": "Original_Memphis_Five-Four_O_Clock_Blues-Vocalion-14506-1923.mp3",
+  "title": "Original Memphis Five - Four O'Clock Blues",
+  "creator": "Original Memphis Five",
+  "date": "1923-02-00 00:00:00",
+  "label": null,
+  "description": "Four O'Clock Blues, early jazz instrumental by the Original Memphis Five, from original 78 rpm disk (Vocalion 14506), recorded February 1923.",
+  "licenseurl": null,
+  "analysis": {
+   "seconds": 170.0,
+   "tempo_bpm": 123.0,
+   "beat_steadiness": 0.055,
+   "key": {
+    "tonic": "Bb",
+    "mode": "major",
+    "confidence": 0.75
+   },
+   "chords": {
+    "changes": 116,
+    "opening": [
+     "Ab7",
+     "F",
+     "F7",
+     "Bb",
+     "Fm",
+     "Bb",
+     "Bb7",
+     "Eb",
+     "Eb7",
+     "Dm",
+     "Bb",
+     "G7"
+    ],
+    "opening_roman": [
+     "bVII7",
+     "V",
+     "V7",
+     "I",
+     "v",
+     "I",
+     "I7",
+     "IV",
+     "IV7",
+     "iii",
+     "I",
+     "VI7"
+    ],
+    "most_used": [
+     [
+      "I",
+      28
+     ],
+     [
+      "V7",
+      16
+     ],
+     [
+      "iii",
+      11
+     ],
+     [
+      "IV",
+      10
+     ],
+     [
+      "V",
+      8
+     ],
+     [
+      "VI7",
+      8
+     ]
+    ],
+    "dominant_sevenths": 35,
+    "share_I_IV_V": 0.59
+   },
+   "brightness_hz": 1403,
+   "top_freq_hz": 3876,
+   "energy_bands": {
+    "low_<200": 0.005,
+    "mid_200-2k": 0.758,
+    "high_2k-5k": 0.222,
+    "air_>5k": 0.015
+   },
+   "percussive_share": 0.078,
+   "loudness_shape": [
+    0.36,
+    0.41,
+    0.41,
+    0.36,
+    0.34,
+    0.41,
+    0.41,
+    0.36
+   ]
+  }
+ },
+ "Clara_Smith-Dont_Advertise_Your_Man": {
+  "file": "Clara_Smith-Dont_Advertise_Your_Man.mp3",
+  "title": "Clara Smith - Don't Advertise Your Man",
+  "creator": "Clara Smith",
+  "date": "1924-04-23 00:00:00",
+  "label": null,
+  "description": "Clara Smith was a part of the great migration from the south, moving from her home in South Carolina to Harlem in the early 1920s, where she became a popular blues singer. She actively recorded throughout the 1920s, including this performance of \"Don't Advertise Your Man\" on April 23, 1924. There is an uncredited (and very minimal) piano and ukelele accompaniment.  From the original 78 rpm disk. ",
+  "licenseurl": null,
+  "analysis": {
+   "seconds": 186.8,
+   "tempo_bpm": 73.8,
+   "beat_steadiness": 0.035,
+   "key": {
+    "tonic": "E",
+    "mode": "minor",
+    "confidence": 0.46
+   },
+   "chords": {
+    "changes": 103,
+    "opening": [
+     "C#7",
+     "F",
+     "Em",
+     "F",
+     "D7",
+     "G7",
+     "C7",
+     "C",
+     "Am",
+     "F",
+     "A7",
+     "Dm"
+    ],
+    "opening_roman": [
+     "VI7",
+     "bII",
+     "i",
+     "bII",
+     "bVII7",
+     "bIII7",
+     "bVI7",
+     "bVI",
+     "iv",
+     "bII",
+     "IV7",
+     "bvii"
+    ],
+    "most_used": [
+     [
+      "bII",
+      16
+     ],
+     [
+      "i",
+      14
+     ],
+     [
+      "bVI",
+      14
+     ],
+     [
+      "bIII7",
+      8
+     ],
+     [
+      "bVI7",
+      7
+     ],
+     [
+      "bvii",
+      7
+     ]
+    ],
+    "dominant_sevenths": 34,
+    "share_I_IV_V": 0.06
+   },
+   "brightness_hz": 1458,
+   "top_freq_hz": 4554,
+   "energy_bands": {
+    "low_<200": 0.017,
+    "mid_200-2k": 0.705,
+    "high_2k-5k": 0.269,
+    "air_>5k": 0.009
+   },
+   "percussive_share": 0.202,
+   "loudness_shape": [
+    0.15,
+    0.3,
+    0.32,
+    0.33,
+    0.29,
+    0.35,
+    0.29,
+    0.33
+   ]
+  }
+ }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Billo Music History · How the American sound was built, one record at a time</title>
+<meta name="description" content="A new post every day: one public-domain recording, measured (tempo, key, chords, frequency) and placed in the story of American music, from fife and drum to the blues singers.">
+<link rel="icon" href="/billotech/apps/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/billotech/apps/app.css">
+<style>
+[hidden]{display:none!important}
+:root{--pad:max(16px,4vw)}
+body{overflow-x:hidden}
+.ab{padding:0 var(--pad)}
+main{max-width:1100px;margin:0 auto;padding:0 var(--pad) 80px}
+.kick{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font:400 clamp(40px,7vw,84px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;margin:10px 0 0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--teal)}
+h2{font:400 clamp(26px,3.6vw,40px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:6px 0 0}
+p{color:#cfcfcf;line-height:1.65;max-width:68ch;font-size:16.5px}
+.lede{color:#d6d6d6;font-size:clamp(16px,1.6vw,19px);margin:16px 0 0}
+section{padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--ln)}section:first-of-type{border-top:0}
+.line{display:flex;gap:0;overflow-x:auto;margin-top:26px;border:1px solid var(--ln);scrollbar-width:thin}
+.st{flex:1 0 108px;padding:12px 10px;border-right:1px solid var(--ln);text-decoration:none;color:inherit;min-width:0;background:#000}
+.st:last-child{border-right:0}
+.st b{display:block;font:400 26px/1 Anton,sans-serif;color:#fff}.st span{display:block;font:11px "JetBrains Mono",monospace;color:var(--dim);margin-top:6px;line-height:1.35}
+.st.on{background:var(--teal)}.st.on b,.st.on span{color:var(--ink)}
+.st.lock{opacity:.45;cursor:default}
+.st:not(.lock):hover{background:#111}.st.on:hover{background:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:22px}
+.card{border:1px solid var(--ln2);background:var(--p2);padding:16px;text-decoration:none;color:inherit;display:block;min-width:0;transition:border-color .15s}
+.card:hover{border-color:var(--teal)}
+.card h3{font:600 17px/1.3 Outfit,sans-serif;margin:8px 0 6px}
+.card p{font-size:14px;margin:0}
+.card .soon{font:11px "JetBrains Mono",monospace;color:var(--dim)}
+.post .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.post .meta span{font:12px "JetBrains Mono",monospace;border:1px solid var(--ln2);padding:4px 8px}
+.player{margin-top:22px;border:1px solid var(--ln);background:#000}
+.player iframe{width:100%;height:130px;border:0;display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:18px}
+.tiles div{background:#000;padding:14px;min-width:0}
+.tiles b{display:block;font:400 30px/1 Anton,sans-serif}
+.tiles span{font:11px "JetBrains Mono",monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.viz{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.vz{border:1px solid var(--ln);padding:14px;background:var(--p2);min-width:0}
+.vz h4{margin:0 0 10px;font:500 11px "JetBrains Mono",monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.bar{display:grid;grid-template-columns:86px 1fr 46px;gap:8px;align-items:center;font:12px "JetBrains Mono",monospace;margin:6px 0}
+.bar i{display:block;height:12px;background:#222;position:relative}.bar i em{position:absolute;inset:0 auto 0 0;background:var(--teal)}
+.spark{display:flex;align-items:flex-end;gap:4px;height:90px}
+.spark i{flex:1;background:var(--teal);min-height:2px}
+.vz small{display:block;font:11px "JetBrains Mono",monospace;color:var(--dim);margin-top:8px;line-height:1.5}
+.blk{margin-top:22px}
+.blk h3{font:400 22px Anton,sans-serif;text-transform:uppercase;margin:0 0 4px;color:#fff}
+.blk.prod{border-left:3px solid var(--teal);padding-left:14px}
+.note{font:12px/1.6 "JetBrains Mono",monospace;color:var(--dim);margin-top:26px;max-width:80ch}
+.note a,.back{color:var(--teal)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.nav2 a{border:1px solid var(--ln2);padding:10px 14px;color:var(--tx);text-decoration:none;font:600 13px Outfit,sans-serif;max-width:100%}
+.nav2 a:hover{border-color:var(--teal)}
+@media (max-width:640px){.viz{grid-template-columns:1fr}.bar{grid-template-columns:72px 1fr 40px}}
+</style>
+</head>
+<body>
+<header class="ab">
+  <a class="ab-mark" href="../"><img src="/billotech/apps/mark.svg" alt=""><span class="ab-name">Billo<em>Archive</em> TV</span></a>
+  <div class="ab-doc"><span class="ab-state">Music History</span></div>
+  <div class="ab-acts"><a class="b" href="../#decades/1920s">1920s</a><a class="b pri" href="../">Player</a></div>
+</header>
+<main id="m"></main>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeHref=u=>/^https:\/\/archive\.org\//.test(u||"")?u:"#";
+const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Chicago"});
+const fmtD=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+let S;
+fetch("posts.json").then(r=>r.json()).then(j=>{S=j;draw();addEventListener("hashchange",draw)}).catch(()=>{document.getElementById("m").innerHTML="<p>Could not load the posts.</p>"});
+function line(P,cur){return `<nav class="line" aria-label="Timeline">${P.map(p=>{const live=p.publish_at<=today;return live?`<a class="st ${p.slug===cur?"on":""}" href="#${esc(p.slug)}"><b>${p.year}</b><span>${esc(p.era)}</span></a>`:`<div class="st lock" title="Out ${esc(fmtD(p.publish_at))}"><b>${p.year}</b><span>Out ${esc(fmtD(p.publish_at))}</span></div>`}).join("")}</nav>`}
+function draw(){
+  const P=S.posts,m=document.getElementById("m"),slug=location.hash.slice(1),live=P.filter(p=>p.publish_at<=today);
+  const p=live.find(x=>x.slug===slug);window.scrollTo(0,0);
+  if(!p){
+    m.innerHTML=`<section><div class="kick">Billo Music History · a new post every day</div><h1>How the American sound <em>was built.</em></h1>
+      <p class="lede">One public-domain record per post. We measure it (tempo, key, chord movement, where the sound sits in the frequency range) and place it in the story, from fife and drum corps to the blues singers. Play the record while you read; it streams from the Internet Archive.</p>
+      ${line(P,"")}</section>
+      <section><div class="kick">${live.length} of ${P.length} out · next post ${esc(fmtD((P.find(x=>x.publish_at>today)||{}).publish_at||today))}</div><h2>Posts</h2>
+      <div class="grid">${P.map(x=>x.publish_at<=today?`<a class="card" href="#${esc(x.slug)}"><div class="kick">${x.year} · ${esc(x.era)}</div><h3>${esc(x.headline)}</h3><p>${esc(x.record).slice(0,150)}…</p></a>`:`<div class="card" style="opacity:.5"><div class="kick">${x.year} · ${esc(x.era)}</div><h3>${esc(x.headline)}</h3><span class="soon">Out ${esc(fmtD(x.publish_at))}</span></div>`).join("")}</div></section>
+      <p class="note">Every recording here was published before 1926 and every song before 1931, so all of it is public domain in the US as of 2026. The records stream from archive.org; nothing is copied to this site. Not legal advice.</p>`;return}
+  const i=live.indexOf(p),me=p.measured;
+  const bands=me?[["Under 200 Hz",me.low_pct],["200–2,000 Hz",me.mid_pct]]:[];
+  m.innerHTML=`<article class="post"><section><a class="back" href="#">← All posts</a><div class="kick" style="margin-top:14px">Post ${p.n} · ${p.year} · ${esc(p.era)}</div><h1>${esc(p.headline)}</h1>
+    <div class="meta">${[p.recorded&&"Recorded "+p.recorded,me&&Math.round(me.seconds/60*10)/10+" min","Public domain (US)"].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+    <div class="player"><iframe src="${esc(safeHref(p.embed))}" title="${esc(p.headline)}" allow="autoplay" loading="lazy"></iframe></div>
+    <div class="blk"><h3>The record</h3><p>${esc(p.record)}</p></div>
+    ${p.story.map(s=>`<p>${esc(s)}</p>`).join("")}
+    ${me?`<div class="blk"><h3>What we measured</h3></div>
+    <div class="tiles"><div><b>${esc(me.key)}</b><span>Key center</span></div><div><b>${me.bpm_felt}</b><span>Beats per minute (measured)</span></div><div><b>${me.i_iv_v_pct}%</b><span>Time on I, IV, V chords</span></div><div><b>${me.dom7}</b><span>Seventh-chord moments</span></div><div><b>${me.mid_pct}%</b><span>Sound between 200 and 2,000 Hz</span></div></div>
+    <div class="viz"><div class="vz"><h4>Where the sound sits</h4>${bands.map(([l,v])=>`<div class="bar"><span>${l}</span><i><em style="width:${Math.min(100,v)}%"></em></i><span>${v}%</span></div>`).join("")}
+      <small>Acoustic recording before 1925 used a horn, not a microphone. It caught the middle and almost none of the bass, which is why tubas and banjos carried the bottom of the band.</small></div>
+      <div class="vz"><h4>Loudness across the record</h4><div class="spark">${me.loudness_shape.map(v=>`<i style="height:${Math.max(3,v*100)}%"></i>`).join("")}</div><small>Eight slices from start to finish. Flat means the band played at one level the whole way, as most acoustic-era records do.</small></div></div>
+    <p class="note">Measured from the archive.org transfer with open-source audio analysis (librosa). Old records ran at slightly different speeds, so the key can sit a half step away from what the band played${me.bpm_counted!==me.bpm_felt?`, and the beat tracker counted ${me.bpm_counted} because it heard the off-beats`:""}. Chord counts on century-old recordings are approximate.</p>`:""}
+    <div class="blk"><h3>Listen for</h3><p>${esc(p.listen)}</p></div>
+    <div class="blk"><h3>What came next</h3><p>${esc(p.next)}</p></div>
+    <div class="blk prod"><h3>For producers</h3><p>${esc(p.producer)}</p></div>
+    <p class="note">${esc(p.license_note)} Source: <a href="${esc(safeHref(p.item_url))}" target="_blank" rel="noopener">${esc(p.item_url.replace("https://",""))}</a>.</p>
+    <div class="nav2">${i>0?`<a href="#${esc(live[i-1].slug)}">← ${esc(live[i-1].year+" · "+live[i-1].headline)}</a>`:"<span></span>"}${i<live.length-1?`<a href="#${esc(live[i+1].slug)}">${esc(live[i+1].year+" · "+live[i+1].headline)} →</a>`:`<span class="note" style="margin:0">Next post out ${esc(fmtD((P.find(x=>x.publish_at>today)||{}).publish_at||today))}</span>`}</div>
+    ${line(P,p.slug)}</section></article>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Billo Library Survey · The largest open libraries and what is missing</title>
+<meta name="description" content="The largest public-domain and open libraries on the internet, measured and ranked, with what Billo Archive TV already holds and what is still missing.">
+<link rel="icon" href="/billotech/apps/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/billotech/apps/app.css">
+<style>
+[hidden]{display:none!important}
+@media (max-width:640px){.ab-acts .xs{display:none}}
+:root{--pad:max(16px,4vw)}
+body{overflow-x:hidden}
+.ab{padding:0 var(--pad)}
+main{max-width:1240px;margin:0 auto;padding:0 var(--pad) 80px}
+.kick{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font:400 clamp(42px,7.6vw,92px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:10px 0 0;text-wrap:balance}
+h1 em,h2 em{font-style:normal;color:var(--teal)}
+h2{font:400 clamp(28px,4.2vw,46px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0 0}
+h3{font:600 16px Outfit,sans-serif;margin:0}
+p{color:#cfcfcf;line-height:1.6;max-width:70ch}
+.lede{color:#d6d6d6;font-size:clamp(16px,1.6vw,19px);max-width:64ch;margin:18px 0 0}
+section{padding-block:clamp(38px,6vw,68px);border-top:1px solid var(--ln)}section:first-of-type{border-top:0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:28px}
+.nums div{background:#000;padding:16px 16px 14px;min-width:0}
+.nums b{display:block;font:400 clamp(28px,3.6vw,40px)/1 Anton,sans-serif;color:#fff}
+.nums span{font:11px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.strat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:24px}
+.st{border:1px solid var(--ln2);padding:18px;background:var(--p2);min-width:0}
+.st .n{font:400 34px/1 Anton,sans-serif;color:var(--teal)}
+.st h3{margin:8px 0 6px}.st p{margin:0;font-size:14.5px}
+.st .proof{margin-top:10px;font:11.5px/1.5 "JetBrains Mono",monospace;color:var(--dim)}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.filt button{border:1px solid var(--ln2);background:none;color:var(--tx);font:600 12px Outfit,sans-serif;padding:7px 11px;cursor:pointer}
+.filt button.on{border-color:var(--teal);color:var(--teal)}
+.board{border:1px solid var(--ln);margin-top:16px;background:var(--p2);min-width:0}
+.bh{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 18px 0;align-items:start}
+.bh h3{font:400 clamp(24px,3vw,32px)/1 Anton,sans-serif;text-transform:uppercase}
+.bh .safe{font:11px "JetBrains Mono",monospace;color:var(--dim);text-align:right;white-space:nowrap}
+.bh .safe b{display:block;font:400 30px/1 Anton,sans-serif;color:var(--teal)}
+.kinds{display:flex;gap:5px;flex-wrap:wrap;padding:10px 18px 0}
+.kinds span{font:11px "JetBrains Mono",monospace;border:1px solid var(--ln2);padding:3px 7px;color:#cfcfcf}
+.proj{display:flex;gap:5px;flex-wrap:wrap;padding:8px 18px 0}
+.proj span{font:600 11px Outfit,sans-serif;background:rgba(45,214,174,.12);color:var(--teal);padding:3px 8px;letter-spacing:.03em}
+.concept{padding:10px 18px 0;margin:0;font-size:14.5px;max-width:none}
+.concept b{color:#fff}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 18px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.it{flex:none;width:150px;background:#000;border:1px solid var(--ln);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.it:hover,.it:focus-visible{border-color:var(--teal);transform:translateY(-3px);outline:none}
+.it .im{height:112px;background:#0b0b0e center/cover no-repeat;position:relative}
+.it .im span{position:absolute;left:6px;top:6px;font:10px "JetBrains Mono",monospace;background:rgba(0,0,0,.75);padding:2px 5px;text-transform:uppercase}
+.it .tx{padding:8px;font:500 12px/1.3 Outfit,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.it small{display:block;padding:0 8px 8px;font:10px "JetBrains Mono",monospace;color:var(--dim)}
+.t1{color:var(--teal)}.t2{color:#8fd6ff}
+table{width:100%;table-layout:fixed;word-break:break-word;border-collapse:collapse;margin-top:18px;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font:500 11px "JetBrains Mono",monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+td small{font:11px "JetBrains Mono",monospace;color:var(--dim)}
+.tw{overflow-x:auto;min-width:0}
+.gap{border-left:3px solid #ff6b6b;padding:2px 0 2px 14px;margin-top:14px}
+.gap h3{color:#fff}.gap p{margin:4px 0 0;font-size:14.5px}
+.foot{font:11px "JetBrains Mono",monospace;color:var(--dim);margin-top:30px;line-height:1.7}
+.foot a{color:var(--teal)}
+@media (max-width:600px){.bh{grid-template-columns:1fr}.bh .safe{text-align:left}table{font-size:13px}.hide-s{display:none}}
+
+.pt{font:600 11px Outfit,sans-serif;padding:3px 8px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.p-have{background:rgba(45,214,174,.15);color:var(--teal)}.p-high{background:rgba(255,107,107,.15);color:#ff8a8a}.p-medium{background:rgba(255,210,74,.12);color:#ffd24a}.p-low{background:#222;color:var(--dim)}
+.szb{display:block;height:6px;background:var(--teal);margin-top:6px;min-width:2px}
+</style>
+</head>
+<body>
+<header class="ab">
+  <a class="ab-mark" href="../../"><img src="/billotech/apps/mark.svg" alt=""><span class="ab-name">Billo<em>Archive</em> TV</span></a>
+  <div class="ab-doc"><span class="ab-state">Library Survey</span></div>
+  <div class="ab-acts"><a class="b xs" href="../strategy/">Strategy</a><a class="b" href="../">Atlas</a><a class="b pri" href="../../">Player</a></div>
+</header>
+<main>
+<section>
+  <div class="kick">Library Survey · December 2026</div>
+  <h1>Where the open <em>libraries are.</em></h1>
+  <p class="lede">The largest public-domain and openly licensed collections online, ranked by size, with what each one gives your projects and whether Billo already holds it. Only real libraries, archives and museums: no pirate streaming sites. We list and link; we do not change or sell the work.</p>
+  <div class="nums" id="nums"></div>
+</section>
+<section>
+  <div class="kick">Ranked by size</div>
+  <h2>The libraries</h2>
+  <div class="filt" id="filt"></div>
+  <div class="tw"><table><thead><tr><th>Library</th><th>Size</th><th class="hide-s">What it gives us</th><th>In Billo</th><th>Next</th></tr></thead><tbody id="libs"></tbody></table></div>
+</section>
+<section>
+  <div class="kick">Transcripts</div>
+  <h2>Where the <em>transcripts live.</em></h2>
+  <p>The Internet Archive publishes caption files with millions of its items, either uploaded subtitles or its own auto-captions. Archive TV now opens them in the player: press Transcript on any title that has them.</p>
+  <div class="nums" id="caps"></div>
+</section>
+<section>
+  <div class="kick">Decades</div>
+  <h2>Retro TV <em>by decade.</em></h2>
+  <p>What the Archive holds on its classic-TV decade shelves, and dated films and 78s per decade. These feed the Decades tab in the player.</p>
+  <div class="tw"><table><thead><tr><th>Decade</th><th>TV shows</th><th>Films</th><th>78 rpm records</th></tr></thead><tbody id="dec"></tbody></table></div>
+</section>
+<section>
+  <div class="kick">Gaps</div>
+  <h2>What is <em>missing.</em></h2>
+  <div id="gaps"></div>
+  <p class="foot">Sizes marked "measured" were read from each library's own API in December 2026; others come from the library's published figures. Not legal advice; rights questions go to Seth.</p>
+</section>
+</main>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n==null?"—":n>=1e6?(n/1e6).toFixed(n>=1e8?0:1).replace(".0","")+"M":n>=1e3?Math.round(n/1e3).toLocaleString()+"K":String(n);
+fetch("libraries.json").then(r=>r.json()).then(J=>{
+  const L=J.libraries.sort((a,b)=>(b.size||0)-(a.size||0)),C=J.ia_counts,max=Math.log10(L[0].size);
+  document.getElementById("nums").innerHTML=[[L.length,"libraries surveyed"],[L.filter(l=>l.priority==="have").length,"already in Billo"],[L.filter(l=>l.priority==="high").length,"high-priority gaps"],[fmt(C.captioned_movies_audio),"captioned Archive items"]].map(([n,l])=>`<div><b>${n}</b><span>${esc(l)}</span></div>`).join("");
+  let f="all";const fl=document.getElementById("filt");
+  fl.innerHTML=[["all","All"],["have","In Billo"],["high","High priority"],["medium","Medium"],["low","Link only"]].map(([k,v])=>`<button data-f="${k}" class="${k==="all"?"on":""}">${v}</button>`).join("");
+  fl.onclick=e=>{const b=e.target.closest("button");if(!b)return;f=b.dataset.f;fl.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};
+  function draw(){document.getElementById("libs").innerHTML=L.filter(l=>f==="all"||l.priority===f).map(l=>`<tr><td><b>${esc(l.name)}</b><br><small>${esc(l.kind)}</small></td><td><b>${fmt(l.size)}</b>${l.size?`<span class="szb" style="width:${Math.max(4,Math.log10(l.size)/max*100)}%"></span>`:""}<small>${esc(l.size_source)}</small></td><td class="hide-s">${esc(l.for_us)}<br><small>${esc(l.rights)}</small></td><td><small>${esc(l.in_billo)}</small></td><td><span class="pt p-${esc(l.priority)}">${l.priority==="have"?"have it":l.priority==="low"?"link only":esc(l.priority)}</span><br><small>${esc(l.access)}</small></td></tr>`).join("")}
+  draw();
+  document.getElementById("caps").innerHTML=[[C.captioned_movies_audio,"movies & audio with captions"],[C.captioned_classic_tv,"classic TV with captions"],[C.captioned_feature_films,"feature films with captions"],[C.captioned_prelinger,"Prelinger films with captions"],[C.captioned_pd_marked,"marked public domain + captioned"]].map(([n,l])=>`<div><b>${fmt(n)}</b><span>${esc(l)}</span></div>`).join("");
+  document.getElementById("dec").innerHTML=["1900s","1910s","1920s","1930s","1940s","1950s","1960s","1970s","1980s","1990s","2000s"].map(d=>`<tr><td><a href="../../#decades/${d}" style="color:var(--teal)"><b>${d}</b></a></td><td>${C["tv_"+d]!=null?Number(C["tv_"+d]).toLocaleString():"—"}</td><td>${Number(C["movies_"+d]||0).toLocaleString()}</td><td>${Number(C["audio78_"+d]||0).toLocaleString()}</td></tr>`).join("");
+  document.getElementById("gaps").innerHTML=J.gaps.map(g=>`<div class="gap"><h3>${esc(g.gap)}</h3><p>${esc(g.why)}. <b>Fix:</b> ${esc(g.fix)}.</p></div>`).join("");
+});
+</script>
+</body>
+</html>
