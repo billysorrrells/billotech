@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Billo Public Domain Strategy Board · What the index holds for each project</title>
+<meta name="description" content="20,000+ public-domain and openly released items from seven libraries, sorted against Billy Sorrells' projects: what is safe to use, who connects the libraries, and what to build from it.">
+<link rel="icon" href="/billotech/apps/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/billotech/apps/app.css">
+<style>
+[hidden]{display:none!important}
+:root{--pad:max(16px,4vw)}
+body{overflow-x:hidden}
+.ab{padding:0 var(--pad)}
+main{max-width:1240px;margin:0 auto;padding:0 var(--pad) 80px}
+.kick{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font:400 clamp(42px,7.6vw,92px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:10px 0 0;text-wrap:balance}
+h1 em,h2 em{font-style:normal;color:var(--teal)}
+h2{font:400 clamp(28px,4.2vw,46px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0 0}
+h3{font:600 16px Outfit,sans-serif;margin:0}
+p{color:#cfcfcf;line-height:1.6;max-width:70ch}
+.lede{color:#d6d6d6;font-size:clamp(16px,1.6vw,19px);max-width:64ch;margin:18px 0 0}
+section{padding-block:clamp(38px,6vw,68px);border-top:1px solid var(--ln)}section:first-of-type{border-top:0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:28px}
+.nums div{background:#000;padding:16px 16px 14px;min-width:0}
+.nums b{display:block;font:400 clamp(28px,3.6vw,40px)/1 Anton,sans-serif;color:#fff}
+.nums span{font:11px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.strat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:24px}
+.st{border:1px solid var(--ln2);padding:18px;background:var(--p2);min-width:0}
+.st .n{font:400 34px/1 Anton,sans-serif;color:var(--teal)}
+.st h3{margin:8px 0 6px}.st p{margin:0;font-size:14.5px}
+.st .proof{margin-top:10px;font:11.5px/1.5 "JetBrains Mono",monospace;color:var(--dim)}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.filt button{border:1px solid var(--ln2);background:none;color:var(--tx);font:600 12px Outfit,sans-serif;padding:7px 11px;cursor:pointer}
+.filt button.on{border-color:var(--teal);color:var(--teal)}
+.board{border:1px solid var(--ln);margin-top:16px;background:var(--p2);min-width:0}
+.bh{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 18px 0;align-items:start}
+.bh h3{font:400 clamp(24px,3vw,32px)/1 Anton,sans-serif;text-transform:uppercase}
+.bh .safe{font:11px "JetBrains Mono",monospace;color:var(--dim);text-align:right;white-space:nowrap}
+.bh .safe b{display:block;font:400 30px/1 Anton,sans-serif;color:var(--teal)}
+.kinds{display:flex;gap:5px;flex-wrap:wrap;padding:10px 18px 0}
+.kinds span{font:11px "JetBrains Mono",monospace;border:1px solid var(--ln2);padding:3px 7px;color:#cfcfcf}
+.proj{display:flex;gap:5px;flex-wrap:wrap;padding:8px 18px 0}
+.proj span{font:600 11px Outfit,sans-serif;background:rgba(45,214,174,.12);color:var(--teal);padding:3px 8px;letter-spacing:.03em}
+.concept{padding:10px 18px 0;margin:0;font-size:14.5px;max-width:none}
+.concept b{color:#fff}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 18px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.it{flex:none;width:150px;background:#000;border:1px solid var(--ln);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.it:hover,.it:focus-visible{border-color:var(--teal);transform:translateY(-3px);outline:none}
+.it .im{height:112px;background:#0b0b0e center/cover no-repeat;position:relative}
+.it .im span{position:absolute;left:6px;top:6px;font:10px "JetBrains Mono",monospace;background:rgba(0,0,0,.75);padding:2px 5px;text-transform:uppercase}
+.it .tx{padding:8px;font:500 12px/1.3 Outfit,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.it small{display:block;padding:0 8px 8px;font:10px "JetBrains Mono",monospace;color:var(--dim)}
+.t1{color:var(--teal)}.t2{color:#8fd6ff}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font:500 11px "JetBrains Mono",monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+td small{font:11px "JetBrains Mono",monospace;color:var(--dim)}
+.tw{overflow-x:auto;min-width:0}
+.gap{border-left:3px solid #ff6b6b;padding:2px 0 2px 14px;margin-top:14px}
+.gap h3{color:#fff}.gap p{margin:4px 0 0;font-size:14.5px}
+.foot{font:11px "JetBrains Mono",monospace;color:var(--dim);margin-top:30px;line-height:1.7}
+.foot a{color:var(--teal)}
+@media (max-width:600px){.bh{grid-template-columns:1fr}.bh .safe{text-align:left}table{font-size:13px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<header class="ab">
+  <a class="ab-mark" href="../../"><img src="/billotech/apps/mark.svg" alt=""><span class="ab-name">Billo<em>Archive</em> TV</span></a>
+  <div class="ab-doc"><span class="ab-state" id="built">Strategy Board</span></div>
+  <div class="ab-acts"><a class="b" href="../">Atlas</a><a class="b pri" href="../../">Player</a></div>
+</header>
+<main>
+<section>
+  <div class="kick">Public Domain Strategy Board</div>
+  <h1>What the index <em>holds for you.</em></h1>
+  <p class="lede">Every item in the Billo Index, sorted against your own projects. Safe means tier 1 (old enough to be public domain in the US) or tier 2 (the museum or library released it). Everything here opens at its source.</p>
+  <div class="nums" id="nums"></div>
+</section>
+
+<section>
+  <div class="kick">Strategies</div>
+  <h2>Seven plays <em>the data backs.</em></h2>
+  <div class="strat" id="strat"></div>
+</section>
+
+<section>
+  <div class="kick">Project boards</div>
+  <h2>Your projects, <em>stocked.</em></h2>
+  <p>Each board shows what the index already has for that project, the projects it feeds, and the concept it unlocks. Tap a card to open it at the library.</p>
+  <div class="filt" id="filt"></div>
+  <div id="boards"></div>
+</section>
+
+<section>
+  <div class="kick">People</div>
+  <h2>Who connects <em>the libraries.</em></h2>
+  <p>The same person found in more than one library: a book at Gutenberg, a print at the Met, a photo at the Library of Congress. One page per person can pull all of it together.</p>
+  <div class="tw"><table><thead><tr><th>Person</th><th>Items</th><th>Libraries</th><th class="hide-s">Kinds</th></tr></thead><tbody id="ppl"></tbody></table></div>
+</section>
+
+<section>
+  <div class="kick">Linked works</div>
+  <h2>One story, <em>many formats.</em></h2>
+  <p>Works held as both a book and an audio recording. Pair the text with the reading and you have a read-along without recording anything.</p>
+  <div class="tw"><table><thead><tr><th>Work</th><th>Copies</th><th>Formats</th><th class="hide-s">Libraries</th></tr></thead><tbody id="works"></tbody></table></div>
+</section>
+
+<section>
+  <div class="kick">Gaps</div>
+  <h2>What is <em>still thin.</em></h2>
+  <div id="gaps"></div>
+  <p class="foot" id="foot"></p>
+</section>
+</main>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeHref=u=>/^https?:\/\//i.test(u||"")?u:"#";
+const fmt=n=>Number(n||0).toLocaleString("en-US");
+const LIB={ia:"Internet Archive",gutenberg:"Gutenberg",loc:"Library of Congress",met:"The Met",aic:"Art Institute",cma:"Cleveland Museum",nasa:"NASA",commons:"Wikimedia Commons",smithsonian:"Smithsonian",openverse:"Openverse"};
+const KIND={book:"books",image:"photos",art:"art",film:"films",audio:"audio",software:"games",other:"other"};
+Promise.all([fetch("../insights.json").then(r=>r.json()),fetch("../index/manifest.json").then(r=>r.json())]).then(([I,M])=>{
+  const T=I.topics, tot=M.items, libs=Object.keys(M.by_source).length;
+  document.getElementById("built").textContent="Strategy Board · "+(I.built_utc||"").slice(0,10);
+  const top=[...T].sort((a,b)=>b.safe-a.safe);
+  const by=id=>T.find(t=>t.id===id)||{safe:0,items:0,by_kind:{}};
+  document.getElementById("nums").innerHTML=[[tot,"items indexed"],[libs,"libraries"],[M.tagged_to_projects,"tied to your projects"],[I.safe_images,"safe photos & art"],[I.safe_books,"safe books"],[I.safe_films,"safe films"],[I.pre1926_audio,"recordings before 1926"],[M.linked_works,"works in 2+ copies"]]
+    .map(([n,l])=>`<div><b>${fmt(n)}</b><span>${esc(l)}</span></div>`).join("");
+  const S=[
+   ["Lead with the shelves that are already full",`${esc(top[0].label)}, ${esc(top[1].label)} and ${esc(top[2].label)} are the deepest boards. Build those shelves first; they can launch without a single new upload.`,`${fmt(top[0].safe)} · ${fmt(top[1].safe)} · ${fmt(top[2].safe)} safe items`],
+   ["Missing American History has its demo",`The Black history board is the proof-of-work for the digitization service: restored, organized, cleared, searchable. Show schools and churches this before you pitch them.`,`${fmt(by("black_history").safe)} safe items · ${fmt(by("hbcu").safe)} more on HBCUs`],
+   ["A clean sample vault for the Mutants",`US sound recordings published before 1926 are public domain now. Chop them into Arsenal kits with the paper trail attached. Every item carries its year and source.`,`${fmt(I.pre1926_audio)} recordings dated 1925 or earlier`],
+   ["Funny Dads Who Read, stocked on day one",`Fairy tales, fables and children's books are the safest shelf in the whole index. Print them, read them on camera, remix them for Cinderfella.`,`${fmt(by("fairy_tales").safe)} safe items · ${fmt(by("fairy_tales").by_kind.book||0)} books`],
+   ["Roast University teaches over free footage",`Comedy and silent-era film give a full history-of-the-laugh course. Billy's commentary is the new work; the clips cost nothing.`,`${fmt(by("comedy").safe+by("silent").safe)} safe comedy items · ${fmt((by("comedy").by_kind.film||0)+(by("silent").by_kind.film||0))} films`],
+   ["Read-alongs without a studio",`Works held as both book and recording pair into read-along episodes for the reading program and the player.`,`${fmt(I.works.filter(w=>w.kinds.includes("book")&&w.kinds.includes("audio")).length)} of the top linked works have both`],
+   ["One page per person",`People found across libraries become Billopedia-style pages: their books, prints and photos together, each linked to where it lives.`,`${fmt(I.people.length)} people in 2+ libraries, e.g. ${esc(I.people.find(p=>p.key==="w e b du bois")?.name||I.people[0].name)}`]
+  ];
+  document.getElementById("strat").innerHTML=S.map((s,i)=>`<div class="st"><div class="n">0${i+1}</div><h3>${esc(s[0])}</h3><p>${s[1]}</p><div class="proof">${s[2]}</div></div>`).join("");
+  let f="all";const groups={all:"All",place:"Places",history:"History",music:"Music",story:"Stories & stage",show:"Comedy & screen"};
+  const G={houston:"place",chattanooga:"place",daytona:"place",galveston:"place",hbcu:"history",greek:"history",black_history:"history",freemasonry:"history",chronology:"history",yearbooks:"history",mythology:"history",jazz:"music",blues_gospel:"music",drums:"music",radio:"music",fairy_tales:"story",esther:"story",horror:"story",puppets:"story",funeral:"story",comedy:"show",silent:"show",boxing:"show",basketball:"show",cars:"show"};
+  const fl=document.getElementById("filt");
+  fl.innerHTML=Object.entries(groups).map(([k,v])=>`<button data-g="${k}" class="${k==="all"?"on":""}">${esc(v)}</button>`).join("");
+  fl.onclick=e=>{const b=e.target.closest("button");if(!b)return;f=b.dataset.g;fl.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};
+  function draw(){
+    document.getElementById("boards").innerHTML=top.filter(t=>f==="all"||G[t.id]===f).map(t=>`<article class="board" id="t-${esc(t.id)}">
+      <div class="bh"><div><h3>${esc(t.label)}</h3></div><div class="safe"><b>${fmt(t.safe)}</b>safe of ${fmt(t.items)}</div></div>
+      <div class="kinds">${Object.entries(t.by_kind).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span>${fmt(n)} ${esc(KIND[k]||k)}</span>`).join("")}<span>${Object.keys(t.by_source).length} libraries</span></div>
+      <div class="proj">${t.projects.map(p=>`<span>${esc(p)}</span>`).join("")}</div>
+      <p class="concept"><b>Concept:</b> ${esc(t.concept)}</p>
+      <div class="rail">${t.picks.filter(x=>!/notdigitized|grouprecord/.test(x.th)).map(x=>`<a class="it" href="${esc(safeHref(x.u))}" target="_blank" rel="noopener"><div class="im" style="background-image:url('${esc(safeHref(x.th))}')"><span>${esc(KIND[x.k]||x.k)}</span></div><div class="tx">${esc(x.t)}</div><small><span class="t${x.tier}">T${x.tier}</span> · ${esc(LIB[x.s]||x.s)}${x.y?" · "+esc(x.y):""}</small></a>`).join("")}</div>
+    </article>`).join("");
+  }
+  draw();
+  document.getElementById("ppl").innerHTML=I.people.slice(0,30).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${fmt(p.items)} <small>${fmt(p.safe)} safe</small></td><td>${p.sources.map(s=>esc(LIB[s]||s)).join(", ")}</td><td class="hide-s"><small>${p.kinds.map(k=>esc(KIND[k]||k)).join(" · ")}</small></td></tr>`).join("");
+  document.getElementById("works").innerHTML=I.works.slice(0,20).map(w=>`<tr><td><b>${esc(w.title)}</b></td><td>${fmt(w.copies)}</td><td>${w.kinds.map(k=>esc(KIND[k]||k)).join(" + ")}</td><td class="hide-s"><small>${w.sources.map(s=>esc(LIB[s]||s)).join(", ")}</small></td></tr>`).join("");
+  const thin=[...T].sort((a,b)=>a.safe-b.safe).slice(0,4);
+  const radio=by("radio");
+  const gaps=[
+   ["Old-time radio is mostly unmarked",`${fmt(radio.items)} radio items found, only ${fmt(radio.safe)} safe. Most old radio shows on the Internet Archive carry no rights mark, so they stay out of anything you sell until each one is checked.`],
+   ["Thinnest project boards",thin.map(t=>`${esc(t.label)} (${fmt(t.safe)} safe)`).join(", ")+". These need a local pull: city and county archives, university special collections, and family scans."],
+   ["Two libraries still to add",`Wikimedia Commons and the Smithsonian block the cloud server's address. A harvester is saved on your Mac (Billo Archive TV / harvest) to pull them from home; Commons alone adds over 100 million files.`],
+   ["Tier 3 and 4 are not cleared",`${fmt(M.by_tier["3"]||0)} items are marked by uploaders on older material and ${fmt(M.by_tier["4"]||0)} on recent material. Keep them in the viewer, out of anything you charge for, and send questions to Seth.`]
+  ];
+  document.getElementById("gaps").innerHTML=gaps.map(g=>`<div class="gap"><h3>${esc(g[0])}</h3><p>${g[1]}</p></div>`).join("");
+  document.getElementById("foot").innerHTML=`Built ${esc(I.built_utc)} from <a href="../index/manifest.json">the Billo Index</a> (${fmt(tot)} items, ${libs} libraries) and <a href="../topics.json">25 project topics</a>. Stored in Billo OS as public_domain.items, public_domain.topics, topic_board and people_board. Not legal advice.`;
+}).catch(e=>{document.getElementById("boards").innerHTML=`<p>Could not load the index: ${esc(e.message)}</p>`});
+</script>
+</body>
+</html>
