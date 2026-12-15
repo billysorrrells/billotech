@@ -572,7 +572,7 @@ body.paused .disc{animation-play-state:paused}
         <div class="hx">
           <div class="ring"><div class="glow"></div><div class="core"><b id="ringVal">78</b><span>SOUL</span></div></div>
           <canvas class="spectrum" id="spec" width="300" height="52"></canvas>
-          <div class="lufs">RMS <b id="lufs">—</b> dBFS · Sample peak <b id="tp">—</b> dBFS</div>
+          <div class="lufs">RMS <b id="lufs">—</b> dBFS · Mono window peak <b id="tp">—</b> dBFS</div>
         </div>
       </div>
 
@@ -1020,7 +1020,7 @@ wavExport.addEventListener('click',async()=>{if(!sourceFile)return;wavExport.dis
 const unsupported=new Set(['v1int','v2int','v3int','v4int','chopPitch']);
 for(const k of knobs){if(!k.dataset.key||unsupported.has(k.dataset.key)){k.style.pointerEvents='none';k.style.opacity='.45';k.tabIndex=-1;k.setAttribute('aria-disabled','true');k.title='Preview control: DSP not implemented';}}
 for(const e of document.querySelectorAll('.sel')){e.title='Configuration preview; not connected to DSP';e.setAttribute('aria-disabled','true');}
-document.querySelector('.audiobar').insertAdjacentHTML('afterend','<div style="padding:8px 14px;color:#b6c5d4;font-size:11px;line-height:1.5">Engine preview · EQ, warmth, dynamics, saturation, delay, reverb, stereo width and dry comparison are connected. Pitch, harmonies, chopper and de-essing remain unavailable. RMS and sample peak are not LUFS or true peak. Artist names describe presets, not verified artist signal chains.</div>');
+document.querySelector('.audiobar').insertAdjacentHTML('afterend','<div style="padding:8px 14px;color:#b6c5d4;font-size:11px;line-height:1.5">Engine preview · EQ, warmth, dynamics, saturation, delay, reverb, stereo width and dry comparison are connected. Pitch, harmonies, chopper and de-essing remain unavailable. Live analyser values use a mono-downmixed sample window. Export peak scans both channels. These are not LUFS or true peak. Artist names describe presets, not verified artist signal chains.</div>');
 requestAnimationFrame(paintMeters);
 /* offline: register the service worker */
 /* Offline caching disabled until a versioned service worker exists. */
