@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-16",
+  "tests": 4,
+  "passed": 4,
+  "ffmpeg": "7.1.5-0+deb13u1",
+  "fixture": "synthetic 48kHz",
+  "sample_peak_dbfs": -4.9,
+  "true_peak_dbtp": -1.3,
+  "integrated_lufs": -1.6,
+  "command": "python -m unittest -v test_export_qc",
+  "limitations": [
+    "not certified",
+    "silence floor and short clips not validated",
+    "no browser integration",
+    "no real audio"
+  ]
+}
