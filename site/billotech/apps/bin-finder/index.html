@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billo Bin Finder · BilloTech</title>
+<meta name="description" content="Billo Bin Finder: know what's in every bin and where anything lives. Tap an NFC tag or scan a QR on the bin to see what's inside, search any item from a wall badge, and print bin badges. Free, saved on your device.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Billy Sorrells"><meta property="og:title" content="Billo Bin Finder · BilloTech"><meta property="og:description" content="Tap a bin, see what's inside. Search any tool and find the bin and shelf it lives on.">
+<meta property="og:image" content="https://billysorrells.com/billotech/img/og-billotech.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://billysorrells.com/billotech/apps/bin-finder/">
+<link rel="icon" href="/billotech/apps/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/billotech/apps/app.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+:where(html){--ln:#ffffff14;--ln2:#ffffff26;--p1:#0d0f10;--p2:#14171a;--p3:#1d2125;--tx:#eef1f2;--dim:#9aa3a8;--teal:#2DD6AE;--ink:#04120e;--bad:#ff6b5a;--warn:#f2c14b}
+:where(body){background:#07090a;color:var(--tx);font:15px/1.5 Outfit,system-ui,sans-serif;margin:0}
+main{max-width:1320px;margin:0 auto;padding:20px 16px 90px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}
+.panel{border:1px solid var(--ln2);background:var(--p1)}
+.panel h4{margin:0;padding:12px 14px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--ln)}
+.side{position:sticky;top:76px;display:grid;gap:16px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ln)}
+.big div{background:var(--p1);padding:14px}.big b{display:block;font:400 34px/1 Anton,Impact,sans-serif}.big span{color:var(--dim);font-size:12px}
+input,select,textarea{background:#000;color:var(--tx);border:1px solid var(--ln2);padding:8px 9px;font:14px Outfit,sans-serif;border-radius:0;width:100%;box-sizing:border-box}
+textarea{min-height:90px;font-family:"JetBrains Mono",monospace;font-size:12.5px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
+:where(.b){background:var(--p3);color:var(--tx);border:1px solid var(--ln2);padding:9px 13px;font:600 12px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+:where(.b:hover){border-color:var(--teal)}.b.pri{background:var(--teal);color:var(--ink);border-color:var(--teal)}.b.danger:hover{border-color:var(--bad);color:var(--bad)}
+.views{display:flex;flex-wrap:wrap;border:1px solid var(--ln2);margin-bottom:14px;width:max-content;max-width:100%}
+.views button{background:none;border:0;border-right:1px solid var(--ln);color:var(--dim);padding:10px 16px;font:600 12px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.views button:last-child{border-right:0}.views button[aria-pressed=true]{background:var(--teal);color:var(--ink)}
+.sec{border:1px solid var(--ln2);margin-bottom:14px;background:var(--p1)}
+.sec>header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--ln2);background:var(--p2);flex-wrap:wrap}
+.sec>header b{font:400 20px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.sec>header span{font:12px "JetBrains Mono",monospace;color:var(--dim)}
+.body{padding:14px}
+.fld{display:grid;gap:4px;font-size:12.5px;color:var(--dim)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.note{font-size:12.5px;color:var(--dim);margin:10px 0 0}
+.search{position:relative}
+.search input{font-size:20px;padding:14px 14px 14px 46px;border-color:var(--teal)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.hits{display:grid;gap:8px;margin-top:12px}
+.hit{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border:1px solid var(--ln2);background:var(--p2);padding:10px;cursor:pointer}
+.hit:hover{border-color:var(--teal)}
+.code{font:400 26px/1 Anton,Impact,sans-serif;color:var(--ink);background:var(--teal);text-align:center;padding:12px 0}
+.hit h3{margin:0;font:600 16px Outfit}.hit p{margin:2px 0 0;color:var(--dim);font-size:13px}
+.hit mark{background:#2DD6AE33;color:var(--tx);padding:0 2px}
+.bins{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.bin{border:1px solid var(--ln2);background:var(--p2);display:grid;grid-template-rows:auto 1fr auto;cursor:pointer;position:relative}
+.bin:hover{border-color:var(--teal)}
+.bin .top{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--ln)}
+.bin .top .code{font-size:20px;padding:8px 10px;min-width:54px}
+.bin h3{margin:0;font:600 15px Outfit}.bin small{color:var(--dim);font-size:12px}
+.bin ul{margin:0;padding:10px 14px 10px 28px;font-size:13px;color:var(--dim)}
+.bin .ph{height:110px;background:#000 center/cover no-repeat;border-bottom:1px solid var(--ln)}
+.bin .foot{display:flex;justify-content:space-between;padding:8px 10px;border-top:1px solid var(--ln);font:11px "JetBrains Mono",monospace;color:var(--dim)}
+.room-h{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:18px 0 8px}
+.items{width:100%;border-collapse:collapse;font-size:14px}
+.items td{padding:6px;border-bottom:1px solid var(--ln)}
+.items td.n{width:70px}.items td.n input{text-align:right;font-family:"JetBrains Mono",monospace}
+.x{background:none;border:0;color:var(--dim);cursor:pointer;font-size:18px}.x:hover{color:var(--bad)}
+.tagbox{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:start}
+.qr{background:#fff;padding:8px;width:130px;height:130px;box-sizing:border-box}.qr img,.qr svg{width:100%;height:100%;display:block}
+.url{font:12px "JetBrains Mono",monospace;word-break:break-all;background:#000;border:1px solid var(--ln2);padding:8px}
+.steps{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:var(--dim)}.steps b{color:var(--tx)}
+.flash{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--teal);color:var(--ink);padding:10px 16px;font:600 13px Outfit;z-index:9;display:none}
+.pill{font:11px "JetBrains Mono",monospace;border:1px solid var(--ln2);padding:3px 7px;color:var(--dim)}
+.pill.ok{border-color:var(--teal);color:var(--teal)}
+dialog{background:var(--p1);color:var(--tx);border:1px solid var(--teal);max-width:760px;width:calc(100% - 24px);padding:0}
+dialog::backdrop{background:#000c}
+:where(.ab){display:flex;align-items:center;gap:14px;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--ln2);background:#07090aee;position:sticky;top:0;z-index:5}
+:where(.ab-mark){display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none}:where(.ab-mark img){width:28px;height:28px}
+:where(.ab-name){font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}:where(.ab-name em){font-style:normal;color:var(--teal)}
+:where(.ab-acts){display:flex;gap:6px;flex-wrap:wrap}.ab-state{font:12px "JetBrains Mono",monospace;color:var(--dim)}
+/* printable badge sheet */
+#printSheet{display:none}
+.badge{width:3.5in;height:2in;border:1px dashed #999;box-sizing:border-box;padding:.12in;display:grid;grid-template-columns:1.2in 1fr;gap:.12in;page-break-inside:avoid;color:#000;background:#fff;font-family:Outfit,sans-serif}
+.badge .bq{width:1.2in;height:1.2in}.badge .bq svg,.badge .bq img{width:100%;height:100%}
+.badge .bc{font:400 34px/1 Anton,Impact,sans-serif}.badge .bn{font:600 13px/1.2 Outfit}.badge .bl{font-size:9px;line-height:1.25;margin-top:4px}
+.badge .bnfc{font:9px "JetBrains Mono",monospace;margin-top:.06in}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}main>section{order:-1}.side{position:static}.views{width:100%;flex-wrap:nowrap;overflow-x:auto}.views button{flex:none}.tagbox{grid-template-columns:1fr}.ab-state{display:none}}
+@media print{.ab,main,.flash,dialog{display:none!important}body{background:#fff}#printSheet{display:flex!important;flex-wrap:wrap;gap:.1in}@page{margin:.4in}}
+</style>
+</head>
+<body>
+<header class="ab">
+  <a class="ab-mark" href="/billotech/#toolkit" title="BilloTech toolkit"><img src="/billotech/apps/mark.svg" alt="BilloTech"><span class="ab-name">Billo <em>Bin Finder</em></span></a>
+  <span class="ab-state" id="state">Saved on this device</span>
+  <div class="ab-acts">
+    <button class="b" id="bBackup">Backup</button>
+    <label class="b" for="fIn" style="cursor:pointer">Restore</label><input type="file" id="fIn" accept=".json" hidden>
+  </div>
+</header>
+
+<main>
+  <aside class="side">
+    <section class="panel"><h4>Inventory</h4>
+      <div class="big"><div><b id="nBins">0</b><span>bins</span></div><div><b id="nItems">0</b><span>items</span></div><div><b id="nRooms">0</b><span>rooms</span></div></div>
+    </section>
+    <section class="panel"><h4>How it works</h4>
+      <div class="body" style="font-size:13.5px;color:var(--dim)">
+        <ol class="steps" style="margin:0">
+          <li><b>Make a bin</b> and list what's in it. Snap a photo of the bin, or have your Claude or Gemini read the photo and paste back the list.</li>
+          <li><b>Tag the bin.</b> Every bin gets its own link. Print the badge with its QR, and put a cheap NFC sticker behind it.</li>
+          <li><b>Tap or scan</b> a bin to see what's inside without opening it.</li>
+          <li><b>Wall badge:</b> one tag on the wall opens search. Type "drill" and it tells you the bin and the shelf.</li>
+        </ol>
+        <p class="note">Free. No account. Your list stays on this device; use Backup to move it to another phone.</p>
+      </div>
+    </section>
+    <section class="panel"><h4>Wall badge</h4>
+      <div class="body">
+        <div class="tagbox"><div class="qr" id="wallQr"></div>
+          <div><div class="url" id="wallUrl"></div>
+          <div class="row"><button class="b" data-copy="wall">Copy link</button><button class="b nfcw" data-nfc="wall" hidden>Write NFC</button></div></div>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <section>
+    <div class="views" role="group" aria-label="View">
+      <button aria-pressed="true" data-v="find">Find</button>
+      <button aria-pressed="false" data-v="bins">Bins</button>
+      <button aria-pressed="false" data-v="add">Photo to list</button>
+      <button aria-pressed="false" data-v="tags">Tags &amp; badges</button>
+    </div>
+
+    <div id="find">
+      <div class="sec"><header><b>Where is it?</b><span>search every bin</span></header><div class="body">
+        <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD6AE" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" placeholder="drill, zip ties, XLR cable…" autocomplete="off" autofocus></div>
+        <div class="hits" id="hits"></div>
+      </div></div>
+    </div>
+
+    <div id="bins" hidden>
+      <div class="sec"><header><b>Bins</b><span id="binsSub"></span></header><div class="body">
+        <div class="row" style="margin-top:0"><button class="b pri" id="bNew">+ New bin</button><button class="b" id="bSample">Load sample garage</button></div>
+        <div id="binList"></div>
+      </div></div>
+    </div>
+
+    <div id="add" hidden>
+      <div class="sec"><header><b>Photo to list</b><span>uses your own Claude or Gemini, no API fees</span></header><div class="body">
+        <ol class="steps" style="margin-top:0">
+          <li>Copy the prompt below.</li>
+          <li>Open the Claude or Gemini app, attach your photo of the bin (or the whole shelf), and paste the prompt.</li>
+          <li>Paste what it sends back in the box, pick the bin, and press <b>Add items</b>.</li>
+        </ol>
+        <div class="url" id="prompt" style="white-space:pre-wrap;margin-top:10px"></div>
+        <div class="row"><button class="b" data-copy="prompt">Copy prompt</button></div>
+        <div class="grid2" style="margin-top:14px">
+          <label class="fld">Add to bin<select id="addBin"></select></label>
+          <label class="fld">Or make a new bin named<input id="addNew" placeholder="e.g. Power tools"></label>
+        </div>
+        <label class="fld" style="margin-top:12px">What the AI sent back (JSON or one item per line)<textarea id="addTxt" placeholder='[{"name":"cordless drill","qty":1},{"name":"drill bits set","qty":1}]'></textarea></label>
+        <div class="row"><button class="b pri" id="bAdd">Add items</button><span class="note" id="addMsg" style="margin:0"></span></div>
+      </div></div>
+    </div>
+
+    <div id="tags" hidden>
+      <div class="sec"><header><b>Tags &amp; badges</b><span>QR + NFC for every bin</span></header><div class="body">
+        <p class="note" style="margin-top:0">Each bin's link opens straight to that bin. Put it on an NFC sticker (NTAG213 or NTAG215, a few cents each) and print the badge with the same QR, so a phone can tap or scan.</p>
+        <ol class="steps">
+          <li><b>Android (Chrome):</b> open this page, press <b>Write NFC</b> on a bin, then hold the sticker to the back of the phone.</li>
+          <li><b>iPhone:</b> copy the bin link, open the free <b>NFC Tools</b> app, Write → Add a record → URL, paste, then Write and hold the sticker to the top of the phone.</li>
+          <li>Print the badges on 3.5×2 in card stock or label sheets, cut on the dashed lines, and stick the NFC tag behind each one.</li>
+        </ol>
+        <div class="row"><button class="b pri" id="bPrint">Print all badges</button><span class="pill" id="nfcState"></span></div>
+        <div id="tagList" style="margin-top:14px"></div>
+      </div></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg"><div class="sec" style="margin:0;border:0">
+  <header><b id="dTitle">Bin</b><span><button class="x" id="dClose" aria-label="Close">✕</button></span></header>
+  <div class="body">
+    <div class="grid2">
+      <label class="fld">Bin code<input id="dCode" maxlength="6"></label>
+      <label class="fld">Name<input id="dName" placeholder="Power tools"></label>
+      <label class="fld">Room<input id="dRoom" list="roomList" placeholder="Garage"></label>
+      <label class="fld">Spot<input id="dSpot" placeholder="Wall shelf 2, left"></label>
+    </div>
+    <datalist id="roomList"></datalist>
+    <div class="row"><label class="b" for="dPhoto" style="cursor:pointer">Bin photo</label><input type="file" id="dPhoto" accept="image/*" capture="environment" hidden><span class="note" id="dPhotoMsg" style="margin:0"></span></div>
+    <div id="dPh" class="ph" style="height:0;background:#000 center/contain no-repeat;margin-top:10px"></div>
+    <table class="items" style="margin-top:12px"><tbody id="dItems"></tbody></table>
+    <div class="row"><input id="dNewItem" placeholder="Add an item, press Enter" style="flex:1"><input id="dNewQty" type="number" min="1" value="1" style="width:70px"></div>
+    <div class="row" style="justify-content:space-between"><div class="row" style="margin:0"><button class="b pri" id="dSave">Save bin</button><button class="b" id="dTag">Tag &amp; badge</button></div><button class="b danger" id="dDel">Delete bin</button></div>
+  </div>
+</div></dialog>
+
+<div id="printSheet"></div>
+<div class="flash" id="flash"></div>
+
+<script>
+(()=>{
+const KEY='billo-bin-finder-v1';
+const BASE=location.origin+location.pathname;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=load(); let editing=null;
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{bins:[]}}catch{return{bins:[]}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));$('#state').textContent='Saved on this device · '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}catch(e){flash('This device is full. Remove some bin photos, or Backup and clear.')}render()}
+function flash(t){const f=$('#flash');f.textContent=t;f.style.display='block';clearTimeout(f._t);f._t=setTimeout(()=>f.style.display='none',2600)}
+const binUrl=b=>BASE+'#bin='+encodeURIComponent(b.code);
+const wallUrl=()=>BASE+'#find';
+function nextCode(){let n=1;const used=new Set(db.bins.map(b=>b.code));while(used.has('B'+String(n).padStart(2,'0')))n++;return 'B'+String(n).padStart(2,'0')}
+function qrSvg(text,cell=4){if(typeof qrcode!=='function')return '<div style="color:#000;font:11px monospace;padding:6px">QR loads when online</div>';const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:cell,margin:0,scalable:true})}
+
+/* views */
+$$('.views button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function show(v){$$('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));['find','bins','add','tags'].forEach(id=>$('#'+id).hidden=id!==v);if(v==='find')$('#q').focus()}
+
+/* render */
+function rooms(){return [...new Set(db.bins.map(b=>b.room||'Unsorted'))].sort()}
+function render(){
+  const items=db.bins.reduce((a,b)=>a+b.items.length,0);
+  $('#nBins').textContent=db.bins.length;$('#nItems').textContent=items;$('#nRooms').textContent=rooms().length;
+  $('#binsSub').textContent=db.bins.length?db.bins.length+' bins · '+items+' items':'no bins yet';
+  $('#roomList').innerHTML=['Garage','Studio','Office','Kitchen','Closet','Storage',...rooms()].filter((v,i,a)=>a.indexOf(v)===i).map(r=>`<option value="${esc(r)}">`).join('');
+  // bins grouped by room
+  $('#binList').innerHTML=db.bins.length?rooms().map(r=>`<div class="room-h">${esc(r)}</div><div class="bins">${
+    db.bins.filter(b=>(b.room||'Unsorted')===r).sort((a,b)=>a.code.localeCompare(b.code)).map(b=>`<div class="bin" data-open="${esc(b.code)}">
+      <div class="top"><div class="code">${esc(b.code)}</div><div><h3>${esc(b.name||'Untitled bin')}</h3><small>${esc(b.spot||'')}</small></div></div>
+      <div>${b.photo?`<div class="ph" style="background-image:url(${b.photo})"></div>`:''}<ul>${b.items.slice(0,6).map(i=>`<li>${esc(i.name)}${i.qty>1?' ×'+i.qty:''}</li>`).join('')}${b.items.length>6?`<li>+${b.items.length-6} more</li>`:''}</ul></div>
+      <div class="foot"><span>${b.items.length} items</span><span>${b.tagged?'tagged':'not tagged'}</span></div></div>`).join('')}</div>`).join('')
+    :`<p class="note">No bins yet. Make your first bin, or load the sample garage to see how it works.</p>`;
+  // add-to-bin select
+  $('#addBin').innerHTML='<option value="">— pick a bin —</option>'+db.bins.map(b=>`<option value="${esc(b.code)}">${esc(b.code)} · ${esc(b.name)}</option>`).join('');
+  // tags list
+  $('#tagList').innerHTML=db.bins.map(b=>`<div class="sec"><header><b>${esc(b.code)} · ${esc(b.name)}</b><span>${esc([b.room,b.spot].filter(Boolean).join(' · '))}</span></header><div class="body tagbox">
+    <div class="qr">${qrSvg(binUrl(b))}</div><div><div class="url">${esc(binUrl(b))}</div>
+    <div class="row"><button class="b" data-copybin="${esc(b.code)}">Copy link</button><button class="b nfcw" data-nfcbin="${esc(b.code)}" hidden>Write NFC</button>
+    <label class="b" style="cursor:pointer"><input type="checkbox" data-tagged="${esc(b.code)}" ${b.tagged?'checked':''} style="width:auto;margin:0 6px 0 0;accent-color:#2DD6AE">Tag on bin</label></div></div></div></div>`).join('')||'<p class="note">Make a bin first.</p>';
+  // print sheet
+  $('#printSheet').innerHTML=db.bins.map(b=>`<div class="badge"><div class="bq">${qrSvg(binUrl(b),3)}</div><div><div class="bc">${esc(b.code)}</div><div class="bn">${esc(b.name)}</div><div class="bl">${esc(b.items.slice(0,8).map(i=>i.name).join(' · '))}${b.items.length>8?' …':''}</div><div class="bnfc">${esc([b.room,b.spot].filter(Boolean).join(' · '))} · tap or scan</div></div></div>`).join('')+
+    `<div class="badge"><div class="bq">${qrSvg(wallUrl(),3)}</div><div><div class="bc">FIND</div><div class="bn">Where is it?</div><div class="bl">Tap or scan to search every bin in the house.</div><div class="bnfc">Billo Bin Finder</div></div></div>`;
+  wireNfc(); search();
+}
+
+/* search */
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function search(){
+  const q=norm($('#q').value);const out=$('#hits');
+  if(!db.bins.length){out.innerHTML='<p class="note">No bins yet. Go to Bins to add your first one.</p>';return}
+  if(!q){out.innerHTML='<p class="note">Type any item. Tap a result to open its bin.</p>';return}
+  const words=q.split(' ');const hits=[];
+  db.bins.forEach(b=>{
+    const hay=norm([b.name,b.room,b.spot].join(' '));
+    b.items.forEach(i=>{const t=norm(i.name);if(words.every(w=>t.includes(w)||hay.includes(w)))hits.push({b,i,score:words.filter(w=>t.includes(w)).length*2+(t.startsWith(words[0])?1:0)})});
+    if(!b.items.length&&words.every(w=>hay.includes(w)))hits.push({b,i:null,score:0});
+  });
+  hits.sort((a,b)=>b.score-a.score);
+  const hl=s=>{let h=esc(s);words.forEach(w=>{if(w)h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return h};
+  out.innerHTML=hits.length?hits.slice(0,40).map(({b,i})=>`<div class="hit" data-open="${esc(b.code)}"><div class="code">${esc(b.code)}</div><div><h3>${i?hl(i.name)+(i.qty>1?' ×'+i.qty:''):hl(b.name)}</h3><p>${esc(b.name)} · ${esc([b.room,b.spot].filter(Boolean).join(' · ')||'no spot set')}</p></div><span class="pill ok">open</span></div>`).join('')
+    :`<p class="note">Nothing matches "${esc($('#q').value)}". Try a shorter word.</p>`;
+}
+$('#q').addEventListener('input',search);
+
+/* bin editor */
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openBin(o.dataset.open)});
+function openBin(code){
+  const b=db.bins.find(x=>x.code===code);editing=b?JSON.parse(JSON.stringify(b)):{code:code||nextCode(),name:'',room:'Garage',spot:'',items:[],photo:''};
+  editing._orig=b?b.code:null;
+  $('#dTitle').textContent=b?b.code+' · '+(b.name||'bin'):'New bin';
+  $('#dCode').value=editing.code;$('#dName').value=editing.name;$('#dRoom').value=editing.room||'';$('#dSpot').value=editing.spot||'';
+  drawItems();drawPhoto();$('#dDel').hidden=!b;$('#dTag').hidden=!b;$('#dlg').showModal();
+  if(!b)setTimeout(()=>$('#dName').focus(),50);
+}
+function drawItems(){$('#dItems').innerHTML=editing.items.map((i,k)=>`<tr><td><input value="${esc(i.name)}" data-in="${k}"></td><td class="n"><input type="number" min="1" value="${i.qty||1}" data-iq="${k}"></td><td style="width:30px"><button class="x" data-ix="${k}" aria-label="Remove">✕</button></td></tr>`).join('')||'<tr><td class="note">No items yet.</td></tr>'}
+function drawPhoto(){const p=$('#dPh');p.style.height=editing.photo?'180px':'0';p.style.backgroundImage=editing.photo?`url(${editing.photo})`:'none';$('#dPhotoMsg').textContent=editing.photo?'Photo saved with this bin':''}
+$('#dItems').addEventListener('input',e=>{const t=e.target;if(t.dataset.in)editing.items[t.dataset.in].name=t.value;if(t.dataset.iq)editing.items[t.dataset.iq].qty=Math.max(1,+t.value||1)});
+$('#dItems').addEventListener('click',e=>{const t=e.target.closest('[data-ix]');if(t){editing.items.splice(+t.dataset.ix,1);drawItems()}});
+$('#dNewItem').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addItem()}});
+function addItem(){const v=$('#dNewItem').value.trim();if(!v)return;editing.items.push({name:v,qty:Math.max(1,+$('#dNewQty').value||1)});$('#dNewItem').value='';$('#dNewQty').value=1;drawItems();$('#dNewItem').focus()}
+$('#dPhoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;editing.photo=await shrink(f,480,.72);drawPhoto();e.target.value=''};
+function shrink(file,max,q){return new Promise(r=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',q));URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)})}
+$('#dClose').onclick=()=>$('#dlg').close();
+$('#dSave').onclick=()=>{
+  if($('#dNewItem').value.trim())addItem();
+  const code=$('#dCode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'')||nextCode();
+  if(code!==editing._orig&&db.bins.some(b=>b.code===code)){flash('Bin '+code+' already exists. Pick another code.');return}
+  const b={code,name:$('#dName').value.trim()||'Untitled bin',room:$('#dRoom').value.trim()||'Unsorted',spot:$('#dSpot').value.trim(),items:editing.items.filter(i=>i.name.trim()),photo:editing.photo||'',tagged:!!editing.tagged};
+  db.bins=db.bins.filter(x=>x.code!==editing._orig);db.bins.push(b);save();$('#dlg').close();flash('Saved '+code);
+};
+$('#dDel').onclick=()=>{if(!confirm('Delete bin '+editing._orig+' and its list?'))return;db.bins=db.bins.filter(x=>x.code!==editing._orig);save();$('#dlg').close()};
+$('#dTag').onclick=()=>{$('#dlg').close();show('tags');setTimeout(()=>{const el=document.querySelector(`[data-copybin="${CSS.escape(editing._orig)}"]`);el&&el.scrollIntoView({block:'center'})},50)};
+$('#bNew').onclick=()=>openBin(null);
+
+/* photo to list */
+const PROMPT=`Look at this photo of a storage bin (or shelf). List every item you can see, one entry per kind of item.
+Reply with JSON only, no other words, in this exact shape:
+[{"name":"cordless drill","qty":1},{"name":"zip ties (bag)","qty":2}]
+Use plain everyday names a person would search for. If something is unclear, name it as best you can and add "(?)".`;
+$('#prompt').textContent=PROMPT;
+function parseList(t){t=t.trim();const m=t.match(/\[[\s\S]*\]/);if(m){try{return JSON.parse(m[0]).map(x=>typeof x==='string'?{name:x,qty:1}:{name:String(x.name||x.item||'').trim(),qty:Math.max(1,+x.qty||+x.count||1)}).filter(x=>x.name)}catch{}}
+  return t.split(/\n|,/).map(s=>s.replace(/^[-*•\d.)\s]+/,'').trim()).filter(Boolean).map(s=>{const q=s.match(/(?:x|×)\s*(\d+)$/i);return{name:s.replace(/\s*(?:x|×)\s*\d+$/i,''),qty:q?+q[1]:1}})}
+$('#bAdd').onclick=()=>{
+  const list=parseList($('#addTxt').value);if(!list.length){$('#addMsg').textContent='Paste a list first.';return}
+  let b=db.bins.find(x=>x.code===$('#addBin').value);
+  if(!b&&$('#addNew').value.trim()){b={code:nextCode(),name:$('#addNew').value.trim(),room:'Garage',spot:'',items:[],photo:'',tagged:false};db.bins.push(b)}
+  if(!b){$('#addMsg').textContent='Pick a bin or name a new one.';return}
+  list.forEach(i=>{const ex=b.items.find(x=>norm(x.name)===norm(i.name));ex?ex.qty+=i.qty:b.items.push(i)});
+  save();$('#addTxt').value='';$('#addNew').value='';$('#addMsg').textContent=`Added ${list.length} items to ${b.code} · ${b.name}.`;
+};
+
+/* copy + NFC */
+async function copy(t){try{await navigator.clipboard.writeText(t);flash('Copied')}catch{prompt('Copy this:',t)}}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy],[data-copybin]');if(!c)return;
+  if(c.dataset.copy==='wall')copy(wallUrl());else if(c.dataset.copy==='prompt')copy(PROMPT);else{const b=db.bins.find(x=>x.code===c.dataset.copybin);b&&copy(binUrl(b))}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.tagged){const b=db.bins.find(x=>x.code===t.dataset.tagged);if(b){b.tagged=t.checked;save()}}});
+const hasNfc='NDEFReader' in window;
+$('#nfcState').textContent=hasNfc?'NFC writing works on this phone':'NFC writing: use Chrome on Android, or the NFC Tools app on iPhone';
+if(hasNfc)$('#nfcState').classList.add('ok');
+function wireNfc(){if(!hasNfc)return;$$('.nfcw').forEach(b=>{b.hidden=false;b.onclick=async()=>{
+  const url=b.dataset.nfc==='wall'?wallUrl():binUrl(db.bins.find(x=>x.code===b.dataset.nfcbin));
+  try{flash('Hold the NFC sticker to the back of the phone…');await new NDEFReader().write({records:[{recordType:'url',data:url}]});flash('Tag written');
+    if(b.dataset.nfcbin){const bin=db.bins.find(x=>x.code===b.dataset.nfcbin);bin.tagged=true;save()}}catch(err){flash('Could not write: '+err.message)}}})}
+
+/* backup / restore / print */
+$('#bBackup').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'}));a.download='billo-bin-finder-'+new Date().toISOString().slice(0,10)+'.json';a.click()};
+$('#fIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.bins))throw 0;if(db.bins.length&&!confirm('Replace the '+db.bins.length+' bins on this device with the backup?'))return;db=d;save();flash('Restored '+d.bins.length+' bins')}catch{flash('That file is not a Bin Finder backup')}e.target.value=''};
+$('#bPrint').onclick=()=>{if(!db.bins.length){flash('Make a bin first');return}window.print()};
+
+/* sample */
+$('#bSample').onclick=()=>{
+  if(db.bins.some(b=>b.sample)&&!confirm('Sample bins are already loaded. Load again?'))return;
+  const S=[['B01','Power tools','Garage','Wall shelf 1, left',['cordless drill','impact driver','drill bit set','2 batteries + charger','jigsaw']],
+    ['B02','Fasteners','Garage','Wall shelf 1, right',['wood screws (assorted)','drywall anchors','zip ties','hose clamps','washers']],
+    ['B03','Car care','Garage','Floor rack',['microfiber towels','tire shine','OBD2 scanner','jumper cables','funnel']],
+    ['B04','Cables & audio','Studio','Closet top shelf',['XLR cables x6','1/4 in instrument cables','mic clips','power strip','gaffer tape']]];
+  S.forEach(([code,name,room,spot,its])=>{if(db.bins.some(b=>b.code===code))return;db.bins.push({code,name,room,spot,items:its.map(n=>{const q=n.match(/ x(\d+)$/);return{name:n.replace(/ x\d+$/,''),qty:q?+q[1]:1}}),photo:'',tagged:false,sample:true})});
+  save();flash('Sample loaded. Delete any bin from its card.');
+};
+
+/* deep links: #bin=CODE opens that bin, #find opens search */
+function route(){const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith('bin=')){const code=h.slice(4).toUpperCase();show('bins');if(db.bins.some(b=>b.code===code))openBin(code);else flash('Bin '+code+' is not on this device yet. Restore your backup here.')}
+  else if(h==='find')show('find')}
+window.addEventListener('hashchange',route);
+
+$('#wallUrl').textContent=wallUrl();$('#wallQr').innerHTML=qrSvg(wallUrl());
+window.addEventListener('load',()=>{$('#wallQr').innerHTML=qrSvg(wallUrl());render()});
+render();route();
+})();
+</script>
+</body>
+</html>
