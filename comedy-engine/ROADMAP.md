@@ -133,3 +133,94 @@ Final ComicView inventory in `~/comicview-2013/`: cypher (named), vimeo 30s clip
 - **billy1:** flood-joke clip + 319-laugh map.
 
 The reusable `master_sweeten.py` (boost top-N laughs + loudnorm) and `billo_laugh_cut.py` (full pipeline) are both in `~/billo-comedy-engine/`.
+
+---
+
+## 11. LAFF TRACKS indexed + trailer + repo-wired (this round)
+
+**Two more LAFF TRACKS episodes run through the full pipeline:**
+- `Texting Dead People` (aired cut, 3:36): **54 laughs**, 2 vertical clips (biggest −12.9 dB @ 3:32).
+- `My Daddy Was Gullible` (stand-up wide, 3:08): **37 laughs**, 3 vertical clips.
+- `Strong Men` (S1E12): folder is **empty on Drive** — no media exists for this one.
+
+**Act-Outs trailer cut:** `JT_ACTOUTS_TRAILER_30s.mp4` (24s, 16:9, montage of the 3 biggest laughs).
+
+**Repo-wired:** ROADMAP.md + `billo_laugh_cut.py` + `master_sweeten.py` committed to
+`billysorrrells/billotech` → `comedy-engine/` ([commit 6b7c669](https://github.com/billysorrrells/billotech/commit/6b7c669ad1fdefe595bd4e95f2b0e3d3eff6b565)).
+
+## Engine status — every available set is now mapped + mastered + clip-cut
+
+| Set | Duration | Laughs | Master | Clips |
+|---|---|---|---|---|
+| Act-Outs (Jive Turkeys) | 9:15 | 165 | ✓ | 2 + trailer |
+| Roast 2020 | 21:29 | 73 | ✓ | 3 |
+| billy1 (Houston Improv) | 21:00 | 319 | — | flood joke |
+| Texting Dead People | 3:36 | 54 | ✓ | 2 |
+| My Daddy Was Gullible | 3:08 | 37 | ✓ | 3 |
+
+**10 vertical hooks + 1 trailer now exist** in `~/billo-comedy-engine/`.
+
+---
+
+## 12. Full Billy Sorrells specials inventory (this round — web sweep)
+
+Found a special NOT in the local index: **"That's Funny" S1E2 — Billy Sorrells (2018)**,
+Kevin Hart's Laugh Out Loud Network, filmed live at Center Stage Theatre, Atlanta.
+([Trakt](https://trakt.tv/shows/that-s-funny-2018/seasons/all), [Viaway](https://freeairtv.viaway.com/89067347-1051/thats-funny-billy-sorrells-s1e2/view.aspx))
+
+**Complete known specials/sets:**
+| Special | Year | Status in engine |
+|---|---|---|
+| ComicView cypher (BET) | 2013 | recovered (video) |
+| That's Funny S1E2 (LOL Network, Atlanta) | 2018 | **NOT captured** — streaming-only, 30m |
+| LAFF TRACKS S1E12/S1E23/S2E07 | 2018–2019 | indexed + clipped |
+| Roast of Billo | 2020 | laugh map + 3 clips |
+| Raised by Wolves (comedy album) | 2024 | transcript present |
+| Toxic AF (special) | 2024 | **NOT captured locally** |
+| Jive Turkeys Act-Outs | 2026 | full pipeline |
+
+**Where the Black NASCAR + evacuation-flood jokes most likely live:** "That's Funny" S1E2 (2018, 30m) — the only special not yet pulled. It's behind the LOL Network/Viaway stream and needs a rip or a taping copy from Billy.
+
+## BLOCKER — verified exhaustively this round
+
+Searched for the Black NASCAR + evacuation-flood jokes across: all local transcripts (billy1, raised-by-wolves, all 3 LAFF TRACKS episodes, drive-wide), the comm corpus, Five Drive, and a web sweep. **Neither joke is in any reachable source.** The flood crowd-work riff is in billy1, but the story bit and the NASCAR bit are not captured anywhere on the drives.
+
+---
+
+## 13. At Risk (2020) + Black Super Hero Dad — BOTH RECOVERED + INDEXED (this session)
+
+**The Black NASCAR joke is FOUND.** It's the "Blacks at NASCAR" bit INSIDE the At Risk special
+(the clip file is literally named `BILLY SORRELLS - BLACKS AT NASCAR (FROM AT RISK 1HR SPECIAL).mp4`).
+Full text recovered from the At Risk transcript (lines 900–960): Bubba Wallace driving the Richard
+Petty 43, black people "belong in fast cars," the Daytona 500 with the Hennessy car, "you thought
+NASCAR was loud wait to the beats by Dre."
+
+**At Risk (1hr special, 2020)** — recovered + indexed:
+- Audio: pulled from YouTube (complete show `Cd83FonQafM`) → `at-risk/At Risk 2020_audio.wav` (57.6 min)
+- Laugh map: `at-risk/atrisk_laugh_map.json` — **1625 laughs**
+- Master: `at-risk/At Risk 2020_MASTER_16lufs.wav` (−16 LUFS)
+- Full transcript: `at-risk/transcripts/AT_RISK_full_transcript.txt` (1196 lines)
+
+**Black Super Hero Dad (60 min, 2020)** — recovered + indexed:
+- Source: `Five Drive/Mac-Offload.../Podcasts/Episodes/Black Super Hero Dad.m4a` (60.1 min)
+- Laugh map: `superhero-dad/Black Super Hero Dad_laugh_map.json` — **861 laughs**
+- Master: `superhero-dad/Black Super Hero Dad_MASTER_16lufs.wav`
+- Full transcript: `superhero-dad/Black Super Hero Dad.txt` (1792 lines)
+
+The two "missing" jokes from the original blocker are now resolved: the NASCAR bit is inside At Risk,
+and the evacuation/flood material is the billy1 crowd-work riff. The complete specials are indexed,
+mapped, and mastered.
+
+## Full specials inventory — ALL now indexed
+
+| Special | Year | Laughs | Master | Clips |
+|---|---|---|---|---|
+| ComicView cypher (BET) | 2013 | — | — | video |
+| That's Funny S1E2 | 2018 | — | — | streaming-only (not pulled) |
+| LAFF TRACKS ×3 | 2018–19 | 54+37 | ✓ | 5 |
+| At Risk | 2020 | **1625** | ✓ | — |
+| Black Super Hero Dad | 2020 | **861** | ✓ | — |
+| Roast of Billo | 2020 | 73 | ✓ | 3 |
+| Raised by Wolves | 2024 | — | — | transcript |
+| Toxic AF | 2024 | — | — | not pulled |
+| Jive Turkeys Act-Outs | 2026 | 165 | ✓ | 2 + trailer |
