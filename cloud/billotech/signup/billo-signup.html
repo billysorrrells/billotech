@@ -1,0 +1,156 @@
+<!-- ===========================================================================
+     BilloTech signup capture — paste-in widget
+     ---------------------------------------------------------------------
+     Replaces the old `mailto:` links, which captured nothing.
+
+     USAGE
+       General newsletter signup:   <div class="btx-signup"></div>
+       Per-product signup:          <div class="btx-signup" data-slug="billo-clip"></div>
+
+     The slug must match a PUBLISHED row in billotech_products, or the server
+     answers {ok:false, error:"unknown product"}.
+
+     BEFORE THIS WORKS: set BTX_KEY below to the same publishable key the
+     sibling pages already use (see cloud/billotech/pro/index.html). It is a
+     publishable key and is meant to sit in page source; it is NOT the service
+     key, which must never appear here.
+
+     IMPORTANT: the endpoint returns HTTP 200 even when it rejects the input.
+     Always branch on the JSON body's `ok` field, never on response.ok alone.
+     =========================================================================== -->
+
+<style>
+.btx-signup{--btx-ink:#08080A;--btx-red:#E01B24;--btx-amber:#E8A33D;--btx-line:#2a2a2e;
+  font-family:'Barlow Condensed','Oswald',system-ui,sans-serif;max-width:30rem;margin:2rem 0}
+.btx-signup h3{font-family:'Oswald',system-ui,sans-serif;text-transform:uppercase;
+  letter-spacing:.04em;font-size:1.25rem;margin:0 0 .25rem;color:#fff}
+.btx-signup p.btx-sub{margin:0 0 .75rem;color:#9a9aa2;font-size:.95rem;line-height:1.4}
+.btx-signup form{display:flex;gap:.5rem;flex-wrap:wrap}
+/* display:flex above outranks the `hidden` attribute, so state it explicitly or
+   the form stays visible after a successful signup. */
+.btx-signup form[hidden]{display:none}
+.btx-signup input[type=email]{flex:1 1 14rem;min-width:0;background:#111115;color:#fff;
+  border:1px solid var(--btx-line);border-radius:3px;padding:.6rem .7rem;font-size:1rem;
+  font-family:inherit}
+.btx-signup input[type=email]:focus{outline:2px solid var(--btx-amber);outline-offset:1px;
+  border-color:var(--btx-amber)}
+.btx-signup button{background:var(--btx-red);color:#fff;border:0;border-radius:3px;
+  padding:.6rem 1.1rem;font-family:'Oswald',system-ui,sans-serif;text-transform:uppercase;
+  letter-spacing:.06em;font-size:.95rem;cursor:pointer}
+.btx-signup button:hover:not(:disabled){filter:brightness(1.12)}
+.btx-signup button:disabled{opacity:.55;cursor:default}
+.btx-signup .btx-status{margin:.6rem 0 0;font-size:.95rem;min-height:1.3em}
+.btx-signup .btx-status[data-state=ok]{color:#5ad18a}
+.btx-signup .btx-status[data-state=err]{color:var(--btx-amber)}
+@media (prefers-reduced-motion:no-preference){.btx-signup button{transition:filter .15s}}
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---- Fill these in from a sibling page -----------------------------------
+  var BTX_URL = 'https://hnzekejoaamsnmtqtwie.supabase.co/rest/v1/rpc/billotech_signup';
+  var BTX_KEY = 'REPLACE_WITH_PUBLISHABLE_KEY';
+  // --------------------------------------------------------------------------
+
+  var COPY = {
+    heading: 'Get the drop',
+    sub: 'New BilloTech tools, as they ship. No spam, and you can leave whenever.',
+    button: 'Join',
+    placeholder: 'you@example.com',
+    offline: 'Could not reach the server. Try again in a moment.',
+    unconfigured: 'Signup is not configured on this page yet.'
+  };
+
+  function build(root) {
+    if (root.dataset.btxReady === '1') return;   // never double-mount
+    root.dataset.btxReady = '1';
+
+    var slug = root.dataset.slug || null;
+    var uid = 'btx-' + Math.random().toString(36).slice(2, 9);
+
+    root.innerHTML =
+      '<h3>' + COPY.heading + '</h3>' +
+      '<p class="btx-sub">' + COPY.sub + '</p>' +
+      '<form novalidate>' +
+        '<label class="btx-vh" for="' + uid + '" style="position:absolute;width:1px;height:1px;' +
+          'overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Email address</label>' +
+        '<input id="' + uid + '" type="email" autocomplete="email" required ' +
+          'placeholder="' + COPY.placeholder + '">' +
+        '<button type="submit">' + COPY.button + '</button>' +
+      '</form>' +
+      '<p class="btx-status" role="status" aria-live="polite"></p>';
+
+    var form = root.querySelector('form');
+    var input = root.querySelector('input');
+    var button = root.querySelector('button');
+    var status = root.querySelector('.btx-status');
+
+    function say(state, text) {
+      status.dataset.state = state;
+      status.textContent = text;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (button.disabled) return;
+
+      if (BTX_KEY === 'REPLACE_WITH_PUBLISHABLE_KEY') {
+        say('err', COPY.unconfigured);
+        return;
+      }
+
+      var email = input.value.trim();
+      if (!email) { say('err', 'Enter an email address.'); input.focus(); return; }
+
+      button.disabled = true;
+      say('', '');
+
+      var body = { p_email: email, p_source: 'billotech-web' };
+      if (slug) body.p_slug = slug;
+
+      fetch(BTX_URL, {
+        method: 'POST',
+        headers: {
+          'apikey': BTX_KEY,
+          'Authorization': 'Bearer ' + BTX_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      })
+        .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (data) {
+          // The endpoint answers 200 even when it rejects the address, so the
+          // body's `ok` field is the only reliable signal.
+          if (data && data.ok) {
+            say('ok', data.message || 'You are on the list.');
+            form.hidden = true;
+          } else if (data && data.error) {
+            say('err', data.error);
+            button.disabled = false;
+            input.focus();
+          } else {
+            say('err', COPY.offline);
+            button.disabled = false;
+          }
+        })
+        .catch(function () {
+          say('err', COPY.offline);
+          button.disabled = false;
+        });
+    });
+  }
+
+  function init() {
+    var nodes = document.querySelectorAll('.btx-signup');
+    for (var i = 0; i < nodes.length; i++) build(nodes[i]);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
